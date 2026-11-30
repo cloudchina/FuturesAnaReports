@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沥青（BU2701）深度分析 · 多Agent辩论报告 · 2026-11-30</title>
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}
+.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}
+.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}
+.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}
+.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}
+.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}
+.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.card ul{list-style:none;font-size:13px;color:#bfcbdb}
+.card li{position:relative;padding-left:13px;margin-bottom:7px}
+.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}
+.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}
+.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}
+.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}
+.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sig b{font-size:12px;padding:2px 9px;border-radius:20px}
+.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}
+.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}
+.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}
+.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}
+.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}
+.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}
+.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}
+.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.score-tbl td:first-child{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}
+.ok{color:#5fd99b}.no{color:#ff8b93}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot p{margin-bottom:7px}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+
+<h1>沥青 <span>BU2701</span> </h1>
+<div class="meta">
+<div>上期所　报告日期 <b>2026-11-30</b></div>
+<div>收盘 <b>4,400.0</b></div>
+<div>涨跌 <b class="chg-up">+1.22%</b></div>
+<div>持仓 <b>141,415</b> <span class="pos-up">(+8,113)</span></div>
+<div>成交 <b>286,289</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#ef4b56;letter-spacing:.1em">多</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 47.0%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#ef4b56;border:1px solid #ef4b56">多</div>
+<div class="win">胜率评估 <b>多方 53% / 空方 47%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">低库存 + 仓单归零 + 千元贴水，原油地缘反弹推动估值修复；但淡季与12月排产回升压制高度，定性为回调做多</div>
+<div class="targets">
+<div><small>入场区间</small><b>4,340~4,380</b></div>
+<div><small>目标 1 / 2</small><b>4,500 / 4,580</b></div>
+<div><small>止损</small><b>4,270</b></div>
+<div><small>基准收盘</small><b>4,400.0</b></div>
+</div></div>
+
+<h2>六维数据全景</h2>
+<div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏多</span></h3><ul><li>炼厂库存 39.40 万吨（11-19，同比 -64.9%）、厂库 37.7 万吨（11-23，-0.5，同比 -39.3%）、社会库存 21.09 万吨（同比 -73.4%），双库去化延续</li><li>样本产能利用率仅 25.2%，11 月总排产 163.5 万吨（环比 +3.7%、同比 -26.9%），供应弹性很低</li><li>低库存 + 低开工组合意味着下方支撑强，但冬储意愿低迷，需求端弹性同样不足</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:80%"></div></div><span>8/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">偏多</span></h3><ul><li>上期所仓库仓单 0 吨（±0），可交割货源极紧；厂库仓单口径约 6.66 万吨、环比持平</li><li>总持仓 14.14 万手（+8,113），今日增仓上行，资金回流近月</li><li>仓单与库存双低是近月 back 结构的直接来源</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:70%"></div></div><span>7/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏多</span></h3><ul><li>BU2701 4,400 &gt; 2703 4,283 &gt; 2706 4,055 &gt; 2709 3,933，深度 backwardation，1-9 价差 +467</li><li>华东现货约 5,510 元/吨，01 基差约 +1,100 元，期现价差仍大</li><li>近强远弱反映现实紧、预期松，近月仍有修复空间</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:80%"></div></div><span>8/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">中性</span></h3><ul><li>EMA10 4,307 &lt; EMA20 4,369，EMA20 4,369 &gt; EMA60 4,345；收盘 4,400 站上 EMA20/60</li><li>MACD 零轴下方 DIF -74.4 / DEA -77.5，红柱 6.1；RSI 50.2；KDJ J 值 105.7 已超买；%B 0.53</li><li>5 日 +4.46%、20 日 -15.37%，属超跌反弹，日线 ADX 23.3、评分 0 判为震荡</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏空</span></h3><ul><li>需求进入季节性淡季，北方施工收尾，冬储意愿降至冰点；12 月地炼排产环比 +12.6%</li><li>成本端原油受霍尔木兹油轮触雷、沙特炼厂遇袭提振，地缘溢价阶段性回补</li><li>机构（银河/南华）一致认为供需转松，反弹高度受限，倾向反弹沽空远月</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">中性</span></h3><ul><li>前20净多 +6,564 手（当日 -228）：多单 97,487（+5,584）、空单 90,923（+5,812）</li><li>净多连续 4 日递减，5 日累计 -10,722 手，多头在反弹中兑现</li><li>多集中度 68.9%、空 64.3%；国泰君安多 19,894（+2,372）、中信多 14,059（+211）、东证多 9,050（+1,708）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div></div>
+
+<h2>技术面深度面板</h2>
+<div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期：超跌反弹站上 EMA20；中期：EMA20 与 EMA60 纠缠，趋势由空转震荡</div>
+<div class="kv"><div class="k">关键价位</div>支撑 4,307（EMA10）/ 4,270 / 4,052（20日低）；压力 4,420（今日高）/ 4,500 / 4,560</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ MACD 零轴下红柱放大</b><b class="b">▲ 收盘站上 EMA20/EMA60</b><b class="b">▲ 今日增仓上涨 8,113 手</b><b class="s">▼ J 值 105.7 短线超买</b><b class="s">▼ 20 日 -15.4%，反弹仍在下降通道内</b><b class="s">▼ 今日冲高 4,420 回落收 4,400</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>11 月 24 日 4,128 见底后 V 型反弹，连续三日收阳并站上 EMA20；4,420 为短期颈线，突破看 4,500</div>
+<div class="kv"><div class="k">量能验证</div>成交 28.6 万手（0.95 倍 5 日均量），持仓 +8,113，增仓上行、量价配合尚可</div>
+<div class="kv"><div class="k">综合结论</div>技术面中性偏多，反弹结构成立但 J 值超买，宜回踩 EMA20 附近做多而非追高</div>
+</div></div>
+
+<h2>持仓席位面板</h2>
+<div class="panel">
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<div><small>前20净持仓</small><b>+6,564 手</b></div>
+<div><small>当日变化</small><b>-228 手</b></div>
+<div><small>趋势</small><b style="font-size:13px">净多连续 4 日递减（5日 -10,722）</b></div>
+<div><small>集中度</small><b style="font-size:13px">多 68.9% / 空 64.3%</b></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">多头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">多单</th><th class="num">增减</th></tr></thead><tbody><tr><td>国泰君安</td><td class="num">19,894</td><td class="num pos-up">+2,372</td></tr><tr><td>中信期货</td><td class="num">14,059</td><td class="num pos-up">+211</td></tr><tr><td>东证期货</td><td class="num">9,050</td><td class="num pos-up">+1,708</td></tr><tr><td>永安期货</td><td class="num">7,351</td><td class="num pos-dn">-85</td></tr><tr><td>华泰期货</td><td class="num">5,550</td><td class="num pos-dn">-50</td></tr></tbody></table></div>
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">空头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">空单</th><th class="num">增减</th></tr></thead><tbody><tr><td>国泰君安</td><td class="num">12,882</td><td class="num pos-dn">-226</td></tr><tr><td>中信期货</td><td class="num">7,740</td><td class="num pos-up">+502</td></tr><tr><td>东证期货</td><td class="num">6,618</td><td class="num pos-dn">-815</td></tr><tr><td>中泰期货</td><td class="num">6,109</td><td class="num pos-up">+1,351</td></tr><tr><td>华泰期货</td><td class="num">5,965</td><td class="num pos-up">+49</td></tr></tbody></table></div>
+</div>
+<div class="note">数据日期 2026-11-30，前20名会员合计，来源 akshare/交易所。净多小幅下降但多空同步增仓，分歧加大；东证多头增仓最积极。</div>
+</div>
+
+<h2>期限结构</h2>
+<div class="panel"><div class="curve"><div class="col"><div class="v">4,400</div><div class="b" style="height:170px"></div><div class="lb">BU2701</div></div><div class="col"><div class="v">4,283</div><div class="b" style="height:137px"></div><div class="lb">BU2703</div></div><div class="col"><div class="v">4,055</div><div class="b" style="height:74px"></div><div class="lb">BU2706</div></div><div class="col"><div class="v">3,933</div><div class="b" style="height:40px"></div><div class="lb">BU2709</div></div></div><div class="note">近强远弱（backwardation），1-9 价差约 +467，反映现货紧、远期预期松</div></div>
+
+<h2>双周期趋势与入场位置</h2>
+<div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>震荡 / 弱</b></div>
+<div><small>小时趋势</small><b>震荡 / 弱</b></div>
+<div><small>日线 %B</small><b>0.531</b></div>
+<div><small>小时 %B</small><b>0.802</b></div>
+<div><small>距小时EMA10</small><b>0.87 ATR</b></div>
+<div><small>位置评分</small><b>20.0</b></div>
+</div>
+<div class="note">规则判定：<b class="no">未通过</b>　原因：不在日线区间下沿（%B 0.53，距20日低 2.02ATR）；盈亏比不足（1.16&lt;1.5）；位置评分不足（20&lt;60）</div></div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">ROUND 1 · 立论陈词</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 立论</h4><p>库存与仓单是硬支撑：炼厂库存同比 -64.9%、社会库存同比 -73.4%，上期所仓库仓单归零，产能利用率仅 25.2%、11 月产量同比 -26.9%。BU2701 对华东现货贴水约 1,100 元，深度 back 说明现实货源紧俏。原油受霍尔木兹触雷、沙特炼厂遇袭提振，成本端不再单边下压。只要 4,270 不破，近月修复至 4,500、再看 4,580 是合理路径。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 立论</h4><p>供需双弱且预期更弱：11 月产量虽同比大降，但 12 月地炼排产环比 +12.6%，供应最紧阶段正在过去；需求端北方施工收尾、冬储意愿冰点。今日冲高 4,420 即回落，J 值 105.7 严重超买，20 日仍 -15.4%，反弹只是空头回补。地缘溢价一旦回吐，沥青补跌更快。</p></div>
+</div>
+<div class="round">ROUND 2 · 交叉驳斥</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 驳斥</h4><p>对方拿“12 月排产回升”说事，但排产是计划、开工率才是现实，当前开工仅 25.2%、原料重油到港有限。现货山东仅小幅松动、华东基本持稳，说明现货并未崩塌。今日增仓 8,113 手上行，不是单纯减仓回补，而是有新多入场。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 驳斥</h4><p>对方把“低库存”当唯一理由，却忽视了低库存的另一面是需求差、贸易商不囤货。基差 +1,100 已维持一个月，并未推动价格创新高，说明这是合理的现货溢价而非错误定价。技术面 20 日 -15.4%、J 值 105.7，4,400-4,420 正是空头加仓区。</p></div>
+</div>
+<div class="round">ROUND 3 · 最终陈词</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 终局</h4><p>最终判断：低库存 + 零仓单 + 千元贴水不可长期维持。策略不追高，回踩 4,340-4,380 分批做多，止损 4,270，目标 4,500/4,580，窗口 1~3 日。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 终局</h4><p>最终判断：反弹是修复不是反转。4,430-4,470 逢高沽空，止损 4,520，目标 4,250/4,120。若原油回落，沥青将快速补跌。</p></div>
+</div>
+
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th class="num">评分</th><th>依据</th></tr></thead>
+<tbody><tr><td>库存</td><td class="num"><b style="color:#ef4b56">8</b>/10</td><td>炼厂/社会库存同比 -65%/-73%，开工 25.2%</td></tr><tr><td>仓单</td><td class="num"><b style="color:#ef4b56">7</b>/10</td><td>仓库仓单 0 吨，可交割货源紧</td></tr><tr><td>期限结构</td><td class="num"><b style="color:#ef4b56">8</b>/10</td><td>深度 back，01 基差约 +1,100</td></tr><tr><td>技术面</td><td class="num"><b style="color:#e8b23a">5</b>/10</td><td>站上 EMA20 但 J 值超买，反弹结构待确认</td></tr><tr><td>新闻基本面</td><td class="num"><b style="color:#e8b23a">4</b>/10</td><td>淡季 + 12 月排产 +12.6%</td></tr><tr><td>持仓席位</td><td class="num"><b style="color:#e8b23a">5</b>/10</td><td>净多 +6,564 但连续 4 日递减</td></tr></tbody></table>
+<div class="note">最强点：库存与期限结构（双 8 分），现货紧俏是硬约束<br>最弱点：新闻基本面（4 分），12 月供应回升与需求淡季<br>复盘约束：近5日 BU 有效样本 1 个、方向命中 1（100%），11-27 多单仍在窗口内（1/3，+1.2%），同向结论无需反向复核。</div></div>
+<div class="panel">
+<div class="kv"><div class="k">最终决策</div><b style="font-size:22px;color:#ef4b56">多　多方 53% / 空方 47%</b></div>
+<div class="kv"><div class="k">执行方案</div>
+入场 <b>4,340~4,380</b>　目标 <b>4,500 / 4,580</b>　止损 <b>4,270</b><br>
+预期窗口 1~3 个交易日</div>
+<div class="kv"><div class="k">核心逻辑</div>库存与仓单双极值、现货深度升水，近月下方被现货买盘封死；但均线仍纠缠、J 值超买，只能等回调轻仓做多。</div>
+<div class="kv"><div class="k">置信度</div>
+基础 48% × 档位系数 0.98（&lt;50 档）= <b style="color:var(--gold);font-size:19px">47.0%</b>
+<div class="note">系数来源：confidence-factors.json（2026-11-30 5日滚动复盘）。整体结论触发率 31.6%、方向命中率 33.3%，整体系数 0.71；按档位 &lt;50 档 0.98（n=15），50-59 档、60-69 档未达 min_samples=5 故取 1.0。结果已裁剪至 10%~95%。</div></div>
+<div class="kv"><div class="k">风险提示</div>原油因过剩预期快速回落；12 月排产回升超预期；地缘溢价一次性回吐导致沥青补跌。</div>
+</div></div>
+
+<div class="foot">
+<p>数据来源：新浪财经期货日K/60分钟线（iFinD 无期货行情接口，行情以新浪为准）；akshare（新浪/交易所）持仓排名与仓单日报；隆众、卓创、钢联、Mysteel、SMM、银河、南华、华泰、光大、东证、广发、首创等公开研报（经 iFinD 资讯检索）。</p>
+<p>复盘依据：近5日（2026-11-23~11-27）方向命中率 33.3%、结论触发率 31.6%，高置信度存在虚高，已按档位系数校准。</p>
+<p>持仓数据日期 2026-11-30（前20名会员合计，成交持仓自动选主力）。</p>
+<p>本报告由 AI 基于公开数据自动生成，仅用于研究与复盘，不构成任何投资建议。期货交易风险极大，请独立决策并严格控制仓位。</p>
+</div>
+</div></body></html>

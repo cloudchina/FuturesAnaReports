@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红枣（CJ2701）深度分析 · 多Agent辩论报告 · 2026-11-30</title>
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}
+.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}
+.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}
+.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}
+.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}
+.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}
+.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.card ul{list-style:none;font-size:13px;color:#bfcbdb}
+.card li{position:relative;padding-left:13px;margin-bottom:7px}
+.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}
+.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}
+.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}
+.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}
+.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sig b{font-size:12px;padding:2px 9px;border-radius:20px}
+.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}
+.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}
+.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}
+.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}
+.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}
+.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}
+.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}
+.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.score-tbl td:first-child{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}
+.ok{color:#5fd99b}.no{color:#ff8b93}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot p{margin-bottom:7px}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+
+<h1>红枣 <span>CJ2701</span> </h1>
+<div class="meta">
+<div>郑商所　报告日期 <b>2026-11-30</b></div>
+<div>收盘 <b>5,995.0</b></div>
+<div>涨跌 <b class="chg-dn">-0.33%</b></div>
+<div>持仓 <b>157,245</b> <span class="pos-dn">(-15,900)</span></div>
+<div>成交 <b>217,902</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 46.1%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>空方 51% / 多方 49%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">高结转库存 + 弱需求 + 新季低开秤的中期空头逻辑未变；仓单归零与空头集中提供挤仓扰动，反弹沽空</div>
+<div class="targets">
+<div><small>入场区间</small><b>6,040~6,110</b></div>
+<div><small>目标 1 / 2</small><b>5,880 / 5,780</b></div>
+<div><small>止损</small><b>6,195</b></div>
+<div><small>基准收盘</small><b>5,995.0</b></div>
+</div></div>
+
+<h2>六维数据全景</h2>
+<div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏空</span></h3><ul><li>2026/27 产季期初库存 34 万吨、产量 60 万吨、消费 57 万吨、期末 37 万吨</li><li>库存消费比 64.9%，较上季升 4.2pct，为近八个产季最高，结转压力不会因减产消失</li><li>销区陈货去库缓慢，河北崔尔庄到货 8-11 车、广东如意坊 2-5 车，按需拿货</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">中性偏多（挤仓）</span></h3><ul><li>郑商所注册仓单 0 张，有效预报 11 张（折 55 吨），自 9/30 集中注销以来连续第九周零注册</li><li>总持仓 15.72 万手（-1.59 万），01 合约减仓明显</li><li>仓单极低 + 空头集中，11/20 交易所调整 01 最小开仓量后出现空头被动平仓扰动</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">中性</span></h3><ul><li>CJ2701 5,995 / 2703 5,900 / 2705 5,975 / 2707 6,105，近弱远强、1-5 约 +20</li><li>河北一级灰枣 6.0-7.1 元/公斤，折盘约 6,600 元，期货小幅贴水现货</li><li>新季开秤价 3.0-4.0 元/公斤（和田/若羌），低于 2025 年 5.65 元</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏空</span></h3><ul><li>EMA5 5,991 &lt; EMA10 6,026 &lt; EMA20 6,135 &lt; EMA60 6,738，空头排列</li><li>MACD DIF -168.3 / DEA -183.5，红柱 30.4 底背离；RSI 40.4；J 73.6；%B 0.30</li><li>5 日 -0.58%、20 日 -5.37%，日线 ADX 37.8 判为“空/强”；今日冲高 6,115 回落收 5,995，留长上影</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏空</span></h3><ul><li>新季枣下树延迟，出成率低于去年，符合交割标准商品率不高，短期仓单压力有限</li><li>需求旺季不旺，终端随用随采，滋补备货意愿弱</li><li>机构（东亚/安粮）判断供需宽松主线未改，反弹持续性存疑，上方压力重</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏空</span></h3><ul><li>CJ2705（新主力）前20净空 -20,803 手（当日 -3,865），净空连续 5 日增加</li><li>多集中度 47.8%、空 59.7%；国泰君安多 7,944（+1,013）、空 17,563（+1,892）</li><li>一德空 8,157（+506）、银河空 6,468（+1,196），空头集中且继续加仓</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div></div>
+
+<h2>技术面深度面板</h2>
+<div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期：低位反弹受阻；中期：EMA20/60 空头排列，趋势偏空</div>
+<div class="kv"><div class="k">关键价位</div>支撑 5,880 / 5,760（20日低）/ 5,723（布林下轨）；压力 6,026（EMA10）/ 6,115（今日高）/ 6,135（EMA20）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ MACD 底背离、红柱 30.4</b><b class="b">▲ 仓单归零、空头集中易挤仓</b><b class="b">▲ 今日冲高 6,115 显示有抄底资金</b><b class="s">▼ EMA5/10/20/60 空头排列</b><b class="s">▼ 库存消费比 64.9% 近八季最高</b><b class="s">▼ 旺季不旺、现货走货慢</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>9 月以来沿下降通道运行，11 月 24 日 5,900 见底反弹至 6,115 后回落，今日长上影线确认 6,100 上方压力</div>
+<div class="kv"><div class="k">量能验证</div>成交 21.8 万手（0.98 倍均量），持仓 -15,900，减仓反弹乏力，多头未形成合力</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空，反弹在 EMA10/EMA20 下方受阻；但仓单归零使下方 5,760-5,800 支撑同样坚实</div>
+</div></div>
+
+<h2>持仓席位面板</h2>
+<div class="panel">
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<div><small>前20净持仓</small><b>-20,803 手（CJ2705）</b></div>
+<div><small>当日变化</small><b>-3,865 手</b></div>
+<div><small>趋势</small><b style="font-size:13px">净空连续 5 日增加（换月）</b></div>
+<div><small>集中度</small><b style="font-size:13px">多 47.8% / 空 59.7%</b></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">多头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">多单</th><th class="num">增减</th></tr></thead><tbody><tr><td>中信期货</td><td class="num">8,767</td><td class="num pos-up">+676</td></tr><tr><td>国泰君安</td><td class="num">7,944</td><td class="num pos-up">+1,013</td></tr><tr><td>徽商期货</td><td class="num">5,686</td><td class="num pos-up">+656</td></tr><tr><td>银河期货</td><td class="num">5,508</td><td class="num pos-up">+561</td></tr><tr><td>方正中期</td><td class="num">5,014</td><td class="num pos-up">+541</td></tr></tbody></table></div>
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">空头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">空单</th><th class="num">增减</th></tr></thead><tbody><tr><td>国泰君安</td><td class="num">17,563</td><td class="num pos-up">+1,892</td></tr><tr><td>一德期货</td><td class="num">8,157</td><td class="num pos-up">+506</td></tr><tr><td>银河期货</td><td class="num">6,468</td><td class="num pos-up">+1,196</td></tr><tr><td>中信期货</td><td class="num">6,089</td><td class="num pos-up">+1,065</td></tr><tr><td>国联期货</td><td class="num">6,071</td><td class="num pos-dn">-641</td></tr></tbody></table></div>
+</div>
+<div class="note">数据日期 2026-11-30。郑商所主力已换月至 CJ2705，多/空同步加仓、空头加得更猛；CJ2701 持仓仍 15.7 万手，价格与 2705 基本同步。</div>
+</div>
+
+<h2>期限结构</h2>
+<div class="panel"><div class="curve"><div class="col"><div class="v">5,995</div><div class="b" style="height:100px"></div><div class="lb">CJ2701</div></div><div class="col"><div class="v">5,900</div><div class="b" style="height:40px"></div><div class="lb">CJ2703</div></div><div class="col"><div class="v">5,975</div><div class="b" style="height:88px"></div><div class="lb">CJ2705</div></div><div class="col"><div class="v">6,105</div><div class="b" style="height:170px"></div><div class="lb">CJ2707</div></div></div><div class="note">近弱远强、1-5 约 +20；新季开秤偏低压制近月，远月略升水</div></div>
+
+<h2>双周期趋势与入场位置</h2>
+<div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 强</b></div>
+<div><small>小时趋势</small><b>震荡 / 弱</b></div>
+<div><small>日线 %B</small><b>0.304</b></div>
+<div><small>小时 %B</small><b>0.453</b></div>
+<div><small>距小时EMA10</small><b>-0.15 ATR</b></div>
+<div><small>位置评分</small><b>73.1</b></div>
+</div>
+<div class="note">规则判定：<b class="no">未通过</b>　原因：小时区间中下部做空（%B 0.45&lt;0.5）</div></div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">ROUND 1 · 立论陈词</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 立论</h4><p>最坏的时候可能已过去：新季开秤 3.0-4.0 元/公斤已被反复交易，利空边际减弱；仓单连续九周零注册、有效预报仅 55 吨，01 合约空头集中，交易所调整最小开仓量后已出现被动平仓；今日盘面一度冲高 6,115，说明抄底资金在进场。5,760 一带有成本支撑。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 立论</h4><p>高库存是压顶的硬逻辑：期初 34 万吨 + 新产 60 万吨，消费仅 57 万吨，期末 37 万吨、库存消费比 64.9% 为近八季最高。旺季不旺，终端随用随采；新季开秤价同比大跌，仓单成本下移。2701 均线空头排列、20 日 -5.4%，反弹到 6,100 就是空头加仓良机。</p></div>
+</div>
+<div class="round">ROUND 2 · 交叉驳斥</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 驳斥</h4><p>对方说“库存消费比高”，但 01 合约定价的是新季可交割品，符合交割标准的商品率并不高，仓单为零就是证据。空头净持仓 2 万手集中在 2705，一旦现货企稳、空头回补，反弹会很快。6,000 下方不宜追空。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 驳斥</h4><p>对方拿“仓单为零”说事，恰恰说明新枣还没大量注册，后续注册节奏才是压力来源；今日冲高 6,115 后收 5,995、留长上影，说明反弹被卖。国泰君安空单加到 1.76 万手、银河、一德同步加空，资金方向明确。</p></div>
+</div>
+<div class="round">ROUND 3 · 最终陈词</div>
+<div class="debate">
+<div class="side bull"><h4>🐂 多头首席 · 终局</h4><p>最终判断：低位不追空。5,800-5,850 轻仓试多，止损 5,720，目标 6,100/6,250，博挤仓与超跌修复。</p></div>
+<div class="side bear"><h4>🐻 空头首席 · 终局</h4><p>最终判断：反弹沽空。6,040-6,110 分批空，止损 6,195，目标 5,880/5,780。</p></div>
+</div>
+
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th class="num">评分</th><th>依据</th></tr></thead>
+<tbody><tr><td>库存</td><td class="num"><b style="color:#2fbf71">3</b>/10</td><td>库存消费比 64.9%，近八季最高</td></tr><tr><td>仓单</td><td class="num"><b style="color:#e8b23a">5</b>/10</td><td>仓单 0、预报 55 吨，挤仓扰动</td></tr><tr><td>期限结构</td><td class="num"><b style="color:#e8b23a">5</b>/10</td><td>近弱远强、期货小幅贴水现货</td></tr><tr><td>技术面</td><td class="num"><b style="color:#2fbf71">4</b>/10</td><td>空头排列、6,100 上方长上影</td></tr><tr><td>新闻基本面</td><td class="num"><b style="color:#2fbf71">4</b>/10</td><td>新季低开秤、旺季不旺</td></tr><tr><td>持仓席位</td><td class="num"><b style="color:#2fbf71">3</b>/10</td><td>净空 -20,803 且连续 5 日增加</td></tr></tbody></table>
+<div class="note">最强点：高结转库存与弱需求的中期空头逻辑<br>最弱点：仓单归零 + 空头集中，存在挤仓风险<br>复盘约束：近5日 CJ 有效样本 2 个、方向命中 1（50%），11-25 空单曾被 11/20 调整最小开仓量后的挤仓行情止损。本次已把入场抬到 6,040-6,110、止损放宽至 6,195，规避低位追空。</div></div>
+<div class="panel">
+<div class="kv"><div class="k">最终决策</div><b style="font-size:22px;color:#2fbf71">空　空方 51% / 多方 49%</b></div>
+<div class="kv"><div class="k">执行方案</div>
+入场 <b>6,040~6,110</b>　目标 <b>5,880 / 5,780</b>　止损 <b>6,195</b><br>
+预期窗口 1~3 个交易日</div>
+<div class="kv"><div class="k">核心逻辑</div>高结转库存、低开秤、弱需求决定中期方向向下，空头资金持续加仓；但仓单为零意味着挤仓扰动，采用反弹至 6,040-6,110 沽空而非追空。</div>
+<div class="kv"><div class="k">置信度</div>
+基础 47% × 档位系数 0.98（&lt;50 档）= <b style="color:var(--gold);font-size:19px">46.1%</b>
+<div class="note">系数来源：confidence-factors.json（2026-11-30 5日滚动复盘）。整体结论触发率 31.6%、方向命中率 33.3%，整体系数 0.71；按档位 &lt;50 档 0.98（n=15），50-59 档、60-69 档未达 min_samples=5 故取 1.0。结果已裁剪至 10%~95%。</div></div>
+<div class="kv"><div class="k">风险提示</div>新季质量差导致仓单注册不及预期，空头挤仓；春节备货超预期；交易所调控引发脉冲。</div>
+</div></div>
+
+<div class="foot">
+<p>数据来源：新浪财经期货日K/60分钟线（iFinD 无期货行情接口，行情以新浪为准）；akshare（新浪/交易所）持仓排名与仓单日报；隆众、卓创、钢联、Mysteel、SMM、银河、南华、华泰、光大、东证、广发、首创等公开研报（经 iFinD 资讯检索）。</p>
+<p>复盘依据：近5日（2026-11-23~11-27）方向命中率 33.3%、结论触发率 31.6%，高置信度存在虚高，已按档位系数校准。</p>
+<p>持仓数据日期 2026-11-30（前20名会员合计，成交持仓自动选主力）。</p>
+<p>本报告由 AI 基于公开数据自动生成，仅用于研究与复盘，不构成任何投资建议。期货交易风险极大，请独立决策并严格控制仓位。</p>
+</div>
+</div></body></html>
