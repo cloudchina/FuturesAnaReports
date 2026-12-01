@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃料油（FU2701）深度分析 · 多Agent辩论报告 · 2026-12-01</title>
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}
+.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}
+.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}
+.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}
+.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}
+.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}
+.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.card ul{list-style:none;font-size:13px;color:#bfcbdb}
+.card li{position:relative;padding-left:13px;margin-bottom:7px}
+.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}
+.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}
+.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}
+.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}
+.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sig b{font-size:12px;padding:2px 9px;border-radius:20px}
+.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}
+.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}
+.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}
+.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}
+.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}
+.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}
+.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}
+.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+.score-tbl td:first-child{color:var(--muted)}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}
+.ok{color:#5fd99b}.no{color:#ff8b93}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot p{margin-bottom:7px}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+
+<h1>燃料油 <span>FU2701</span></h1>
+<div class="meta">
+<div>上期所　报告日期 <b>2026-12-01</b></div>
+<div>收盘 <b>4,057</b></div>
+<div>涨跌 <b class="chg-up">+0.20%</b></div>
+<div>持仓 <b>109,114</b> <span class="pos-dn">(-1,113)</span></div>
+<div>成交 <b>512,295</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 54.1%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>多方 49% / 空方 51%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">成本端原油地缘反弹带动 FU 五日 +12%，但日线仍空、J 值 114 超买、持仓大幅增空；定性为反弹沽空。</div>
+<div class="targets">
+<div><small>入场区间</small><b>4,080~4,130</b></div>
+<div><small>目标 1 / 2</small><b>3,900 / 3,800</b></div>
+<div><small>止损</small><b>4,200</b></div>
+<div><small>基准收盘</small><b>4,057</b></div>
+</div></div>
+
+<h2>六维数据全景</h2>
+<div class="grid6"><div class="card"><h3>① 库存<span class="tag">中性</span></h3><ul><li>新加坡/舟山最新库存权威口径未获取</li><li>高硫发电需求进入季节性淡季，船燃需求平稳</li><li>库存维度证据不足</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">中性</span></h3><ul><li>上期所燃料油仓单未获取；总持仓 10.91 万手（-1,113）</li><li>今日减仓上涨，空头回补驱动</li><li>仓单维度不构成有效证据</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏多</span></h3><ul><li>FU2701 4,057 &gt; 2703 3,839 &gt; 2705 3,626，深度 backwardation，1-5 价差 +431</li><li>与原油同源的成本与近端紧张，back 幅度大于 SC</li><li>back 结构对近月有支撑</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:70%"></div></div><span>7/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏空</span></h3><ul><li>EMA5 3,958 &lt; EMA20 4,080 &lt; EMA60 4,135，收盘 4,057 仍低于 EMA20</li><li>MACD 零轴下 DIF -164.3 / DEA -177.0，红柱 25.4；RSI 47.1；J 值 114.2 超买</li><li>%B 0.540；ADX 33.7，-DI 25.1 &gt; +DI 19.3；5 日 +12.10%、20 日 -20.15%</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">中性</span></h3><ul><li>成本端原油受吉赞炼厂遇袭、霍尔木兹触雷提振，能化普涨</li><li>需求端船燃平稳、高硫发电淡季，无独立驱动</li><li>FU 的涨跌主要由原油成本传导决定</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏空</span></h3><ul><li>前20净空 -2,250 手（当日 -5,708），单日大幅增空</li><li>多集中度 59.6% / 空头 61.5%</li><li>持仓日志仅 1 日数据，趋势参考有限（不可编造连续变化）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div></div>
+
+<h2>技术面深度面板</h2>
+<div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期：四连阳反弹但未收复 EMA20；中期：EMA20/EMA60 向下，空头排列</div>
+<div class="kv"><div class="k">关键价位</div>支撑 3,958（EMA5）/ 3,897（今日低）/ 3,535（20日低）；压力 4,080（EMA20）/ 4,106（今日高）/ 4,135（EMA60）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="s">▼ EMA5&lt;EMA20&lt;EMA60 空头排列</b><b class="s">▼ 收盘 4,057 低于 EMA20</b><b class="s">▼ J 值 114.2 严重超买</b><b class="s">▼ 今日减仓 1,113 上涨，空头回补为主</b><b class="b">▲ 5 日 +12.10%，突破短期下降趋势线</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>11-25 低点 3,535 起四连阳，今日上探 4,106 遇阻回落收 4,057；4,080（EMA20）为反弹分水岭</div>
+<div class="kv"><div class="k">量能验证</div>成交 51.2 万手（0.82 倍 5 日均量），持仓 -1,113，减仓反弹说明空头回补而非多头进攻</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空，反弹至 EMA20 附近沽空，突破 4,135 则离场</div>
+</div></div>
+
+<h2>持仓席位面板</h2>
+<div class="panel">
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<div><small>前20净持仓</small><b>-2,250 手</b></div>
+<div><small>当日变化</small><b>-5,708 手</b></div>
+<div><small>趋势</small><b style="font-size:13px">单日大幅增空，日志仅 1 日数据，趋势参考有限</b></div>
+<div><small>集中度</small><b style="font-size:13px">多 59.6% / 空 61.5%</b></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px">
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">多头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">多单</th><th class="num">增减</th></tr></thead><tbody><tr><td colspan="3" style="color:#8b98a9">数据不可用</td></tr></tbody></table></div>
+<div><div class="k" style="color:var(--muted);font-size:12px;margin-bottom:6px">空头前 5 席位</div><table><thead><tr><th>席位</th><th class="num">空单</th><th class="num">增减</th></tr></thead><tbody><tr><td colspan="3" style="color:#8b98a9">数据不可用</td></tr></tbody></table></div>
+</div>
+<div class="note">数据日期 2026-12-01，前20名会员合计，来源 akshare；FU 席位明细未能获取，仅有合计口径。持仓日志中 FU 仅 1 个交易日记录，不做连续趋势推断。</div>
+</div>
+
+<h2>期限结构</h2>
+<div class="panel"><div class="curve"><div class="col"><div class="v">4,057</div><div class="b" style="height:170px"></div><div class="lb">FU2701</div></div><div class="col"><div class="v">3,839</div><div class="b" style="height:104px"></div><div class="lb">FU2703</div></div><div class="col"><div class="v">3,626</div><div class="b" style="height:40px"></div><div class="lb">FU2705</div></div></div><div class="note">深度 backwardation，1-5 价差 +431，近端紧张程度甚于原油</div></div>
+
+<h2>双周期趋势与入场位置</h2>
+<div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>- / -</b></div>
+<div><small>小时趋势</small><b>- / -</b></div>
+<div><small>日线 %B</small><b>-</b></div>
+<div><small>小时 %B</small><b>-</b></div>
+<div><small>距小时EMA10</small><b>- ATR</b></div>
+<div><small>位置评分</small><b>-</b></div>
+</div>
+<div class="note">规则判定：<b class="no">未通过</b>　原因：无　（日线定方向、小时定位置；评分 = 方向一致 40 + 位置 30 + 确认 20 + 赔率 10）</div></div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">ROUND 1 · 立论陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席 · 立论</h4><p>多头的核心是“深度 back + 成本支撑”：1-5 价差 +431 说明近月现货并不宽松，原油在霍尔木兹与吉赞事件后维持强势，成本端上移直接抬升 FU 估值。今日 4,057 已站上 EMA5，四连阳突破短期下降趋势线，MACD 红柱 25.4 转正，4,080 一旦收复将打开至 4,135 的空间。</p></div><div class="side bear"><h4>🐻 空头首席 · 立论</h4><p>空头的核心是“反弹是成本传导而非需求驱动”：FU 五日 +12.10%，但 20 日仍 -20.15%，涨幅完全来自原油地缘反弹的成本抬升，高硫发电进入淡季、船燃需求平稳，自身没有独立上涨逻辑。技术面 EMA20 4,080、EMA60 4,135 向下压制，今日上探 4,106 即回落，J 值 114.2 严重超买。持仓前20净空单日增 5,708 手，资金在反弹中加空。</p></div></div><div class="round">ROUND 2 · 交叉驳斥</div><div class="debate"><div class="side bull"><h4>🐂 多头首席 · 驳斥</h4><p>空头把“成本传导”贬低为无效逻辑，但 FU 的定价本来就有 70% 由原油决定，原油因吉赞遇袭维持强势，FU 的成本抬升是真实的。技术面今日虽冲高回落，但收盘 4,057 仍高于昨日 4,049，四连阳结构未破；空头在 4,080 下方加空 5,708 手，一旦原油突破 610.8，空头将被逼仓。</p></div><div class="side bear"><h4>🐻 空头首席 · 驳斥</h4><p>多头把“深度 back”当成上涨理由，但 back 是近月现货紧张的结果，不是期货继续上涨的驱动；FU 的 20 日 -20.15% 与 5 日 +12.10% 的对比说明这只是一次超跌反弹。你们引用的成本支撑依赖原油，而原油自身 EMA 空头排列、OPEC+ 增产，成本端随时可能反向。J 值 114.2 是过去半年最超买的位置之一。</p></div></div><div class="round">ROUND 3 · 最终陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席 · 终辩</h4><p>多头的胜负手是“成本 + back”：原油强势与 1-5 价差 431 决定 FU 的下方空间有限。策略上 4,000~4,020 做多，止损 3,940，目标 4,150/4,230。</p></div><div class="side bear"><h4>🐻 空头首席 · 终辩</h4><p>空头的胜负手是“超买 + 均线压制”：J 值 114.2、20 日 -20.15%，4,080~4,135 是 EMA20/EMA60 的双重压力，反弹空间被压缩。策略上 4,080~4,130 沽空，止损 4,200，目标 3,900/3,800。</p></div></div>
+
+<h2>最终裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th class="num">多</th><th class="num">空</th><th>理由</th></tr></thead>
+<tbody><tr><td>库存</td><td class="num pos-up">5</td><td class="num pos-dn">5</td><td>无权威口径</td></tr><tr><td>仓单</td><td class="num pos-up">5</td><td class="num pos-dn">5</td><td>仓单缺失</td></tr><tr><td>期限结构</td><td class="num pos-up">7</td><td class="num pos-dn">3</td><td>深度 back，1-5 +431</td></tr><tr><td>技术面</td><td class="num pos-up">3</td><td class="num pos-dn">7</td><td>EMA 空头排列、J 值 114 超买</td></tr><tr><td>新闻基本面</td><td class="num pos-up">4</td><td class="num pos-dn">6</td><td>成本端反弹但自身需求淡季</td></tr><tr><td>持仓席位</td><td class="num pos-up">3</td><td class="num pos-dn">7</td><td>净空单日增 5,708 手</td></tr><tr><td><b>合计</b></td><td class="num pos-up"><b>27</b></td><td class="num pos-dn"><b>33</b></td><td>最高 60 分（缺失维度计 0）</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">多方最强点</div>1-5 价差 +431 的深度 back + 原油成本抬升</div>
+<div class="kv"><div class="k">空方最强点</div>J 值 114.2 超买 + EMA20/60 双重压制 + 单日增空 5,708 手</div>
+<div class="kv"><div class="k">决策方案</div>方向 <b style="color:#2fbf71">空</b>；入场 4,080~4,130；目标 3,900 / 3,800；止损 4,200；窗口 1~3 个交易日；胜率 多 49% / 空 51%</div>
+<div class="kv"><div class="k">风险提示</div>若原油突破 620、地缘冲突升级，FU 可能跟随冲上 4,200，止损被触发；FU 波动率高于原油，仓位需相应降低。</div>
+</div></div>
+
+<h2>置信度</h2>
+<div class="panel">
+<div class="tl" style="grid-template-columns:repeat(4,1fr)">
+<div><small>基础置信度</small><b>44%</b></div>
+<div><small>校准系数</small><b style="font-size:13px"><50 档 ×1.23（n=18，已应用）</b></div>
+<div><small>最终置信度</small><b>54.1%</b></div>
+<div><small>触发窗口</small><b style="font-size:13px">1~3 个交易日</b></div>
+</div>
+<div class="kv" style="margin-top:14px"><div class="k">评判依据</div><ul style="list-style:none;font-size:13px;color:#bfcbdb"><li>信号共振：技术偏空、期限偏多，共振度中等</li><li>持仓趋势：仅 1 日数据，无法验证连续性</li><li>技术形态：反弹至 EMA20 遇阻，超买</li><li>基本面明确度：成本驱动明确，自身供需平淡</li></ul></div>
+<div class="note">校准口径：confidence-factors.json（asof 2026-12-01，近 5 日复盘，min_samples=5）。最终置信度 = 基础置信度 × 档位系数，裁剪至 10%~95%。由原品种沥青、苯乙烯（校准置信度 57.8%）低于 60% 触发关联品种分析。FU 校准置信度 54.1% 低于两者的 57.8%，故不替换。近 5 日无 FU 预测记录。</div>
+</div>
+
+<div class="foot">
+<p>数据来源：新浪财经期货日 K 与小时线（日线 143 根、小时 416 根）、akshare/交易所持仓排名、交易所仓单日报、同花顺 iFinD 资讯与研报（2026-11-18 ~ 2026-12-01）、commodity_relations.yaml。</p>
+<p>本报告由 AI 依据「6 大维度 + 3 轮多空辩论 + 总决策官裁决」框架自动生成，所有数据均标注日期与来源，缺失维度已明确标注、不计分。报告不构成投资建议，据此操作风险自担。</p>
+</div>
+</div></body></html>
