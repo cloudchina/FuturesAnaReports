@@ -1,0 +1,62 @@
+{
+  "asof": "2026-12-02",
+  "fetched_at": "2026-12-02T19:35:44",
+  "source": "SHFE新址/CZCE/GFEX官方/DCE(或EM回退)",
+  "warehouse": {
+    "BU": {
+      "date": "20261202",
+      "receipts": 0.0,
+      "chg": 0.0,
+      "source": "SHFE 仓单日报（官网新址）"
+    },
+    "CJ": {
+      "date": "20261202",
+      "receipts": 0.0,
+      "chg": 0.0,
+      "forecast": 0.0,
+      "source": "CZCE 仓单日报"
+    },
+    "MA": {
+      "date": "20261202",
+      "receipts": 3498.0,
+      "chg": -80.0,
+      "forecast": 0.0,
+      "source": "CZCE 仓单日报"
+    },
+    "LC": {
+      "date": "20261202",
+      "receipts": 13146.0,
+      "chg": 2560.0,
+      "source": "GFEX 仓单日报（官方JSON）"
+    },
+    "EB": {
+      "date": "2026-11-30",
+      "receipts": 0.0,
+      "chg": -260.0,
+      "source": "EM 库存（DCE仓单接口412反爬，代理口径）",
+      "note": "非严格仓单，仅作库存维度参考"
+    },
+    "LH": {
+      "date": "2026-11-30",
+      "receipts": 0.0,
+      "chg": -637.0,
+      "source": "EM 库存（DCE仓单接口412反爬，代理口径）",
+      "note": "非严格仓单，仅作库存维度参考"
+    },
+    "JM": {
+      "date": "2026-11-23",
+      "receipts": 0.0,
+      "chg": -1359.0,
+      "source": "EM 库存（DCE仓单接口412反爬，代理口径）",
+      "note": "非严格仓单，仅作库存维度参考"
+    },
+    "JD": {
+      "date": "2026-12-02",
+      "receipts": 2.0,
+      "chg": 2.0,
+      "source": "EM 库存（DCE仓单接口412反爬，代理口径）",
+      "note": "非严格仓单，仅作库存维度参考"
+    }
+  },
+  "errors": {}
+}
