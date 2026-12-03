@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>苯乙烯 <span>EB2701</span></h1>
+<div class="meta">
+<div>大连商品交易所　报告日期 <b>2026-12-03</b></div>
+<div>收盘 <b>8744</b></div>
+<div>涨跌 <b class="chg-dn">-3 (-0.03%)</b></div>
+<div>持仓 <b>291,847</b> <span class="pos-up"></span></div>
+<div>成交 <b>996,859</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#ef4b56;letter-spacing:.1em">多</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 37.8%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#ef4b56;border:1px solid #ef4b56">多</div>
+<div class="win">胜率评估 <b>多方 54% / 空方 46%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">江苏港口样本库存仅 2.28 万吨、环比 -21.92% 至极低，非一体化利润倒挂倒逼供应收缩，前 20 净空连续 5 日回补；MACD 红柱 +110 修复，但终端需求偏弱、价格已反弹至区间上沿（8400-8900），回调至 EMA20 附近低吸、不追高。</div>
+<div class="targets">
+<div><small>入场区间</small><b>8680~8760</b></div>
+<div><small>目标 1 / 2</small><b>8900 / 9050</b></div>
+<div><small>止损</small><b>8560</b></div>
+<div><small>基准收盘</small><b>8744</b></div>
+</div></div>
+
+<h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>54% 基础 × 50-59 档 ×0.7（n=11，已应用） = <b>37.8%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-03/confidence-factors.json）</div>
+<div class="note">基础置信度 = 结论在预期窗口内触发的主观概率；校准后置信度用于 60% 关联品种替换阈值判断。近 5 日方向命中率整体偏中性，50-59 档下修、<50 档上修以纠正系统性偏差。</div></div>
+
+<h2>六维数据全景</h2><div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏多</span></h3><ul><li>江苏港口样本库存 2.28 万吨（11/30），环比 -0.64 万吨（-21.92%），去库至极低</li><li>周产量 32.43 万吨（-0.27），开工率 64.66%（-0.54%）</li><li>非一体化利润 -103 元/吨倒挂，倒逼供应收缩</li><li>来源：隆众/卓创（Wind）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:80%"></div></div><span>8/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">偏空</span></h3><ul><li>EB 仓单 200 张（+200），来源：EM 库存（DCE 接口反爬回退，2026-12-03）</li><li>仓单低位但边际增加</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏多</span></h3><ul><li>2701→2705：8744→8528，前→后 -2.47%，backwardation</li><li>近月升水，港口低库存支撑近端</li><li>来源：新浪财经日线</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:70%"></div></div><span>7/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏多</span></h3><ul><li>收盘 8744 持平，5 日 +5.03%；MACD 红柱 +110.7 修复</li><li>RSI 47.3，KDJ-J 94.6 偏高，%B 0.702</li><li>价格站上 EMA5/10，但 EMA60（8835）仍压制，中期未反转</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏多</span></h3><ul><li>中东资源流出受阻、出口高，12 月供需偏紧平衡</li><li>原油维持高位成本端支撑；纯苯价格坚挺</li><li>终端需求偏弱，EPS 出口尚可但内需一般</li><li>预计 EB2701 区间 8400-8900（华联/南华期货）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏多</span></h3><ul><li>前20净空 -4386 手，单日 +1183，窗口 +1246，连续 5 日净空回补</li><li>多/空集中度 66.2%/67.8%，势均力敌但空头持续撤退</li><li>数据日期 2026-11-30（当日未发布，回退最近交易日），来源 akshare</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div></div>
+
+<h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期震荡反弹，价格站上 EMA5/10 但 EMA60（8835）压制；中期仍处下行通道，强度评级：弱</div>
+<div class="kv"><div class="k">关键价位</div>支撑：8680（EMA20）/ 8562（布林中轨）/ 8062（20日低）；压力：8908（今日高）/ 9050（目标）/ 9132（20日高）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ MACD 红柱 +110.7 修复</b><b class="b">▲ 港口库存 -21.92% 极低</b><b class="b">▲ back -2.47%</b><b class="b">▲ 前20净空连续 5 日回补</b> <b class="s">▼ EMA60 压制中期未反转</b><b class="s">▼ KDJ-J 94.6 超买</b><b class="s">▼ 终端需求偏弱</b><b class="s">▼ 价格已至区间上沿（8400-8900）</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>MACD 底背离推动反弹，价格逼近 EMA60（8835）关键位；今日冲高 8908 回落收平，上影 164 显示上方有压</div>
+<div class="kv"><div class="k">量能验证</div>今日成交 99.7 万手、持仓 29.2 万手（-925），价平仓减；5 日均量 121.3 万手高于 20 日 80.2 万手，放量反弹后动能减弱</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏多但 EMA60 关键位需确认，且短线超买，宜回踩 EMA20 附近低吸；强度评级：弱</div>
+</div></div>
+
+<h2>持仓席位面板</h2><div class="panel"><div class="note" style="margin-bottom:8px">数据日期：<b>20261130</b>　EB EB2701 -4386 +1183 +1246 5日↑ 66.2%/67.8% 净空减仓　来源：akshare（交易所持仓排名），跨日日志 positions-log.csv</div>
+<table><thead><tr><th>名次</th><th>多头席位</th><th>多单</th><th>增减</th><th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>2</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>3</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>4</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>5</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr></tbody></table>
+<div class="note">前20净持仓：<b></b> 手（当日 ）；多/空集中度 /。连续趋势见「持仓席位」维度。</div></div>
+
+<h2>期限结构</h2><div class="panel"><div class="curve"><div class="col"><div class="v">8744</div><div class="b" style="height:180px"></div><div class="lb">EB2701</div></div><div class="col"><div class="v">8653</div><div class="b" style="height:116px"></div><div class="lb">EB2702</div></div><div class="col"><div class="v">8638</div><div class="b" style="height:106px"></div><div class="lb">EB2703</div></div><div class="col"><div class="v">8591</div><div class="b" style="height:73px"></div><div class="lb">EB2704</div></div><div class="col"><div class="v">8528</div><div class="b" style="height:30px"></div><div class="lb">EB2705</div></div></div><div class="note">backwardation(远月贴水)，前→后 -2.47%（数据日期 2026-12-03，来源：新浪财经日线）</div></div>
+
+<h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>震荡 / 弱</b></div>
+<div><small>小时趋势</small><b>多 / 强</b></div>
+<div><small>日线 %B</small><b>0.70</b></div>
+<div><small>小时 %B</small><b>0.75</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>0.66</b></div>
+<div><small>位置评分</small><b>15.00</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class="no"><b>未通过</b></span>　不在日线区间下沿（%B 0.70，距20日低 2.41ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；盈亏比不足（0.57<1.5）；位置评分不足（15<60）</div>
+</div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">第一轮 · 立论陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>苯乙烯的核心矛盾在供应端而非需求端。江苏港口库存 2.28 万吨、环比 -21.92% 至极低水平，非一体化利润倒挂（-103 元/吨）倒逼装置降负，周产量 32.43 万吨小幅下降、开工率 64.66% 回落。供应收缩+低库存给价格提供了坚实的下沿支撑。技术面 MACD 红柱 +110.7 持续修复，5 日累计 +5.03%，前 20 净空连续 5 日回补（窗口 +1246），空头正在撤退。back -2.47% 也指向近端偏紧。回调至 EMA20（8680）附近做多，目标 8900/9050。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>苯乙烯反弹已基本到位，现价 8744 处于机构预测区间 8400-8900 的上沿。终端需求偏弱是硬伤——EPS 出口尚可但内需一般，下游对高价原料抵触。技术面 EMA60（8835）近在咫尺构成强压，KDJ-J 94.6 已超买，今日冲高 8908 回落收平、上影 164 点，上方抛压明显。持仓虽净空回补但多空集中度 66.2%/67.8% 势均力敌，缺乏方向性资金。追多的盈亏比很差。</p></div></div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头驳斥</h4><p>空头的‘需求弱、区间上沿’论点站在静态视角。库存 -21.92% 是实打实的去库，需求弱已被 price-in，边际上供应收缩的力量更强。价格确实在 8400-8900 区间上沿，但区间上沿不等于不能突破——库存极低+空头持续回补的背景下，向上突破的概率大于向下。EMA60 压制是中期问题，不影响 1-3 日的反弹交易。</p></div>
+<div class="side bear"><h4>🐻 空头驳斥</h4><p>多头把库存去化当成单边利好，但 2.28 万吨是样本口径，绝对低库存下的边际去库对价格弹性递减；且非一体化降负的同时一体化装置仍在生产，总供应并未大幅收缩。‘空头回补’恰恰说明没有新多入场——回补结束后买盘枯竭，价格自然回落。EMA60 压制是中期事实，1-3 日内难以突破。</p></div></div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头终局</h4><p>胜负手是极低库存+空头回补的双重推动：港口 2.28 万吨库存为多头提供安全边际，前 20 净空连续 5 日回补为价格提供买盘。回踩 8680-8760 做多，止损 8560，目标 8900/9050。</p></div>
+<div class="side bear"><h4>🐻 空头终局</h4><p>胜负手是位置：现价 8744 在区间上沿+EMA60 下方+KDJ 超买，追多盈亏比不足。即便看多，也应等回踩 8680（EMA20）再介入，而非现价追多；若直接回落破 EMA20，则多头逻辑证伪。</p></div></div>
+
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class="num">8</td><td class="num">2</td><td>港口库存 -21.92% 极低</td></tr><tr><td>仓单</td><td class="num">4</td><td class="num">6</td><td>仓单边际增加</td></tr><tr><td>期限结构</td><td class="num">7</td><td class="num">3</td><td>back -2.47%</td></tr><tr><td>技术面</td><td class="num">6</td><td class="num">4</td><td>反弹但 EMA60 压制</td></tr><tr><td>基本面</td><td class="num">6</td><td class="num">4</td><td>供应收缩 vs 需求弱</td></tr><tr><td>持仓</td><td class="num">6</td><td class="num">4</td><td>净空连续 5 日回补</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>多：港口库存极低+非一体化利润倒挂倒逼供应收缩，下沿支撑坚实；空：终端需求弱+价格在区间上沿，上方空间受限</div>
+<div class="kv"><div class="k">双方最弱点</div>多：EMA60（8835）压制，中期下行趋势未扭转；空：今日冲高回落长上影，KDJ 超买</div>
+<div class="kv"><div class="k">裁决方案</div>综合多方 54% / 空方 46%。方向：多。供应收缩+低库存构成下沿支撑，空头连续回补提供买盘，但 EMA60 压制+需求弱限制高度。不追高，回踩 EMA20（8680）附近低吸。入场 8680-8760，目标 8900/9050，止损 8560，窗口 1-3 日。校准后置信度 37.8%，低于 60%，但关联品种 SC/FU 置信度未超过本品种，保留原品种。</div>
+<div class="kv"><div class="k">风险提示</div>若港口库存重新累库或原油大幅回落，支撑失效；EMA60 处若放量突破则空方逻辑证伪。</div>
+</div></div>
+
+<div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线/持仓）、交易所仓单日报、iFinD（新闻基本面）、akshare（持仓席位）、仓库持久化复盘引擎。报告生成时间 2026-12-03。</p></div>
+</div></body></html>

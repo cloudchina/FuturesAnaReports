@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>红枣 <span>CJ2705</span></h1>
+<div class="meta">
+<div>郑州商品交易所　报告日期 <b>2026-12-03</b></div>
+<div>收盘 <b>5740</b></div>
+<div>涨跌 <b class="chg-up">+5 (+0.09%)</b></div>
+<div>持仓 <b>231,847</b> <span class="pos-up"></span></div>
+<div>成交 <b>121,376</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 37.8%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>空方 55% / 多方 45%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">结转库存创近八个产季最高、新季增产不增质，库存消费比 64.9%，供强需弱；日线空头排列+MACD 绿柱，前 20 净空 -21966 且当日 -5214 增仓空单。但 RSI 23.3、%B 0.099 极度超卖，消费旺季临近，反弹至 EMA10 附近沽空、严禁追空。</div>
+<div class="targets">
+<div><small>入场区间</small><b>5780~5880</b></div>
+<div><small>目标 1 / 2</small><b>5580 / 5400</b></div>
+<div><small>止损</small><b>5980</b></div>
+<div><small>基准收盘</small><b>5740</b></div>
+</div></div>
+
+<h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>54% 基础 × 50-59 档 ×0.7（n=11，已应用） = <b>37.8%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-03/confidence-factors.json）</div>
+<div class="note">基础置信度 = 结论在预期窗口内触发的主观概率；校准后置信度用于 60% 关联品种替换阈值判断。近 5 日方向命中率整体偏中性，50-59 档下修、<50 档上修以纠正系统性偏差。</div></div>
+
+<h2>六维数据全景</h2><div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏空</span></h3><ul><li>2026/27 年度结转库存约 34 万吨 + 新季产量约 60 万吨，总供给 90 万吨+</li><li>年消费 55-60 万吨，库存消费比 64.9%，创近 8 个产季最高</li><li>年末库存可支撑逾 7 个月消费，供强需弱格局明确</li><li>来源：卓创/新疆红枣协会（Wind 转载）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">中性</span></h3><ul><li>CJ 仓单 0 张（+0），来源：CZCE 仓单日报（20261203）</li><li>新枣仓单尚未大量注册，暂无近月交割压制</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">中性</span></h3><ul><li>2701→2709：5735→6000，前→后 +4.62%，轻度 contango</li><li>远月小幅升水，结构中性</li><li>来源：新浪财经日线</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏空但超卖</span></h3><ul><li>日线空头排列，EMA60 斜率 -1.93% 加速下行；20 日 -13.16%</li><li>MACD 零轴下方绿柱 -30.4，弱势</li><li>RSI 23.3、KDJ-J 5.5、WR -94，极度超卖；%B 0.099 贴下轨</li><li>技术破位明确，但超卖严重，随时可能技术性反弹</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏空</span></h3><ul><li>高结转库存+新季增产不增质，旺季不旺，产区余货仍多</li><li>12 月至明年年初进入消费旺季（年货/备货），价格或先抑后扬</li><li>销区市场走货一般，价格传导滞后</li><li>机构：中长期底部由供需决定，短期或有反复（光大期货）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏空</span></h3><ul><li>前20净空 -21966 手，单日 -5214（增仓空单），窗口 -3955（1 日↓）</li><li>多/空集中度 47.0%/56.5%，空头集中度更高且加空</li><li>数据日期 2026-12-03，来源 akshare/positions-log.csv</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div></div>
+
+<h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期（日K）空头趋势，均线空头排列、EMA60 加速下行；但极度超卖，强度评级：中</div>
+<div class="kv"><div class="k">关键价位</div>支撑：5710（今日低）/ 5695（20/60日低）/ 5638（布林下轨）；压力：5939（EMA10）/ 6154（布林中轨）/ 6669（布林上轨）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ RSI 23.3、WR -94 极度超卖</b><b class="b">▲ %B 0.099 贴下轨</b><b class="b">▲ 消费旺季临近</b><b class="b">▲ 技术性反弹随时出现</b> <b class="s">▼ 日线空头排列 EMA60 下行</b><b class="s">▼ MACD 绿柱 -30.4</b><b class="s">▼ 库存消费比 64.9% 8季最高</b><b class="s">▼ 前20净空 -5214 增仓空单</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>空头排列+布林开口向下，价格沿下轨运行，弱势明确；但连续超卖后布林下轨（5638）支撑，技术性反弹一触即发</div>
+<div class="kv"><div class="k">量能验证</div>今日成交 12.1 万手、持仓 23.2 万手（+8919 增仓），价平仓增；5 日均量 13.2 万手高于 20 日 8.3 万手，放量但价止跌，低位有承接</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空但极度超卖，严禁追空，反弹至 EMA10 附近沽空；强度评级：中</div>
+</div></div>
+
+<h2>持仓席位面板</h2><div class="panel"><div class="note" style="margin-bottom:8px">数据日期：<b>20261203</b>　CJ CJ2705 -21966 -5214 -3955 1日↓ 47.0%/56.5% 净空增仓（换月）　来源：akshare（交易所持仓排名），跨日日志 positions-log.csv</div>
+<table><thead><tr><th>名次</th><th>多头席位</th><th>多单</th><th>增减</th><th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>2</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>3</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>4</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>5</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr></tbody></table>
+<div class="note">前20净持仓：<b></b> 手（当日 ）；多/空集中度 /。连续趋势见「持仓席位」维度。</div></div>
+
+<h2>期限结构</h2><div class="panel"><div class="curve"><div class="col"><div class="v">5735</div><div class="b" style="height:61px"></div><div class="lb">CJ2701</div></div><div class="col"><div class="v">5665</div><div class="b" style="height:30px"></div><div class="lb">CJ2703</div></div><div class="col"><div class="v">5740</div><div class="b" style="height:63px"></div><div class="lb">CJ2705</div></div><div class="col"><div class="v">5835</div><div class="b" style="height:106px"></div><div class="lb">CJ2707</div></div><div class="col"><div class="v">6000</div><div class="b" style="height:180px"></div><div class="lb">CJ2709</div></div></div><div class="note">contango(远月升水)，前→后 4.621%（数据日期 2026-12-03，来源：新浪财经日线）</div></div>
+
+<h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 强</b></div>
+<div><small>小时趋势</small><b>空 / 强</b></div>
+<div><small>日线 %B</small><b>0.10</b></div>
+<div><small>小时 %B</small><b>0.24</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>-1.35</b></div>
+<div><small>位置评分</small><b>69.60</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class="ok"><b>通过</b></span></div>
+</div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">第一轮 · 立论陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>红枣的多头唯一寄托在超卖反弹，而非基本面反转。RSI 23.3、WR -94、%B 0.099 贴布林下轨，连续极度超卖后技术性反弹随时可能出现；消费旺季临近（年货/备货），存在阶段性补库需求。但必须清醒：库存消费比 64.9% 创近 8 季最高、结转 34 万吨+新产 60 万吨 vs 消费 55-60 万吨，供强需弱格局未变，前 20 净空当日 -5214 大幅增仓空单。因此多头仅适合做超跌反弹的快进快出，不构成趋势性机会，方向上仍以反弹沽空为主。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>红枣空头逻辑坚实且未被证伪：结转库存创近八个产季最高、新季增产不增质，库存消费比 64.9% 为 8 季之最，年末库存可支撑 7 个月消费。供强需弱、旺季不旺是主基调。技术面日线空头排列、EMA60 加速下行（斜率 -1.93%）、MACD 绿柱，20 日跌 13.16%，趋势明确向下。持仓面前 20 净空 -21966 且当日 -5214 增仓空单、窗口 -3955，空头主动加仓。反弹高度有限，逢高沽空。</p></div></div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头驳斥</h4><p>空头的‘超卖不是反转’判断正确，但超卖程度已极端（WR -94、KDJ-J 5.5），继续追空的胜率快速下降。反弹沽空比追空安全得多——等待价格反抽至 EMA10（5939）附近再介入空单，既利用了趋势，又规避了低位反弹风险。</p></div>
+<div class="side bear"><h4>🐻 空头驳斥</h4><p>多头拿‘超卖反弹’说事，但 CJ 的超卖已经持续——RSI 从 28 到 23 仍在下跌，说明在强趋势中超卖可以更超卖。消费旺季临近是事实，但高库存下旺季不旺已被反复验证。反弹即使出现也只是技术性的，目标 5939（EMA10）附近即遇阻。持仓面空头增仓而非回补，说明空头有信心持有，与 LH 的空头回补不同。</p></div></div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头终局</h4><p>胜负手是位置管理：方向偏空但严禁追空，反弹至 5780-5880 沽空，止损 5980，目标 5580/5400。基本面（高库存）与技术面（空头排列）同向，但入场位置决定盈亏比。</p></div>
+<div class="side bear"><h4>🐻 空头终局</h4><p>胜负手是基本面与资金面共振：8 季最高库存+空头主动增仓，构成空头的核心护城河。反弹至 EMA10 附近沽空，止损 5980，目标 5580/5400。超卖不追空，但逢高坚决沽空。</p></div></div>
+
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class="num">3</td><td class="num">7</td><td>8 季最高库存消费比</td></tr><tr><td>仓单</td><td class="num">5</td><td class="num">5</td><td>仓单零中性</td></tr><tr><td>期限结构</td><td class="num">5</td><td class="num">5</td><td>轻度 contango 中性</td></tr><tr><td>技术面</td><td class="num">5</td><td class="num">5</td><td>空头排列但极度超卖</td></tr><tr><td>基本面</td><td class="num">3</td><td class="num">7</td><td>供强需弱 旺季不旺</td></tr><tr><td>持仓</td><td class="num">4</td><td class="num">6</td><td>净空 -5214 增仓空单</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>多：8 季最高库存+空头主动增仓，基本面与资金面共振；空：极度超卖+消费旺季临近，技术性反弹随时出现</div>
+<div class="kv"><div class="k">双方最弱点</div>多：RSI 23.3、%B 0.099 极端超卖，追空风险大；空：反弹目标位 EMA10 附近即遇阻，缺乏持续性利多</div>
+<div class="kv"><div class="k">裁决方案</div>综合空方 55% / 多方 45%。方向：空。高库存+供强需弱+空头排列+空头增仓，方向偏空；但 RSI 23.3、WR -94 极度超卖，严禁追空，反弹至 EMA10（5939）附近沽空。入场 5780-5880，目标 5580/5400，止损 5980，窗口 1-3 日。</div>
+<div class="kv"><div class="k">风险提示</div>若消费旺季超预期或产区减产，反弹可能演变为反转；连续超卖下波动放大，止损需留足空间。</div>
+</div></div>
+
+<div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线/持仓）、交易所仓单日报、iFinD（新闻基本面）、akshare（持仓席位）、仓库持久化复盘引擎。报告生成时间 2026-12-03。</p></div>
+</div></body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>碳酸锂 <span>LC2701</span></h1>
+<div class="meta">
+<div>广州期货交易所　报告日期 <b>2026-12-03</b></div>
+<div>收盘 <b>88520</b></div>
+<div>涨跌 <b class="chg-up">+2640 (+3.07%)</b></div>
+<div>持仓 <b>258,935</b> <span class="pos-up"></span></div>
+<div>成交 <b>328,723</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#8b98a9;letter-spacing:.1em">中性</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 58.5%</div></div></div>
+
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#8b98a9;border:1px solid #8b98a9">中性</div>
+<div class="win">胜率评估 <b>多方 50% / 空方 50%</b>　|　预期窗口 1~5 个交易日</div></div>
+<div class="core">近 5 次沽空均被止损（方向命中率 0/5），反向证据复核：失败源于反弹中过早介入、止损被波动扫掉；今日 +3.07%、5 日 +8.6% 为空头回补+供应扰动驱动，短期轧空风险仍在，但中期供应宽松未改（仓单 +816 至 13962），上下两难，中性观望、不追多不追空。</div>
+<div class="targets">
+<div><small>入场区间</small><b>—~—</b></div>
+<div><small>目标 1 / 2</small><b>— / —</b></div>
+<div><small>止损</small><b>—</b></div>
+<div><small>基准收盘</small><b>88520</b></div>
+</div></div>
+
+<h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>45% 基础 × <50 档 ×1.3（n=12，已应用） = <b>58.5%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-03/confidence-factors.json）</div>
+<div class="note">基础置信度 = 结论在预期窗口内触发的主观概率；校准后置信度用于 60% 关联品种替换阈值判断。近 5 日方向命中率整体偏中性，50-59 档下修、<50 档上修以纠正系统性偏差。</div></div>
+
+<h2>六维数据全景</h2><div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏空</span></h3><ul><li>中期供应宽松：海外矿石供应增长、国内云母矿山复产放量，锂矿短缺缓解</li><li>国内盐湖季节性减产，但南美盐湖恢复+进口补充</li><li>电芯企业动力电芯去库，2027Q1 动力需求悲观；储能电芯供不应求</li><li>来源：SMM、上海有色网（Wind 转载）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">偏空</span></h3><ul><li>LC 仓单 13962 张（+816），来源：GFEX 仓单日报（官方 JSON，20261203）</li><li>仓单持续累积，可交割货源增加，中期压制</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏多(近月略强)</span></h3><ul><li>2701→2706：88520→86740，前→后 -2.01%，轻度 backwardation</li><li>近月略升水，现货因供应扰动偏紧</li><li>来源：新浪财经日线</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">中性（反弹中）</span></h3><ul><li>日线仍空头排列（EMA60 远在上），但 5 日 +8.59% 强势反弹</li><li>MACD 零轴下方红柱 +1622 快速修复，底背离明显</li><li>RSI 46.3，%B 0.529 回到中轨上方；今日 +3.07% 收高</li><li>短期轧空动能强，但中期下行趋势未扭转</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">中性偏多（短）</span></h3><ul><li>供应扰动推动锂价反弹，12-2 一度涨超 6% 突破 89000</li><li>周涨 4.7% 由空头回补+稳定生产驱动</li><li>中期宽松未改：2027 年锂矿供应预计大幅增长</li><li>机构：短期反弹动能仍在，但不追高（SMM 评述）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">中性（减仓）</span></h3><ul><li>前20净空 -6926 手，单日 +203（小幅回补），多空双减（多 -13877、空 -14080）</li><li>多/空集中度 77.2%/79.9% 双高，减仓上涨=空头回补驱动</li><li>⚠ 近 5 次沽空全部止损（0/5），反向证据复核：该方向近期失效风险高</li><li>数据日期 2026-12-03，来源 akshare/positions-log.csv</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div></div>
+
+<h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期（日K）仍处下行通道但强势反弹，MACD 底背离；中期 EMA60 远在上，强度评级：弱偏中</div>
+<div class="kv"><div class="k">关键价位</div>支撑：86460（EMA10）/ 81416（布林下轨）/ 80580（20日低）；压力：90960（今日高）/ 93680（20日高）/ 94838（布林上轨）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ 5 日 +8.59% 强势反弹</b><b class="b">▲ MACD 红柱 +1622 底背离</b><b class="b">▲ 供应扰动+空头回补</b><b class="b">▲ 近月轻度 back</b> <b class="s">▼ 日线仍空头排列 EMA60 在上</b><b class="s">▼ 仓单 +816 持续累积</b><b class="s">▼ 中期供应宽松</b><b class="s">▼ 前20多空双减 减仓上涨</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>超跌反弹，MACD 底背离推动价格从 80580 反弹至 90960，今日 +3.07%；但 EMA20（88613）附近反复，中期下降趋势线未破</div>
+<div class="kv"><div class="k">量能验证</div>今日成交 32.9 万手、持仓 25.9 万手（-20495 大幅减仓），价涨仓减=典型空头回补；5 日均量 29.5 万手低于 20 日 32.0 万手，反弹量能不足</div>
+<div class="kv"><div class="k">综合结论</div>技术面中性：短期反弹动能强但属空头回补驱动、中期下行未改，且近 5 次沽空全错，宜中性观望不追多不追空；强度评级：弱</div>
+</div></div>
+
+<h2>持仓席位面板</h2><div class="panel"><div class="note" style="margin-bottom:8px">数据日期：<b>20261203</b>　LC LC2701 -6926 +203 — 1日↑ 77.2%/79.9% 净空减仓　来源：akshare（交易所持仓排名），跨日日志 positions-log.csv</div>
+<table><thead><tr><th>名次</th><th>多头席位</th><th>多单</th><th>增减</th><th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>2</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>3</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>4</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr><tr><td>5</td><td></td><td class='num'></td><td class='num'></td><td></td><td class='num'></td><td class='num'></td></tr></tbody></table>
+<div class="note">前20净持仓：<b></b> 手（当日 ）；多/空集中度 /。连续趋势见「持仓席位」维度。</div></div>
+
+<h2>期限结构</h2><div class="panel"><div class="curve"><div class="col"><div class="v">88520</div><div class="b" style="height:180px"></div><div class="lb">LC2701</div></div><div class="col"><div class="v">87360</div><div class="b" style="height:91px"></div><div class="lb">LC2702</div></div><div class="col"><div class="v">86560</div><div class="b" style="height:30px"></div><div class="lb">LC2703</div></div><div class="col"><div class="v">86920</div><div class="b" style="height:57px"></div><div class="lb">LC2704</div></div><div class="col"><div class="v">86800</div><div class="b" style="height:48px"></div><div class="lb">LC2705</div></div><div class="col"><div class="v">86740</div><div class="b" style="height:43px"></div><div class="lb">LC2706</div></div></div><div class="note">backwardation(远月贴水)，前→后 -2.011%（数据日期 2026-12-03，来源：新浪财经日线）</div></div>
+
+<h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 强</b></div>
+<div><small>小时趋势</small><b>震荡 / 弱</b></div>
+<div><small>日线 %B</small><b>0.53</b></div>
+<div><small>小时 %B</small><b>0.84</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>0.46</b></div>
+<div><small>位置评分</small><b>0</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class="no"><b>未通过</b></span></div>
+</div>
+
+<h2>三轮多空辩论</h2>
+<div class="round">第一轮 · 立论陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>碳酸锂的多头逻辑完全建立在短期轧空与供应扰动，而非中期基本面。近 5 次沽空全部被止损（0/5），反向证据复核显示：此前失败源于在反弹中过早介入、止损被波动扫掉。今日 +3.07%、5 日 +8.59%，MACD 红柱 +1622 底背离，供应扰动（盐湖减产+海外扰动）+空头回补推动反弹，短期动能仍在。但中期供应宽松（仓单 +816 至 13962、云母复产、海外矿石增长）未改，追高风险大。因此多头仅适合短线顺势，不追高。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>碳酸锂空头的中期逻辑从未动摇：海外矿石供应增长、国内云母矿山复产放量，锂矿短缺缓解；国内盐湖季节性减产但南美盐湖恢复+进口补充；电芯企业动力电芯去库，2027Q1 动力需求悲观。仓单持续累积（+816 至 13962），可交割货源增加。技术面日线仍空头排列、EMA60（104341）远在上，中期下降趋势未破。前 20 多空双减、减仓上涨说明是空头回补而非新多入场，回补结束后仍将回归基本面定价。反弹是更好的沽空位置。</p></div></div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头驳斥</h4><p>空头的‘中期宽松’正确，但交易的是 1-3 日，空头回补的轧空力量在短期内可以盖过基本面。减仓上涨（多空双减）说明空头在止损撤退，回补未结束前价格易涨难跌。</p></div>
+<div class="side bear"><h4>🐻 空头驳斥</h4><p>多头拿‘5 次沽空失败’说事，但失败不代表方向错——可能只是入场时机和止损设置问题。中期宽松是确定性的，反弹越高，未来下跌空间越大。减仓上涨恰恰是反弹不可持续的证据：没有新多入场，全靠空头回补，回补枯竭即见顶。今日冲高 90960 后回落，上影明显，EMA20（88613）附近反复，说明上方已有压力。</p></div></div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="debate"><div class="side bull"><h4>🐂 多头终局</h4><p>胜负手是反向证据：连续 5 次沽空失败+空头回补，继续做空是逆势；但中期宽松又不支持追多，故中性观望，等待方向明朗。</p></div>
+<div class="side bear"><h4>🐻 空头终局</h4><p>胜负手是中期基本面：供应宽松+仓单累积+空头排列，反弹是沽空机会。但鉴于连续止损的教训，需等待反弹到位（如 90000 上方）且出现滞涨信号再介入，止损 92000，不可在低位追空。若短期轧空延续，则耐心等待，不急于建仓。</p></div></div>
+
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class="num">4</td><td class="num">6</td><td>中期供应宽松</td></tr><tr><td>仓单</td><td class="num">4</td><td class="num">6</td><td>仓单 +816 累积</td></tr><tr><td>期限结构</td><td class="num">6</td><td class="num">4</td><td>近月轻度 back</td></tr><tr><td>技术面</td><td class="num">5</td><td class="num">5</td><td>超跌反弹但空头排列未破</td></tr><tr><td>基本面</td><td class="num">5</td><td class="num">5</td><td>供应扰动 vs 中期宽松</td></tr><tr><td>持仓</td><td class="num">5</td><td class="num">5</td><td>多空双减 减仓上涨</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>多：短期空头回补+供应扰动，反弹动能仍在；空：中期供应宽松+仓单累积，趋势未反转</div>
+<div class="kv"><div class="k">双方最弱点</div>多：近 5 次沽空全错，做空胜率极低（方向近期失效）；空：减仓上涨不可持续，追高风险大</div>
+<div class="kv"><div class="k">裁决方案</div>综合多方 50% / 空方 50%。方向：中性。反向证据复核：近 5 次沽空全部止损（0/5），失败源于反弹中过早介入；今日 +3.07%、5 日 +8.59% 为空头回补+供应扰动驱动，短期轧空风险仍在，但中期供应宽松未改（仓单 +816）。上下两难，中性观望，不追多不追空，等待方向明朗。校准后置信度 58.5%，无关联品种替换。</div>
+<div class="kv"><div class="k">风险提示</div>若供应扰动升级，短期可能继续轧空；若仓单持续累积+需求走弱，反弹结束后回归下行。中性期间不持仓，规避双向风险。</div>
+</div></div>
+
+<div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线/持仓）、交易所仓单日报、iFinD（新闻基本面）、akshare（持仓席位）、仓库持久化复盘引擎。报告生成时间 2026-12-03。</p></div>
+</div></body></html>
