@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>焦炭 <span>J2701</span></h1>
+<div class="meta">
+<div>大连商品交易所　报告日期 <b>2026-12-04</b></div>
+<div>收盘 <b>2,138</b></div>
+<div>涨跌 <b class="chg-up">+10 (+0.49%)</b></div>
+<div>持仓 <b>50,653</b></div>
+<div>成交 <b>52,254</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#ef4b56;letter-spacing:.1em">多</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 39.2%</div></div></div><div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#ef4b56;border:1px solid #ef4b56">多</div>
+<div class="win">胜率评估 <b>多方 56% / 空方 44%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">焦煤供给收缩向焦炭传导，J2701 日线多头排列、20 日 +10.35%，前 20 净多连续 3 日减仓但幅度有限；RSI 72.4、%B 0.917 极度超买，回调至 EMA10（2075）附近低吸、不追高。关联强度：焦煤-焦炭 strength 0.9。</div>
+<div class="targets">
+<div><small>入场区间</small><b>2080~2120</b></div>
+<div><small>目标 1 / 2</small><b>2200 / 2260</b></div>
+<div><small>止损</small><b>2035</b></div>
+<div><small>基准收盘</small><b>2,138</b></div>
+</div></div><h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>56% 基础 × 50-59 档 ×0.7（n=15，已达 min_samples，历史触发率 33.3%，系数已应用） = <b>39.2%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-04/confidence-factors.json）</div>
+<div class="note">基础置信度 56%（焦煤供给收缩传导+多头排列，但极度超买）。50-59 档系数 0.7 下修至 39.2%。由原品种 JM（焦煤，校准 35.0%）低置信度触发，关联强度 0.9；J 置信度高于 JM，替换呈现。</div></div><h2>六维数据全景</h2><div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏多</span></h3><ul><li>焦煤供给收缩向焦化传导，焦企原料成本抬升</li><li>冬储补库阶段，焦炭库存压力不大</li><li>独立焦企开工受环保与利润约束</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">中性</span></h3><ul><li>大商所焦炭仓单数据受接口限制未获取（412 反爬）</li><li>以历史仓单低位为参考，压制有限</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏多</span></h3><ul><li>J2701 2138 / J2705 1939 / J2709 1934.5</li><li>2701→2709 价差 -9.51%，深度 backwardation</li><li>近月升水，近端偏紧</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏多但超买</span></h3><ul><li>EMA5 2112>EMA10 2075>EMA20 2028>EMA60 1996，多头排列</li><li>MACD DIF +48.3/DEA +28.8，红柱 +39.0（前值 +41.0）</li><li>RSI 72.4、%B 0.917 极度超买；20 日 +10.35%</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:70%"></div></div><span>7/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏多</span></h3><ul><li>焦煤年末供给收缩，成本端支撑焦炭</li><li>12 月上旬钢焦企业进入冬储</li><li>钢材需求偏弱，压制上方空间</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏多但减仓</span></h3><ul><li>12-03 前 20 净多 +1736 手，当日 -828，连续 3 日↓（净多减仓）</li><li>多集中度 71.9%/空 68.4%（12-03）</li><li>今日持仓未抓取（品种不在当日抓取清单）</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div></div><h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期（日K）多头趋势，EMA 多头排列、价格沿上轨运行；中期 EMA60 1996 向上，强度评级：强（超买）。</div>
+<div class="kv"><div class="k">关键价位</div>压力：2183（20 日高）/ 2200（目标）/ 2260；支撑：2112（EMA5）/ 2075（EMA10）/ 1996（EMA60）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ EMA 多头排列</b><b class="b">▲ back -9.51%</b><b class="b">▲ 焦煤成本支撑</b><b class="b">▲ 20 日 +10.35%</b><b class="s">▼ RSI 72.4/%B 0.917 极度超买</b><b class="s">▼ 净多连续 3 日减仓</b><b class="s">▼ 钢材需求偏弱</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>沿布林上轨的强趋势，今日 +0.49% 再创新高区；%B 0.917 乖离过大，有回踩 EMA10 需求。</div>
+<div class="kv"><div class="k">量能验证</div>成交 5.23 万手较前日 3.45 万手放大，持仓 +783 手，价涨量增但持仓增幅有限，追高资金谨慎。</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏多、强度高但超买。策略为回踩 2080-2120 低吸，破 2035 止损，不追高。</div>
+</div></div><h2>持仓席位面板</h2><div class="panel"><div class="note" style="margin-bottom:8px">数据日期：<b>20261203（当日未抓取）</b>　J J2701 +1736 -828 +0 3日↓ 71.9%/68.4% 净多增仓（12-03 数据）　来源：akshare（12-03 历史快照），跨日日志 positions-log.csv</div>
+<table><thead><tr><th>名次</th><th>多头席位</th><th>多单</th><th>增减</th><th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>2</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>3</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>4</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>5</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr></tbody></table>
+<div class="note">焦炭不在 2026-12-04 持仓抓取清单内，前 5 席位明细缺失；仅引用 12-03 前 20 净多 +1736（-828，连续 3 日减仓）。已在报告中明确标注数据日期，不做编造。</div></div><h2>期限结构</h2><div class="panel"><div class="curve"><div class="col"><div class="v">2,138</div><div class="b" style="height:180px"></div><div class="lb">J2701</div></div><div class="col"><div class="v">1,939</div><div class="b" style="height:33px"></div><div class="lb">J2705</div></div><div class="col"><div class="v">1,934</div><div class="b" style="height:30px"></div><div class="lb">J2709</div></div></div><div class="note">深度 backwardation，2701→2709 价差 -9.51%（数据日期 2026-12-04，来源：新浪财经日线）</div></div><h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>多 / 中</b></div>
+<div><small>小时趋势</small><b>多 / 强</b></div>
+<div><small>日线 %B</small><b>0.92</b></div>
+<div><small>小时 %B</small><b>0.76</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>+1.25</b></div>
+<div><small>位置评分</small><b>82.8</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class='ok'><b>通过</b></span>　四要素齐备（方向一致、位置合理、有确认、赔率达标）　（日线ADX 26.2、小时ADX 46.1；评分 = 方向一致 40 + 位置 27.8 + 确认 5 + 赔率 10）</div>
+</div><h2>三轮多空辩论</h2><div class="round">第一轮 · 立论陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>焦炭的多头逻辑建立在焦煤之上：焦煤开工 70%、同比少 33.67 万吨，成本端持续抬升，焦炭被动跟涨；J2701→2709 back -9.51% 说明近月紧张。技术面 EMA 多头排列、20 日 +10.35%，强趋势特征明显；冬储补库正在进行。超买只是强趋势的伴生现象，回踩 EMA10 2075 就是买点。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>焦炭已经涨到 RSI 72.4、%B 0.917，20 日 +10.35%，这是典型的末端加速；前 20 净多连续 3 日减仓 828 手，主力在悄悄兑现。焦煤库存累积、蒙煤通关回升，成本支撑正在松动；钢材需求偏弱，焦炭提涨难以向下游传导。此时做多是接最后一棒。</p></div></div><div class="round">第二轮 · 交叉驳斥</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>空头把“超买”当反转信号，但在供给收缩+back 结构下，超买可以持续；净多减仓 828 手相对于 1736 手的净多规模只是小幅兑现，不是撤退。回踩 2075-2112 是健康的上升途中小回调，赔率远好于追高。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>焦炭的上涨完全依赖焦煤，而焦煤自身库存累积、上行动能衰减，一旦焦煤回调，焦炭的跌幅会更大；技术面 %B 0.917 意味着现价买入向下空间是向上空间的两倍。净多连续 3 日减仓是领先信号，价格新高而持仓不增，量价背离明显。</p></div></div><div class="round">第三轮 · 最终陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>胜负手是成本传导+深 back：焦煤供给收缩是硬约束，back 支撑近月。策略：2080-2120 低吸，目标 2200/2260，止损 2035，1-3 个交易日。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>胜负手是位置：方向偏多但现价 2138 已极度超买，追多赔率极差。等回踩 2075 附近再考虑，跌破 2035 则趋势转弱。</p></div></div><h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class='num'>6</td><td class='num'>4</td><td>焦煤成本支撑</td></tr><tr><td>仓单</td><td class='num'>5</td><td class='num'>5</td><td>仓单数据缺失</td></tr><tr><td>期限结构</td><td class='num'>6</td><td class='num'>4</td><td>back -9.51%</td></tr><tr><td>技术面</td><td class='num'>7</td><td class='num'>3</td><td>多头排列但极度超买</td></tr><tr><td>基本面</td><td class='num'>6</td><td class='num'>4</td><td>冬储+成本支撑</td></tr><tr><td>持仓</td><td class='num'>5</td><td class='num'>5</td><td>净多但连续减仓</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>多：焦煤成本传导+深度 back+多头排列；空：RSI 72.4/%B 0.917 极度超买、净多连续减仓</div>
+<div class="kv"><div class="k">双方最弱点</div>多：位置过高、追多赔率差；空：供给收缩与 back 结构下做空缺乏催化</div>
+<div class="kv"><div class="k">裁决方案</div>综合多方 56% / 空方 44%，方向：多（回踩低吸）。2080-2120 分批，目标 2200/2260，止损 2035，窗口 1-3 个交易日。位置评分 82.8、规则通过，但校准置信度 39.2% 低于 60%。</div>
+<div class="kv"><div class="k">风险提示</div>焦煤回调将放大焦炭跌幅；超买状态下若放量滞涨，需及时离场。</div>
+</div></div><div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线）、交易所仓单日报、akshare（持仓席位）、公开资讯（新闻基本面）、仓库持久化复盘引擎（置信度校准/5日持仓趋势/双周期位置过滤）。报告生成时间 2026-12-04。</p></div>
+</div></body></html>

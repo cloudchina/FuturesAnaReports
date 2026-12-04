@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>原油 <span>SC2701</span></h1>
+<div class="meta">
+<div>上海国际能源交易中心　报告日期 <b>2026-12-04</b></div>
+<div>收盘 <b>601</b></div>
+<div>涨跌 <b class="chg-dn">-18 (-2.83%)</b></div>
+<div>持仓 <b>19,006</b></div>
+<div>成交 <b>94,913</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 36.4%</div></div></div><div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>空方 53% / 多方 47%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">美国原油库存增加叠加地缘缓和预期，SC2701 今日 -2.83% 至 600.6，Brent 跌约 1.7%；日线 EMA 交织偏空、20 日 -6.13%，减仓下跌。但霍尔木兹海峡仍关闭、地缘风险未消，深度 back -2.8% 限制近月跌幅，反弹沽空而非追空。关联强度：原油产业链 strength 0.8。</div>
+<div class="targets">
+<div><small>入场区间</small><b>606~612</b></div>
+<div><small>目标 1 / 2</small><b>585 / 570</b></div>
+<div><small>止损</small><b>620</b></div>
+<div><small>基准收盘</small><b>601</b></div>
+</div></div><h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>52% 基础 × 50-59 档 ×0.7（n=15，已达 min_samples，历史触发率 33.3%，系数已应用） = <b>36.4%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-04/confidence-factors.json）</div>
+<div class="note">基础置信度 52%（地缘缓和+库存增加偏空，但地缘风险未消、已大跌）。50-59 档系数 0.7 下修至 36.4%。由 BU/EB 低置信度触发关联评估，SC 36.4% 未超过两者，不替换。近 2 次方向 0/2，已做反向复核。</div></div><h2>六维数据全景</h2><div class="grid6"><div class="card"><h3>① 库存<span class="tag">偏空</span></h3><ul><li>EIA：截至 11-27 当周美国原油库存增加</li><li>OPEC+ 供应恢复预期升温</li><li>全球需求增速放缓</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div><div class="card"><h3>② 仓单<span class="tag">中性</span></h3><ul><li>INE 原油仓单数据未获取</li><li>仅作缺口标注</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:50%"></div></div><span>5/10</span></div></div><div class="card"><h3>③ 期限结构<span class="tag">偏空</span></h3><ul><li>SC2701 600.6 / SC2702 592.7 / SC2703 583.8</li><li>2701→2703 价差 -2.80%，backwardation</li><li>近强远弱，但整体重心下移</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:60%"></div></div><span>6/10</span></div></div><div class="card"><h3>④ 技术面<span class="tag">偏空</span></h3><ul><li>EMA5 607<EMA20 612<EMA60 625，EMA10 604，交织偏空</li><li>MACD DIF -12.7，红柱 +10.4（前值 +11.8）收缩</li><li>RSI 45.0、%B 0.542；今日 -2.83%，20 日 -6.13%</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:30%"></div></div><span>3/10</span></div></div><div class="card"><h3>⑤ 新闻基本面<span class="tag">偏空</span></h3><ul><li>12-04 原油大幅下跌，SC 主力盘中一度跌 4%（新浪财经）</li><li>美国库存增加盖过中东供应忧虑，Brent 跌约 1.7%</li><li>地缘缓和预期升温</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:70%"></div></div><span>7/10</span></div></div><div class="card"><h3>⑥ 持仓席位<span class="tag">偏空</span></h3><ul><li>总持仓仅 19006 手，今日 -1917，减仓下跌</li><li>前 5 席位明细未获取</li><li>资金离场，趋势承压</li></ul><div class="sbar"><div class="track"><div class="fill" style="width:40%"></div></div><span>4/10</span></div></div></div><h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>短期（日K）震荡偏空，EMA20/60 下压；中期 625 构成强压力，强度评级：中偏弱。</div>
+<div class="kv"><div class="k">关键价位</div>压力：604（EMA10）/ 612（EMA20）/ 620（止损）；支撑：585（目标）/ 556（20 日低）</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class="b">▲ 深度 back -2.8%</b><b class="b">▲ 霍尔木兹海峡仍关闭</b><b class="b">▲ 地缘风险未消</b><b class="s">▼ 今日 -2.83% 破位</b><b class="s">▼ 美国库存增加</b><b class="s">▼ EMA20/60 压制</b><b class="s">▼ 20 日 -6.13%</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>反弹至 EMA20 612 附近受阻后大幅回落，今日 -2.83% 跌破 EMA10，短线转弱；下方 585 为第一支撑。</div>
+<div class="kv"><div class="k">量能验证</div>成交 9.49 万手较前日 9.72 万手略缩，持仓 -1917 手，减仓下跌，多头离场。</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空、短线超跌。策略为反弹 606-612 沽空，不追跌，破 620 止损。</div>
+</div></div><h2>持仓席位面板</h2><div class="panel"><div class="note" style="margin-bottom:8px">数据日期：<b>20261204</b>　SC 总持仓 19006（-1917），减仓下跌；前 5 席位未获取　来源：新浪财经日K持仓；交易所席位排名未覆盖 SC</div>
+<table><thead><tr><th>名次</th><th>多头席位</th><th>多单</th><th>增减</th><th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>2</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>3</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>4</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr><tr><td>5</td><td>—</td><td class='num'>—</td><td class="num"></td><td>—</td><td class='num'>—</td><td class="num"></td></tr></tbody></table>
+<div class="note">SC 前 5 席位明细未获取，仅列总持仓变化；不做编造，趋势判断以价格与总持仓为主。</div></div><h2>期限结构</h2><div class="panel"><div class="curve"><div class="col"><div class="v">601</div><div class="b" style="height:180px"></div><div class="lb">SC2701</div></div><div class="col"><div class="v">593</div><div class="b" style="height:109px"></div><div class="lb">SC2702</div></div><div class="col"><div class="v">584</div><div class="b" style="height:30px"></div><div class="lb">SC2703</div></div></div><div class="note">backwardation，2701→2703 价差 -2.80%（数据日期 2026-12-04，来源：新浪财经日线）</div></div><h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 中</b></div>
+<div><small>小时趋势</small><b>震荡 / 弱</b></div>
+<div><small>日线 %B</small><b>0.54</b></div>
+<div><small>小时 %B</small><b>0.29</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>-0.13</b></div>
+<div><small>位置评分</small><b>32.2</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class='no'><b>未通过</b></span>　（附报口径，不参与当日邮件筛选）　小时区间中下部做空（%B 0.29<0.5）；盈亏比不足（1.12<1.5）；位置评分不足（32<60）　（日线ADX 24.7、小时ADX 24.7；评分 = 方向一致 30 + 位置 2.3 + 确认 0 + 赔率 0）</div>
+</div><h2>三轮多空辩论</h2><div class="round">第一轮 · 立论陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>原油已跌到 600.6，深度 back -2.8% 说明近月并不宽松；霍尔木兹海峡仍关闭，地缘风险随时可能重燃，美国库存增加是短期扰动。今日 -2.83% 已大幅释放利空，短线超跌反弹的概率上升，不宜追空。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>地缘缓和+美国库存增加是趋势性利空，SC 今日 -2.83%、20 日 -6.13%，EMA20/60 全面压制；OPEC+ 供应恢复、全球需求放缓，油价重心下移。减仓下跌说明多头离场，反弹至 606-612 就是空头加仓点。</p></div></div><div class="round">第二轮 · 交叉驳斥</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>空头把“地缘缓和”当成定局，但霍尔木兹海峡仍处关闭状态，任何冲突升级都会让油价瞬间反转；深度 back 说明现货并不弱，期货贴水过深反而有修复需求。追空的风险收益比很差。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>地缘风险是双刃剑，市场已在交易“缓和”而非“升级”；美国库存增加是实打实的供应过剩信号。技术面 EMA20/60 压制、MACD 红柱收缩，反弹无力。back 结构在下跌趋势中会通过近月补跌来修复。</p></div></div><div class="round">第三轮 · 最终陈词</div><div class="debate"><div class="side bull"><h4>🐂 多头首席</h4><p>胜负手是地缘不确定性：霍尔木兹关闭是悬顶之剑，做空需谨慎。策略：反弹 606-612 轻仓空，目标 585/570，止损 620。</p></div><div class="side bear"><h4>🐻 空头首席</h4><p>胜负手是趋势与库存：美国库存增加+供应恢复，油价下行趋势明确。606-612 沽空，止损 620，目标 585、570。</p></div></div><h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class='num'>4</td><td class='num'>6</td><td>美国库存增加</td></tr><tr><td>仓单</td><td class='num'>5</td><td class='num'>5</td><td>数据缺失</td></tr><tr><td>期限结构</td><td class='num'>6</td><td class='num'>4</td><td>back -2.8%</td></tr><tr><td>技术面</td><td class='num'>3</td><td class='num'>7</td><td>破位下行</td></tr><tr><td>基本面</td><td class='num'>3</td><td class='num'>7</td><td>地缘缓和+库存增加</td></tr><tr><td>持仓</td><td class='num'>4</td><td class='num'>6</td><td>减仓下跌</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>空：美国库存增加+地缘缓和+EMA 压制；多：霍尔木兹仍关闭、深度 back、短线超跌</div>
+<div class="kv"><div class="k">双方最弱点</div>空：地缘风险随时反转、已大跌；多：缺乏现货紧张证据，趋势向下</div>
+<div class="kv"><div class="k">裁决方案</div>综合空方 53% / 多方 47%，方向：空（反弹沽空、轻仓）。606-612 分批，目标 585/570，止损 620，窗口 1-3 个交易日。校准置信度 36.4%，未超过 BU/EB，不替换。</div>
+<div class="kv"><div class="k">风险提示</div>地缘冲突升级将导致油价跳涨，空单需严格止损；霍尔木兹海峡状态是最大不确定性。</div>
+</div></div><div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线）、交易所仓单日报、akshare（持仓席位）、公开资讯（新闻基本面）、仓库持久化复盘引擎（置信度校准/5日持仓趋势/双周期位置过滤）。报告生成时间 2026-12-04。</p></div>
+</div></body></html>
