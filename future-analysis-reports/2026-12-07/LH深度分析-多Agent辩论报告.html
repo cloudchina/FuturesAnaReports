@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>生猪 <span>LH2703</span></h1>
+<div class="meta">
+<div>大连商品交易所　报告日期 <b>2026-12-07</b></div>
+<div>收盘 <b>9,035</b></div>
+<div>涨跌 <b class="chg-dn">-185 (-2.01%)</b></div>
+<div>持仓 <b>288,122</b></div>
+<div>成交 <b>146,717</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 39.2%</div></div></div>
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>多方 44% / 空方 56%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">能繁母猪去化支撑远月，但 LH2703 为春节后淡季合约，12 月中下旬压栏大猪集中出栏风险上升、冻品库存偏高；日线空头排列、小时线空头强度高，但 %B -0.018 已破下轨、距 EMA10 -1.28 ATR 超卖。反弹沽空、严禁追空。</div>
+<div class="targets"><div><small>入场区间</small><b>9150~9260</b></div><div><small>目标 1 / 2</small><b>8,850 / 8,700</b></div><div><small>止损</small><b>9,380</b></div><div><small>基准收盘</small><b>9,035</b></div></div></div>
+<h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>
+56% 基础 × 50-59 档 ×0.7（n=15，实际触发 33.3%，已应用） = <b>39.2%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-07/confidence-factors.json）</div>
+<div class="note">基础置信度综合多空信号共振程度、持仓趋势连续性、技术形态成熟度与基本面明确程度给出；5 日复盘整体方向命中率 59.3%、结论触发率 51.9%，按档位系数校准后用于 60% 替换阈值判断。</div></div>
+<h2>六维数据全景</h2><div class="grid6"><div class='card'><h3>① 库存<span class='tag'>偏空（冻品高位）</span></h3><ul><li>冻品库存处近年同期高位，去化偏慢</li><li>12 月出栏压力后移至 1 月，节后供给压力大</li><li>能繁去化利好体现在 2027 年远月，非 2703</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:40%'></div></div><span>4/10</span></div></div><div class='card'><h3>② 仓单<span class='tag'>中性</span></h3><ul><li>EM 口径 225（+75），非严格仓单</li><li>DCE 仓单接口 412 反爬，采用代理口径</li><li>仓单绝对量低，非主导变量</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div><div class='card'><h3>③ 期限结构<span class='tag'>偏空（2703 贴水远月）</span></h3><ul><li>LH2703 9035 / LH2705 10190</li><li>2703→2705 +12.78% 深 contango</li><li>远月升水反映去产能预期，近月淡季承压</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:30%'></div></div><span>3/10</span></div></div><div class='card'><h3>④ 技术面<span class='tag'>偏空但超卖</span></h3><ul><li>日线 score -4、ADX 27.3，空头趋势（中）</li><li>收盘 9035 创 20 日新低，%B -0.018 破下轨</li><li>RSI 42.5、距 EMA10 -1.28 ATR，短线超卖</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:30%'></div></div><span>3/10</span></div></div><div class='card'><h3>⑤ 新闻基本面<span class='tag'>偏空（季节性）</span></h3><ul><li>现货出栏均价 9.87 元/公斤、环比 +2.17%，但盘面 2703 贴水下跌</li><li>12 月中下旬压栏大猪集中出栏，二次回踩风险（12-02 新浪财经）</li><li>能繁 3602 万头、同比 -10.7%，拐点预计 2027Q2</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:40%'></div></div><span>4/10</span></div></div><div class='card'><h3>⑥ 持仓席位<span class='tag'>中性（净空回补）</span></h3><ul><li>前 20 净空 -13533，当日 +1472，5 日累计 +3794（12-04 数据）</li><li>连续 5 日净空回补，空头持续减仓</li><li>多集中度 57.8% / 空 62.9%，分歧温和</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div></div>
+<h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>日线空头趋势（中）：ADX 27.3、score -4，EMA10 9338>EMA20 9428>EMA60 10174 空头排列，EMA20 5 周期斜率 -1.03；小时线 ADX 31.3、score -4，空头强度：强。但 %B -0.018 破下轨，短线超卖。</div>
+<div class="kv"><div class="k">关键价位</div>支撑：9030（20 日低）/ 8950 / 8850；压力：9165（今日高）/ 9338（EMA10）/ 9428（EMA20）。</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class='s'>▼ 日线/小时空头排列</b><b class='s'>▼ 20 日新低 9030</b><b class='s'>▼ 12 月中下旬集中出栏风险</b><b class='s'>▼ 冻品库存高位</b><b class='b'>▲ 能繁去化 3602 万头、同比 -10.7%</b><b class='b'>▲ RSI 42.5、%B -0.018 超卖</b><b class='b'>▲ 前 20 净空连续 5 日回补</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>9435→9035 五连阴，跌破 9100 前低并创新低 9030，空头趋势延续；但连续下跌后乖离率偏大，存在技术性反抽需求。</div>
+<div class="kv"><div class="k">量能验证</div>成交 14.7 万手、量比 1.04，缩量下跌，空头动能边际减弱；持仓 28.8 万手，5 日增 7.15 万手（换月增仓）。</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空但极度超卖。策略：反弹 9150-9260（今日高/EMA10 下方）沽空，目标 8850/8700，止损 9380，严禁追空。</div>
+</div></div>
+<h2>持仓席位面板</h2><div class="panel"><div class='note'>当日无交易所席位明细（跨日日志最新：净持仓 -13,533 手，当日变化 +1,472，记录日 LH2703）；为避免编造，仅引用跨日日志汇总。</div>
+<div class="note">5 日趋势：LH LH2703 净持仓 -13,533（当日 +1,472，5日 +3,794，连续 5日↑，57.8%/62.9%，净空减仓）</div></div>
+<h2>期限结构</h2><div class="panel"><div class="curve"><div class='col'><div class='v'>9,035</div><div class='b' style='height:40px'></div><div class='lb'>LH2703</div></div><div class='col'><div class='v'>10,190</div><div class='b' style='height:170px'></div><div class='lb'>LH2705</div></div></div>
+<div class="note">contango（远月升水），2703→2705 +12.78%，反映去产能预期（数据日期 2026-12-07，来源：新浪财经日线）</div></div>
+<h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 中</b></div>
+<div><small>小时趋势</small><b>空 / 强</b></div>
+<div><small>日线 %B</small><b>-0.018</b></div>
+<div><small>小时 %B</small><b>0.024</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>-1.57</b></div>
+<div><small>位置评分</small><b>50.0</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class='no'><b>不通过</b></span>　追空（距小时EMA10 -1.57ATR<-1）；盈亏比不足（1.50<1.5）；位置评分不足（50<60）　（日线ADX 27.3、小时ADX 31.3；评分 = 方向一致 40 + 位置 0.0 + 确认 10 + 赔率 0）</div>
+</div>
+<h2>三轮多空辩论</h2><div class="round">第一轮 · 立论陈词</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>产能去化是最大的底部逻辑：能繁母猪 3602 万头、同比 -10.7%，10 月继续去化，2027 年供给确定性收缩；现货出栏均价 9.87 元/公斤、环比 +2.17%，消费边际好转，屠宰价量齐升。LH2703→2705 深 contango +12.78%，远月已提前定价紧平衡。今日 -2.01% 是恐慌杀跌，9030 接近现货成本与 20 日低点，追空赔率极差，反弹随时出现。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>多头把远月逻辑套在近月合约上：LH2703 是春节后淡季合约，12 月中下旬压栏大猪集中出栏、1 月供给压力后移，冻品库存又处高位，近月根本没有紧缺。技术面日线/小时双空、ADX 31.3，今日 -2.01% 创 20 日新低 9030，趋势明确。5 日 -5.39%，现货反弹是节前备货的短期现象，盘面贴水下跌说明市场对节后更悲观。</p></div></div>
+<div class="round">第二轮 · 交叉驳斥</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>空头把“淡季”当成了无限下跌的理由，但 9035 已跌破多数养殖成本，能繁去化 10.7% 意味着 2027 年供给缺口确定；盘面深 contango 已把近月利空打足。%B -0.018、距 EMA10 -1.28 ATR，技术性反抽一触即发；空头在此位置追空，风险收益比极差。净空连续 5 日回补 3794 手，空头也在止盈。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>多头用“成本支撑”安慰自己，但期货交易的是边际预期，不是成本；12 月集中出栏与冻品高库存是明确的近月利空，盘面贴水下跌正是市场理性的表现。净空回补是空头止盈，不代表转多；趋势 ADX 31.3 仍强，反弹到 9260 附近是更好的沽空点，而不是现在抄底。</p></div></div>
+<div class="round">第三轮 · 最终陈词</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>胜负手在产能周期：能繁去化 10.7%+成本支撑+极度超卖，反弹概率高。操作上 8900 下方分批多，止损 8750，目标 9200/9400。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>胜负手在近月供需：淡季合约+集中出栏+冻品高库存，方向向下。但严禁追空，等反弹 9150-9260 沽空，止损 9380，目标 8850/8700，1-3 个交易日。</p></div></div>
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead>
+<tbody><tr><td>库存</td><td class='num'>4</td><td class='num'>6</td><td>冻品库存处近年同期高位，去化偏慢</td></tr><tr><td>仓单</td><td class='num'>5</td><td class='num'>5</td><td>EM 口径 225（+75），非严格仓单</td></tr><tr><td>期限结构</td><td class='num'>3</td><td class='num'>7</td><td>LH2703 9035 / LH2705 10190</td></tr><tr><td>技术面</td><td class='num'>3</td><td class='num'>7</td><td>日线 score -4、ADX 27.3，空头趋势（中）</td></tr><tr><td>新闻基本面</td><td class='num'>4</td><td class='num'>6</td><td>现货出栏均价 9.87 元/公斤、环比 +2.17%，但盘面 270</td></tr><tr><td>持仓席位</td><td class='num'>5</td><td class='num'>5</td><td>前 20 净空 -13533，当日 +1472，5 日累计 +379</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>空：2703 淡季合约、12 月集中出栏、冻品高库存、日线/小时双空；多：能繁去化 10.7%、成本支撑、极度超卖</div>
+<div class="kv"><div class="k">双方最弱点</div>空：%B -0.018 极度超卖，追空易被反抽；多：近月供需明确偏空，趋势未止跌</div>
+<div class="kv"><div class="k">裁决方案</div>综合空方 56% / 多方 44%，方向：空。近月淡季与集中出栏是主导逻辑，但价格已极度超卖，只做反弹沽空。入场 9150-9260，目标 8850/8700，止损 9380，窗口 1-3 个交易日。位置评分 50.0、规则不通过（追空，距小时 EMA10 -1.57 ATR），仅作方向参考。</div>
+<div class="kv"><div class="k">风险提示</div>若节前备货超预期或政策收储，反弹可能直接突破 9380；能繁去化叙事亦可能被资金提前交易。严禁追空，严格止损。</div>
+</div></div><div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线）、交易所仓单日报、akshare（持仓席位）、公开资讯（新闻基本面）、仓库持久化复盘引擎（置信度校准/5日持仓趋势/双周期位置过滤）。报告生成时间 2026-12-07。</p></div>
+</div></body></html>

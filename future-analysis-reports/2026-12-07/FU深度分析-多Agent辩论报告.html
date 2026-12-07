@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#080b10;--panel:#101620;--panel2:#141c28;--line:#22303f;--txt:#e6edf6;--muted:#8b98a9;--up:#ef4b56;--down:#2fbf71;--gold:#e8b23a;--blue:#4c9aff;--purple:#9d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 12% -10%,#15202e 0%,#080b10 55%) fixed;color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;font-size:14px;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;letter-spacing:.04em;line-height:1.3}h1 span{color:var(--gold)}.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.meta b{color:var(--txt);font-weight:600}
+.chg-up{color:var(--up)}.chg-dn{color:var(--down)}.banner{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px;background:linear-gradient(115deg,#16202d 0%,#0d131c 70%)}
+.banner .bar{display:flex;align-items:center;gap:16px;padding:18px 22px;flex-wrap:wrap}.dir{font-size:26px;font-weight:800;padding:2px 20px;border-radius:8px;letter-spacing:.12em}.win{font-size:15px;color:var(--muted)}.win b{color:var(--gold);font-size:17px}.core{padding:0 22px 18px;color:#c8d4e3;font-size:14.5px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.targets div{padding:14px 20px;border-right:1px solid var(--line)}.targets div:last-child{border-right:0}.targets small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.targets b{font-size:18px;color:var(--gold)}
+h2{font-size:17px;margin:30px 0 14px;padding-left:11px;border-left:3px solid var(--gold);letter-spacing:.05em}.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px}.card h3{font-size:14.5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.tag{font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}.card ul{list-style:none;font-size:13px;color:#bfcbdb}.card li{position:relative;padding-left:13px;margin-bottom:7px}.card li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.8}
+.sbar{display:flex;align-items:center;gap:9px;margin-top:11px}.sbar .track{flex:1;height:6px;background:#1c2733;border-radius:4px;overflow:hidden}.sbar .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#e8b23a,#ef4b56)}.sbar span{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{margin-bottom:12px}.kv .k{color:var(--muted);font-size:12px;letter-spacing:.08em;margin-bottom:3px}.sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sig b{font-size:12px;padding:2px 9px;border-radius:20px}.sig .b{background:rgba(239,75,86,.13);color:#ff8b93;border:1px solid rgba(239,75,86,.35)}.sig .s{background:rgba(47,191,113,.12);color:#5fd99b;border:1px solid rgba(47,191,113,.32)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.05em}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos-up{color:var(--up)}.pos-dn{color:var(--down)}
+.curve{display:flex;align-items:flex-end;gap:16px;height:190px;padding:12px 6px 0}.curve .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.curve .v{font-size:12.5px;color:var(--gold);margin-bottom:6px}.curve .b{width:100%;max-width:64px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,rgba(76,154,255,.85),rgba(76,154,255,.18));border:1px solid rgba(76,154,255,.5)}.curve .lb{font-size:11.5px;color:var(--muted);margin-top:6px}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}.side.bull{border-top:3px solid var(--up)}.side.bear{border-top:3px solid var(--down)}.side h4{font-size:14px;margin-bottom:9px}.side.bull h4{color:#ff8b93}.side.bear h4{color:#5fd99b}.side p{font-size:13px;color:#c2cfe0;margin-bottom:9px;text-align:justify}.round{font-size:12px;color:var(--muted);letter-spacing:.14em;margin:18px 0 9px}
+.dec{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.score-tbl td:first-child{color:var(--muted)}.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:20px;background:#1b2531;border:1px solid var(--line);color:var(--muted)}.ok{color:#5fd99b}.no{color:#ff8b93}.note{font-size:12px;color:var(--muted);margin-top:10px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}.tl div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tl small{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.tl b{font-size:15px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.foot p{margin-bottom:7px}.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(232,178,58,.12);border:1px solid rgba(232,178,58,.5);color:var(--gold);margin-bottom:8px}.replace{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;background:rgba(157,123,255,.12);border:1px solid rgba(157,123,255,.5);color:var(--purple);margin-left:8px}
+@media(max-width:900px){.grid6{grid-template-columns:1fr 1fr}.tech-grid,.debate,.dec{grid-template-columns:1fr}.tl{grid-template-columns:repeat(3,1fr)}.targets{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap"><div class="top"><div>
+<div class="brand">Futures Deep Analysis · 6D + Multi-Agent Debate</div>
+<h1>燃料油 <span>FU2701</span></h1>
+<div class="meta">
+<div>上海期货交易所　报告日期 <b>2026-12-07</b></div>
+<div>收盘 <b>3,946</b></div>
+<div>涨跌 <b class="chg-up">+46 (+1.18%)</b></div>
+<div>持仓 <b>99,040</b></div>
+<div>成交 <b>374,835</b> 手</div>
+</div></div>
+<div style="text-align:right"><div class="brand">VERDICT</div>
+<div style="font-size:34px;font-weight:800;color:#2fbf71;letter-spacing:.1em">空</div>
+<div style="font-size:12px;color:var(--muted)">校准置信度 59.8%</div></div></div>
+<div class="banner">
+<div class="bar"><div class="dir" style="background:rgba(0,0,0,.25);color:#2fbf71;border:1px solid #2fbf71">空</div>
+<div class="win">胜率评估 <b>多方 46% / 空方 54%</b>　|　预期窗口 1~3 个交易日</div></div>
+<div class="core">日线空头 ADX 30.3、20 日 -4.69%、5 日 -2.54%，前 20 净空 -1500 且当日大幅回补 2736 手（12-03 数据）；原油反弹带动今日 +1.18%，但高硫燃油需求季节性走弱。反弹 3990-4030 沽空。</div>
+<div class="targets"><div><small>入场区间</small><b>3990~4030</b></div><div><small>目标 1 / 2</small><b>3,860 / 3,780</b></div><div><small>止损</small><b>4,100</b></div><div><small>基准收盘</small><b>3,946</b></div></div></div>
+<h2>置信度校准</h2><div class="panel"><div class="kv"><div class="k">校准公式</div>
+46% 基础 × <50 档 ×1.3（n=9，实际触发 77.8%，已应用） = <b>59.8%</b>（裁剪至 10%~95%；系数来源：future-analysis-reports/2026-12-07/confidence-factors.json）</div>
+<div class="note">基础置信度综合多空信号共振程度、持仓趋势连续性、技术形态成熟度与基本面明确程度给出；5 日复盘整体方向命中率 59.3%、结论触发率 51.9%，按档位系数校准后用于 60% 替换阈值判断。</div></div>
+<h2>六维数据全景</h2><div class="grid6"><div class='card'><h3>① 库存<span class='tag'>中性</span></h3><ul><li>高硫燃油库存中性，无极端矛盾</li><li>发电需求季节性走弱，新加坡库存小幅回升</li><li>数据可得性有限，以技术+成本为主</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div><div class='card'><h3>② 仓单<span class='tag'>中性</span></h3><ul><li>上期所燃料油仓单低位</li><li>仓单对盘面影响有限</li><li>交割压力不大</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div><div class='card'><h3>③ 期限结构<span class='tag'>偏空（back 收敛）</span></h3><ul><li>FU2701 3946 / FU2705 3623</li><li>近→远 -8.19%，back 结构</li><li>近月升水反映现货偏紧，但需求走弱</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div><div class='card'><h3>④ 技术面<span class='tag'>偏空</span></h3><ul><li>日线 ADX 30.3、score -4，空头（强）</li><li>EMA10 3957、EMA20 4043、EMA60 4099 空头排列</li><li>小时 score -4 但 ADX 17.7，震荡</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:40%'></div></div><span>4/10</span></div></div><div class='card'><h3>⑤ 新闻基本面<span class='tag'>中性偏空</span></h3><ul><li>原油系成本端跟随 SC，中东局势紧张提供扰动</li><li>高硫燃油发电需求季节性下滑</li><li>无独立强驱动，跟随原油波动</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:40%'></div></div><span>4/10</span></div></div><div class='card'><h3>⑥ 持仓席位<span class='tag'>中性（净空回补）</span></h3><ul><li>前 20 净空 -1500，当日 +2736（12-03 数据，最新未更新）</li><li>多集中度 58.7% / 空 60.0%，分歧温和</li><li>净空减仓，空头止盈</li></ul><div class='sbar'><div class='track'><div class='fill' style='width:50%'></div></div><span>5/10</span></div></div></div>
+<h2>技术面深度面板</h2><div class="tech-grid">
+<div class="panel">
+<div class="kv"><div class="k">趋势判断</div>日线空头趋势（强）：ADX 30.3、score -4，EMA10 3957<EMA20 4043<EMA60 4099；20 日 -4.69%。小时线 score -4 但 ADX 17.7，震荡。</div>
+<div class="kv"><div class="k">关键价位</div>支撑：3900（前低）/ 3803（今日低）/ 3535（20 日低）；压力：4043（EMA20）/ 4099（EMA60）/ 4242（20 日高）。</div>
+<div class="kv"><div class="k">多空信号</div><div class="sig"><b class='s'>▼ 日线空头排列</b><b class='s'>▼ 20 日 -4.69%</b><b class='s'>▼ 高硫需求季节性走弱</b><b class='b'>▲ 今日 +1.18% 原油反弹</b><b class='b'>▲ 前 20 净空回补 2736 手</b><b class='b'>▲ back 结构 -8.19%</b></div></div>
+</div>
+<div class="panel">
+<div class="kv"><div class="k">形态研判</div>4242→3803 下跌后反弹，今日 +1.18% 收 3946，回到 EMA10 3957 附近，属下跌后的技术性反抽，4043 EMA20 是强压力。</div>
+<div class="kv"><div class="k">量能验证</div>成交 37.5 万手、量比 0.62 缩量反弹，持仓 9.9 万手，反弹动能不足，反抽后大概率续跌。</div>
+<div class="kv"><div class="k">综合结论</div>技术面偏空，反抽至 EMA20 附近是沽空机会。策略：3990-4030 沽空，目标 3860/3780，止损 4100。</div>
+</div></div>
+<h2>持仓席位面板</h2><div class="panel"><div class='note'>当日无交易所席位明细（跨日日志最新：净持仓 -1,500 手，当日变化 +2,736，记录日 FU2701）；为避免编造，仅引用跨日日志汇总。</div>
+<div class="note">5 日趋势：FU FU2701 净持仓 -1,500（当日 +2,736，5日 —，连续 1日↑，58.7%/60.0%，净空减仓）</div></div>
+<h2>期限结构</h2><div class="panel"><div class="curve"><div class='col'><div class='v'>3,946</div><div class='b' style='height:170px'></div><div class='lb'>FU2701</div></div><div class='col'><div class='v'>3,623</div><div class='b' style='height:40px'></div><div class='lb'>FU2705</div></div></div>
+<div class="note">backwardation，2701→2705 价差 -8.19%（数据日期 2026-12-07，来源：新浪财经日线）</div></div>
+<h2>双周期趋势与入场位置</h2><div class="panel"><div class="tl">
+<div><small>日线趋势</small><b>空 / 强</b></div>
+<div><small>小时趋势</small><b>震荡 / 弱</b></div>
+<div><small>日线 %B</small><b>0.502</b></div>
+<div><small>小时 %B</small><b>0.352</b></div>
+<div><small>距 EMA10 (ATR倍)</small><b>-0.09</b></div>
+<div><small>位置评分</small><b>65.9</b></div>
+</div>
+<div class="note" style="margin-top:10px">规则：<span class='no'><b>不通过</b></span>　小时区间中下部做空（%B 0.35<0.5）　（日线ADX 30.3、小时ADX 17.7；评分 = 方向一致 30 + 位置 25.9 + 确认 0 + 赔率 10）</div>
+</div>
+<h2>三轮多空辩论</h2><div class="round">第一轮 · 立论陈词</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>原油端有支撑：中东局势紧张升级，SC 今日 +0.47%，成本端限制 FU 下跌；FU2701→2705 back -8.19%，近月现货并不宽松。今日 +1.18% 减仓反弹，空头在止盈，3946 回到 EMA10 上方，短线有修复空间，3803 是明确低点。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>FU 自身需求在走弱：高硫燃油发电需求季节性下滑，裂解价差承压；日线 ADX 30.3 空头排列，20 日 -4.69%、5 日 -2.54%，今日反弹只是缩量反抽，量比 0.62 说明没有买盘。4043 EMA20 是强压力，反弹到位就是沽空机会。</p></div></div>
+<div class="round">第二轮 · 交叉驳斥</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>空头把“缩量反弹”当成 weakness，但缩量也意味着抛压衰竭；原油偏强+back 结构+今日 +1.18%，3803 低点已确认，反弹看 4043。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>多头用“抛压衰竭”解释缩量，但反弹无量恰恰说明跟风盘不足，空头趋势中的缩量反抽是最佳沽空点；EMA20 4043 与 EMA60 4099 构成双重压力，反弹空间不足 2.5%。</p></div></div>
+<div class="round">第三轮 · 最终陈词</div><div class="debate">
+<div class="side bull"><h4>🐂 多头首席</h4><p>胜负手在成本：原油偏强+back，3803 支撑有效，回踩 3880-3900 多，止损 3800，目标 4040。</p></div>
+<div class="side bear"><h4>🐻 空头首席</h4><p>胜负手在需求：高硫季节性走弱+日线空头 ADX 30.3，反弹 3990-4030 沽空，止损 4100，目标 3860/3780。</p></div></div>
+<h2>总决策官裁决</h2>
+<div class="dec">
+<div class="panel"><table class="score-tbl"><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>理由</th></tr></thead>
+<tbody><tr><td>库存</td><td class='num'>5</td><td class='num'>5</td><td>高硫燃油库存中性，无极端矛盾</td></tr><tr><td>仓单</td><td class='num'>5</td><td class='num'>5</td><td>上期所燃料油仓单低位</td></tr><tr><td>期限结构</td><td class='num'>5</td><td class='num'>5</td><td>FU2701 3946 / FU2705 3623</td></tr><tr><td>技术面</td><td class='num'>4</td><td class='num'>6</td><td>日线 ADX 30.3、score -4，空头（强）</td></tr><tr><td>新闻基本面</td><td class='num'>4</td><td class='num'>6</td><td>原油系成本端跟随 SC，中东局势紧张提供扰动</td></tr><tr><td>持仓席位</td><td class='num'>5</td><td class='num'>5</td><td>前 20 净空 -1500，当日 +2736（12-03 数据，最新</td></tr></tbody></table></div>
+<div class="panel">
+<div class="kv"><div class="k">双方最强点</div>空：日线空头 ADX 30.3、高硫需求走弱、EMA20 压制；多：原油偏强、back 结构、净空回补</div>
+<div class="kv"><div class="k">双方最弱点</div>空：原油地缘扰动可能带动反弹；多：缩量反弹、需求走弱，缺乏持续买盘</div>
+<div class="kv"><div class="k">裁决方案</div>综合空方 54% / 多方 46%，方向：空。成本端有扰动但自身需求偏弱，反弹沽空为主。入场 3990-4030，目标 3860/3780，止损 4100，窗口 1-3 个交易日。位置评分 65.9、规则不通过（小时 %B 0.35<0.5，非高位），仅作方向参考。</div>
+<div class="kv"><div class="k">风险提示</div>中东局势升级推升原油，FU 可能被动跟涨突破 4100；裂解价差若走强亦会支撑。严格止损。</div>
+</div></div><div class="foot"><p>免责声明：本报告由 AI 基于 6 大维度数据与多 Agent 辩论自动生成，所有数据均标注来源，不构成任何投资建议。期货交易风险极高，过往命中率不代表未来收益，据此操作盈亏自负。</p>
+<p>数据来源：新浪财经（日线/小时线）、交易所仓单日报、akshare（持仓席位）、公开资讯（新闻基本面）、仓库持久化复盘引擎（置信度校准/5日持仓趋势/双周期位置过滤）。报告生成时间 2026-12-07。</p></div>
+</div></body></html>
