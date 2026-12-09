@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>焦炭J2701深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px} .sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right} .price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:14px} .up{color:var(--bull)} .dn{color:var(--bear)}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #1d5f3a;background:#0f2b1d}
+.banner .d{font-size:22px;font-weight:700} .banner .d span{color:#2ecc71}
+.grid{display:grid;gap:12px} .g6{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.card h3{margin:0 0 10px;font-size:16px;color:#cfe2ff}
+.dh{display:flex;justify-content:space-between;font-weight:600} .dh b{color:var(--acc)}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden} .sbar i{display:block;height:100%;background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13.5px} .dim li{margin:3px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px} .tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px} .tcol p{margin:0;font-size:13.5px;color:#c3d3e8}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid #1a2740;text-align:left} th{color:#8aa4c6;font-weight:600} .ctr{text-align:center}
+.seat td:nth-child(3),.seat td:nth-child(4){text-align:right}
+.trow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px} .tlab{width:70px;color:#9fb3cf} .tbar{flex:1;background:#16233a;border-radius:4px;height:16px} .tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px} .tval{width:70px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)} .bear{border-left:3px solid var(--bear)}
+.round-tag{font-size:12px;color:var(--mut);letter-spacing:1px;margin-top:20px}
+.verdict-table td:nth-child(2){text-align:center;color:var(--acc);font-weight:700}
+.ok{color:#2ecc71;font-weight:700} .no{color:#ff8d5d;font-weight:700}
+.kv td{border-bottom:1px solid #18253c} .kv td:nth-child(1),.kv td:nth-child(3){color:#8aa4c6;width:20%}
+.review{margin-top:14px;background:#1a2233;border:1px dashed #3a4e6d;border-radius:10px;padding:10px 14px;font-size:13px;color:#bcd0e8}
+.repl{margin-top:10px;background:#2a2110;border:1px solid #6b5220;color:#ffd98a;border-radius:10px;padding:8px 14px;font-size:13px}
+.conf{margin-top:16px;border:1px solid #2b4a6b;background:linear-gradient(120deg,#102a3f,#0d1c2e);border-radius:14px;padding:16px 20px}
+.conf .big{font-size:30px;font-weight:800;color:var(--gold)}
+.muted{color:var(--mut)} footer{margin-top:30px;color:#5f718c;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>焦炭 · J2701</h1>
+<div class="sub">J2701 | 大商所 | 报告日期 2026-12-09 | 数据来源：iFinD资讯 / 新浪期货日K与小时线 / 交易所仓单 / 前20席位</div></div>
+<div class="price"><div class="p">2,176</div><div class="chg dn">-0.30% ｜ 持仓 49,605 手</div></div></header>
+<div class="repl">由原品种焦煤（JM）置信度54.0%低于60%触发，替换为关联品种焦炭（J，上游→成品，强度0.9，替代置信度62.0%）。</div>
+<div class="banner"><div class="d">最终裁决：<span>多</span> ｜ 胜率评估 多方60% / 空方40%</div>
+<p style="margin:12px 0 0">焦炭总库存811.5万吨、焦企库存59.9万吨处近四年低位，焦企利润亏损主动限产，成本端焦煤扰动提供支撑；日线ADX31.1强多头、小时ADX42.1，走势强于焦煤。回调做多，目标2230/2280。</p>
+<p class="muted" style="margin:10px 0 0">入场 2,140–2,165 ｜ 目标1 2,230 ｜ 目标2 2,280 ｜ 止损 2,095 ｜ 预期触发：1~3 个交易日</p></div>
+<div class="review"><b>5日复盘上下文：</b>（作为JM替换品种）JM近2次方向0命中，但焦炭与焦煤分化明显——焦炭库存更低、盘面更强，独立看多逻辑成立。</div>
+<div class="conf"><div class="muted">置信度（结论在未来数个交易日触发的概率）</div>
+<div><span class="big">62.0%</span> 　<span class="muted">预期触发窗口：1~3 个交易日</span></div>
+<div class="muted" style="margin-top:6px">校准过程：基础置信度 62% × 档位系数 1.0（60-69档（样本不足，系数1.0））＝ 62.0%；结果裁剪至 10%~95%。依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确度。</div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">一、六维数据全景</h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存</span><b>9/10</b></div>
+    <div class="sbar"><i style="width:90%"></i></div><ul><li>焦炭总库存811.5万吨（-1.7）</li><li>独立焦企库存59.9万吨，近四年低位</li></ul></div><div class="card dim"><div class="dh"><span>仓单</span><b>6/10</b></div>
+    <div class="sbar"><i style="width:60%"></i></div><ul><li>仓单1,146张，环比持平</li></ul></div><div class="card dim"><div class="dh"><span>期限结构</span><b>7/10</b></div>
+    <div class="sbar"><i style="width:70%"></i></div><ul><li>2175.5→1945→1936.5，深度Back</li></ul></div><div class="card dim"><div class="dh"><span>技术面</span><b>8/10</b></div>
+    <div class="sbar"><i style="width:80%"></i></div><ul><li>日线多头排列、ADX31.1</li><li>小时ADX42.1，强势</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面</span><b>6/10</b></div>
+    <div class="sbar"><i style="width:60%"></i></div><ul><li>焦企亏损限产、第四轮提降博弈</li><li>铁水回落压制需求</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位</span><b>6/10</b></div>
+    <div class="sbar"><i style="width:60%"></i></div><ul><li>前20净多+2,694手（+448）</li><li>多单集中度69.4%</li></ul></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">二、技术面深度面板</h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA5>EMA10>EMA20>EMA60，多头排列；MACD零轴上金叉、红柱33.8；ADX31.1强趋势。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI74.6超买；KDJ的K88.5≈D88.8、J87.8高位；布林%B0.861，逼近上轨。</p></div><div class="tcol"><h4>量能</h4><p>成交0.99倍，量能平稳；持仓小增。</p></div><div class="tcol"><h4>形态</h4><p>1876-2194上行通道，2194前高压力；突破则看2280。</p></div></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">三、持仓席位面板</h2>
+<div class="card"><p><b>前20名净持仓：</b>J2701 前20多单34,408手（-735）、空单31,714手（-1,183），净多+2,694手（+448），多空双减、净多小增。</p><p><b>5日趋势：</b>5日窗口净多累计+958手，当日净多增加，连续2日同向；多单集中度69.4%。</p><p><b>席位解读：</b>多头略占优且集中度较高，但今日多空双减，需防高位获利了结；整体资金偏多。</p><div class="seats"><div><h4>多头前5席位</h4><table class="seat"><thead><tr><th>#</th><th>多单席位</th><th>持仓</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>国泰君安</td><td>7,261</td><td class="dn">-286</td></tr><tr><td>2</td><td>中信期货</td><td>6,490</td><td class="up">+327</td></tr><tr><td>3</td><td>东证期货</td><td>2,308</td><td class="dn">-230</td></tr><tr><td>4</td><td>银河期货</td><td>1,950</td><td class="dn">-62</td></tr><tr><td>5</td><td>华泰期货</td><td>1,830</td><td class="dn">-85</td></tr></tbody></table></div>
+        <div><h4>空头前5席位</h4><table class="seat"><thead><tr><th>#</th><th>空单席位</th><th>持仓</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>国泰君安</td><td>5,001</td><td class="dn">-738</td></tr><tr><td>2</td><td>中信期货</td><td>4,030</td><td class="dn">-186</td></tr><tr><td>3</td><td>东证期货</td><td>3,989</td><td class="dn">-114</td></tr><tr><td>4</td><td>永安期货</td><td>1,560</td><td class="dn">-10</td></tr><tr><td>5</td><td>银河期货</td><td>1,452</td><td class="dn">-140</td></tr></tbody></table></div></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">四、期限结构</h2>
+<div class="card"><div class="trow"><span class="tlab">J2701</span><div class="tbar"><i style="width:100%"></i></div><span class="tval">2,176</span></div><div class="trow"><span class="tlab">J2705</span><div class="tbar"><i style="width:32%"></i></div><span class="tval">1,945</span></div><div class="trow"><span class="tlab">J2709</span><div class="tbar"><i style="width:30%"></i></div><span class="tval">1,936</span></div><p class="muted" style="margin-top:10px">近月大幅升水远月，1-5价差230.5元，深度Back，反映近月低库存与挤仓压力，远月需求预期偏弱。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">五、三轮多空辩论</h2>
+<div class="round-tag">第一轮 · 立论陈词</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>库存是核心：焦炭总库存811.5万吨、焦企库存59.9万吨均处近四年低位，焦企亏损主动限产，供给收缩；成本端焦煤供应扰动提供支撑；日线ADX31.1强多头，走势显著强于焦煤，近月挤仓风险升温。</p></div>
+<div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>需求端在走弱：铁水连续八周回落至225.18万吨，钢厂盈利率仅9.52%，第四轮提降博弈，焦企利润亏损；技术面RSI74.6、%B0.861超买，追多风险大。</p></div></div>
+<div class="round-tag">第二轮 · 交叉驳斥</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头 · 驳斥</h4><p>空头用“铁水回落”看空，但焦炭库存更低、焦企已限产，供需缺口仍在；超买可以通过横盘消化，不必下跌。</p></div>
+<div class="card bear"><h4>🐻 空头 · 驳斥</h4><p>多头把“低库存”当护身符，却忽视提降一旦落地将压缩焦企利润、拖累焦煤焦炭同步走弱；高位追多是接盘。</p></div></div>
+<div class="round-tag">第三轮 · 最终陈词</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头 · 终局</h4><p>胜负手是低库存与限产，2140-2165回踩即买，目标2230。</p></div>
+<div class="card bear"><h4>🐻 空头 · 终局</h4><p>胜负手是提降落地，反弹2230上方沽空。</p></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">六、总决策官裁决</h2>
+<div class="card"><table class="verdict-table"><thead><tr><th>维度</th><th>多空评分</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class="ctr">9</td><td>近四年低位</td></tr><tr><td>仓单</td><td class="ctr">6</td><td>仓单平稳</td></tr><tr><td>期限结构</td><td class="ctr">7</td><td>深度Back</td></tr><tr><td>技术面</td><td class="ctr">8</td><td>强多头但超买</td></tr><tr><td>新闻基本面</td><td class="ctr">6</td><td>限产+提降博弈</td></tr><tr><td>持仓席位</td><td class="ctr">6</td><td>净多小增</td></tr></tbody></table></div>
+<div class="grid g6">
+<div class="card"><h4>多空最强 / 最弱</h4><p><b>多头最强：</b>库存极低+焦企限产<br><b>多头最弱：</b>超买、铁水回落<br><b>空头最强：</b>提降博弈+需求走弱<br><b>空头最弱：</b>库存极低、近月挤兑</p></div>
+<div class="card"><h4>决策方案</h4><p><b>方向：</b>多　<b>胜率：</b>多方60% / 空方40%</p><p><b>入场：</b>2,140–2,165<br><b>目标：</b>2,230 / 2,280<br><b>止损：</b>2,095<br><b>窗口：</b>1~3 个交易日<br><b>基准收盘：</b>2,176</p></div></div>
+<div class="card tl"><h3>双周期趋势与入场位置 <span class="ok">通过</span></h3>
+    <table class="kv">
+    <tr><td>日线趋势 / 强度</td><td>多 / 强</td>
+        <td>小时趋势 / 强度</td><td>多 / 强</td></tr>
+    <tr><td>日线布林%B</td><td>0.861</td><td>小时布林%B</td><td>0.809</td></tr>
+    <tr><td>距日EMA10(ATR)</td><td>1.1</td><td>距小时EMA10(ATR)</td><td>0.5</td></tr>
+    <tr><td>日线ADX</td><td>31.1</td><td>小时ADX</td><td>42.1</td></tr>
+    <tr><td>位置评分</td><td>68.8</td><td>建议仓位系数</td><td>1.0</td></tr>
+    <tr><td>评分构成</td><td colspan="3">方向40 + 位置18.8 + 确认5 + 赔率5（RR 1.68）</td></tr>
+    <tr><td>规则结论</td><td colspan="3"><span class="ok">通过</span>；无</td></tr>
+    </table></div>
+<div class="card"><h4>风险提示</h4><p>若第四轮提降落地或铁水加速下滑，高位可能快速回调；跌破2095止损。</p></div>
+<footer>本报告由 AI 多Agent辩论系统自动生成，数据来自公开渠道，可能存在延迟或误差；仅供研究参考，不构成任何投资建议。期货有风险，入市需谨慎。</footer>
+</div></body></html>

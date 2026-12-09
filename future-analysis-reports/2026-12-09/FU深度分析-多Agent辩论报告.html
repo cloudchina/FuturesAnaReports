@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃料油FU2701深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px} .sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right} .price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:14px} .up{color:var(--bull)} .dn{color:var(--bear)}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #3b4a63;background:#16202f}
+.banner .d{font-size:22px;font-weight:700} .banner .d span{color:#9fb3cf}
+.grid{display:grid;gap:12px} .g6{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.card h3{margin:0 0 10px;font-size:16px;color:#cfe2ff}
+.dh{display:flex;justify-content:space-between;font-weight:600} .dh b{color:var(--acc)}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden} .sbar i{display:block;height:100%;background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13.5px} .dim li{margin:3px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px} .tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px} .tcol p{margin:0;font-size:13.5px;color:#c3d3e8}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid #1a2740;text-align:left} th{color:#8aa4c6;font-weight:600} .ctr{text-align:center}
+.seat td:nth-child(3),.seat td:nth-child(4){text-align:right}
+.trow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px} .tlab{width:70px;color:#9fb3cf} .tbar{flex:1;background:#16233a;border-radius:4px;height:16px} .tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px} .tval{width:70px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)} .bear{border-left:3px solid var(--bear)}
+.round-tag{font-size:12px;color:var(--mut);letter-spacing:1px;margin-top:20px}
+.verdict-table td:nth-child(2){text-align:center;color:var(--acc);font-weight:700}
+.ok{color:#2ecc71;font-weight:700} .no{color:#ff8d5d;font-weight:700}
+.kv td{border-bottom:1px solid #18253c} .kv td:nth-child(1),.kv td:nth-child(3){color:#8aa4c6;width:20%}
+.review{margin-top:14px;background:#1a2233;border:1px dashed #3a4e6d;border-radius:10px;padding:10px 14px;font-size:13px;color:#bcd0e8}
+.repl{margin-top:10px;background:#2a2110;border:1px solid #6b5220;color:#ffd98a;border-radius:10px;padding:8px 14px;font-size:13px}
+.conf{margin-top:16px;border:1px solid #2b4a6b;background:linear-gradient(120deg,#102a3f,#0d1c2e);border-radius:14px;padding:16px 20px}
+.conf .big{font-size:30px;font-weight:800;color:var(--gold)}
+.muted{color:var(--mut)} footer{margin-top:30px;color:#5f718c;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>燃料油 · FU2701</h1>
+<div class="sub">FU2701 | 上期所 | 报告日期 2026-12-09 | 数据来源：iFinD资讯 / 新浪期货日K与小时线 / 交易所仓单 / 前20席位</div></div>
+<div class="price"><div class="p">3,983</div><div class="chg up">+2.84% ｜ 持仓 94,452 手</div></div></header>
+<div class="repl">由原品种沥青（BU）低置信度触发的关联品种之一（链式强度0.8），置信度56.2%低于SC的62.6%，未获最终替换。</div>
+<div class="banner"><div class="d">最终裁决：<span>中性</span> ｜ 胜率评估 中性（多方48% / 空方52%）</div>
+<p style="margin:12px 0 0">新加坡燃料油库存处六个月高位、高硫贴水接近平水、裂解估值转弱，中期重心易下难上；但今日放量反弹2.84%、高硫供应偏紧与仓单注销提供支撑，短线震荡，观望为主。</p>
+<p class="muted" style="margin:10px 0 0">入场 0–0 ｜ 目标1 0 ｜ 目标2 0 ｜ 止损 0 ｜ 预期触发：1~3 个交易日</p></div>
+<div class="review"><b>5日复盘上下文：</b>作为BU关联品种参与比较，未获替换；仅作候选记录。</div>
+<div class="conf"><div class="muted">置信度（结论在未来数个交易日触发的概率）</div>
+<div><span class="big">56.2%</span> 　<span class="muted">预期触发窗口：1~3 个交易日</span></div>
+<div class="muted" style="margin-top:6px">校准过程：基础置信度 52% × 档位系数 1.08（50-59档×1.08）＝ 56.2%；结果裁剪至 10%~95%。依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确度。</div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">一、六维数据全景</h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存</span><b>4/10</b></div>
+    <div class="sbar"><i style="width:40%"></i></div><ul><li>新加坡库存2,104.7万桶，六个月高位</li><li>富查伊拉396.6万桶（-57.8）</li></ul></div><div class="card dim"><div class="dh"><span>仓单</span><b>6/10</b></div>
+    <div class="sbar"><i style="width:60%"></i></div><ul><li>高硫仓单部分注销，支撑价格</li></ul></div><div class="card dim"><div class="dh"><span>期限结构</span><b>7/10</b></div>
+    <div class="sbar"><i style="width:70%"></i></div><ul><li>3983→3630→3370，深度Back</li></ul></div><div class="card dim"><div class="dh"><span>技术面</span><b>5/10</b></div>
+    <div class="sbar"><i style="width:50%"></i></div><ul><li>日线空头但今日+2.84%</li><li>小时线score+2，交织</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面</span><b>4/10</b></div>
+    <div class="sbar"><i style="width:40%"></i></div><ul><li>高硫贴水近平水、裂解转弱</li><li>移仓换月，3950-4050震荡</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位</span><b>4/10</b></div>
+    <div class="sbar"><i style="width:40%"></i></div><ul><li>FU2701净空-1,500手（+2,736）</li><li>空头减仓，数据为最近可得日</li></ul></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">二、技术面深度面板</h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA5<EMA20<EMA60，日线空头；但今日大涨2.84%站上EMA10，MACD零轴下金叉红柱放大；ADX28.8。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI46.4中性；KDJ的K54.9<D60.2；布林%B0.578，中上部。</p></div><div class="tcol"><h4>量能</h4><p>成交0.68倍，反弹量能一般；以空头回补为主。</p></div><div class="tcol"><h4>形态</h4><p>3535-4242区间，今日3983处中轴；4050为压力，3796为支撑。</p></div></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">三、持仓席位面板</h2>
+<div class="card"><p><b>前20名净持仓：</b>FU2701 前20净空-1,500手（+2,736），空头明显减仓（数据为最近可得交易日，当日排名接口不可用）。</p><p><b>5日趋势：</b>5日窗口净空持续收窄，连续1日净多方向变化；空头集中度60.0%。</p><p><b>席位解读：</b>空头回补推动反弹，但持续性存疑；持仓数据滞后，仅作参考。</p><p class="muted">该合约暂无公开前20席位排名数据（新浪/交易所接口不可用），持仓维度降权处理。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">四、期限结构</h2>
+<div class="card"><div class="trow"><span class="tlab">FU2701</span><div class="tbar"><i style="width:100%"></i></div><span class="tval">3,983</span></div><div class="trow"><span class="tlab">FU2705</span><div class="tbar"><i style="width:60%"></i></div><span class="tval">3,630</span></div><div class="trow"><span class="tlab">FU2709</span><div class="tbar"><i style="width:30%"></i></div><span class="tval">3,370</span></div><p class="muted" style="margin-top:10px">深度Back，1-5价差353元，近月受供应偏紧支撑，远月过剩预期强。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">五、三轮多空辩论</h2>
+<div class="round-tag">第一轮 · 立论陈词</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>供应端偏紧：中东出口低位、俄罗斯炼厂恢复缓慢、天然气紧张刺激发电替代需求；高硫仓单部分注销，近月Back结构强；今日放量反弹2.84%，空头回补明显。</p></div>
+<div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>基本面难言改善：新加坡库存处六个月高位，高硫贴水接近平水，裂解估值转弱；12月低硫套利到货增加，中期重心易下难上，反弹是沽空机会。</p></div></div>
+<div class="round-tag">第二轮 · 交叉驳斥</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头 · 驳斥</h4><p>空头高估库存压力，富查伊拉去库57.8万桶、仓单注销，现货并不宽松。</p></div>
+<div class="card bear"><h4>🐻 空头 · 驳斥</h4><p>多头的“供应偏紧”是老故事，库存高位与裂解转弱才是边际变化。</p></div></div>
+<div class="round-tag">第三轮 · 最终陈词</div><div class="grid g6 debate">
+<div class="card bull"><h4>🐂 多头 · 终局</h4><p>胜负手是仓单注销与地缘，3950下方试多。</p></div>
+<div class="card bear"><h4>🐻 空头 · 终局</h4><p>胜负手是库存高位，4050上方沽空。</p></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">六、总决策官裁决</h2>
+<div class="card"><table class="verdict-table"><thead><tr><th>维度</th><th>多空评分</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td class="ctr">4</td><td>新加坡高位</td></tr><tr><td>仓单</td><td class="ctr">6</td><td>仓单注销</td></tr><tr><td>期限结构</td><td class="ctr">7</td><td>深度Back</td></tr><tr><td>技术面</td><td class="ctr">5</td><td>反弹但趋势偏空</td></tr><tr><td>新闻基本面</td><td class="ctr">4</td><td>裂解转弱</td></tr><tr><td>持仓席位</td><td class="ctr">4</td><td>空头减仓</td></tr></tbody></table></div>
+<div class="grid g6">
+<div class="card"><h4>多空最强 / 最弱</h4><p><b>多头最强：</b>供应偏紧+深度Back<br><b>多头最弱：</b>库存高位、裂解弱<br><b>空头最强：</b>库存六个月高位<br><b>空头最弱：</b>空头回补、仓单注销</p></div>
+<div class="card"><h4>决策方案</h4><p><b>方向：</b>中性　<b>胜率：</b>中性（多方48% / 空方52%）</p><p><b>入场：</b>0–0<br><b>目标：</b>0 / 0<br><b>止损：</b>0<br><b>窗口：</b>1~3 个交易日<br><b>基准收盘：</b>3,983</p></div></div>
+<div class="card"><h3>双周期趋势与入场位置</h3><p>数据不足，未生成。</p></div>
+<div class="card"><h4>风险提示</h4><p>若原油大幅反弹，FU将跟随上行；若库存继续累积，反弹结束。</p></div>
+<footer>本报告由 AI 多Agent辩论系统自动生成，数据来自公开渠道，可能存在延迟或误差；仅供研究参考，不构成任何投资建议。期货有风险，入市需谨慎。</footer>
+</div></body></html>

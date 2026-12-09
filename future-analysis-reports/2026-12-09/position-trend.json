@@ -1,0 +1,133 @@
+{
+  "asof": "2026-12-09",
+  "lookback": 5,
+  "dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "varieties": {
+    "BU": {
+      "contract": "BU2702",
+      "net": 25842.0,
+      "net_chg_today": 12.0,
+      "net_chg_window": 9673.0,
+      "consecutive_days": 2,
+      "long_concentration": 0.8482,
+      "short_concentration": 0.7072,
+      "status": "净多增仓",
+      "days": 5,
+      "contract_changed": false
+    },
+    "CJ": {
+      "contract": "CJ2705",
+      "net": -24218.0,
+      "net_chg_today": -3068.0,
+      "net_chg_window": -2252.0,
+      "consecutive_days": -2,
+      "long_concentration": 0.4788,
+      "short_concentration": 0.5607,
+      "status": "净空增仓",
+      "days": 5,
+      "contract_changed": false
+    },
+    "EB": {
+      "contract": "EB2701",
+      "net": -1102.0,
+      "net_chg_today": -3500.0,
+      "net_chg_window": 3284.0,
+      "consecutive_days": -1,
+      "long_concentration": 0.6868,
+      "short_concentration": 0.6906,
+      "status": "净空减仓",
+      "days": 5,
+      "contract_changed": false
+    },
+    "FU": {
+      "contract": "FU2701",
+      "net": -1500.0,
+      "net_chg_today": 2736.0,
+      "net_chg_window": null,
+      "consecutive_days": 1,
+      "long_concentration": 0.5866,
+      "short_concentration": 0.6004,
+      "status": "净空减仓",
+      "days": 1,
+      "contract_changed": false
+    },
+    "J": {
+      "contract": "J2701",
+      "net": 2694.0,
+      "net_chg_today": 448.0,
+      "net_chg_window": 958.0,
+      "consecutive_days": 2,
+      "long_concentration": 0.6936,
+      "short_concentration": 0.6393,
+      "status": "净多增仓",
+      "days": 3,
+      "contract_changed": false
+    },
+    "JD": {
+      "contract": "JD2702",
+      "net": 249.0,
+      "net_chg_today": -2461.0,
+      "net_chg_window": -1239.0,
+      "consecutive_days": -5,
+      "long_concentration": 0.6179,
+      "short_concentration": 0.6164,
+      "status": "净多减仓",
+      "days": 5,
+      "contract_changed": true
+    },
+    "JM": {
+      "contract": "JM2701",
+      "net": -4653.0,
+      "net_chg_today": -3759.0,
+      "net_chg_window": -9852.0,
+      "consecutive_days": -1,
+      "long_concentration": 0.6474,
+      "short_concentration": 0.6625,
+      "status": "净空增仓",
+      "days": 5,
+      "contract_changed": false
+    },
+    "LC": {
+      "contract": "LC2705",
+      "net": -6180.0,
+      "net_chg_today": -1140.0,
+      "net_chg_window": 746.0,
+      "consecutive_days": -3,
+      "long_concentration": 0.8163,
+      "short_concentration": 0.8377,
+      "status": "净空减仓",
+      "days": 5,
+      "contract_changed": true
+    },
+    "LH": {
+      "contract": "LH2703",
+      "net": -11778.0,
+      "net_chg_today": 1647.0,
+      "net_chg_window": 5549.0,
+      "consecutive_days": 5,
+      "long_concentration": 0.5724,
+      "short_concentration": 0.6083,
+      "status": "净空减仓",
+      "days": 5,
+      "contract_changed": false
+    },
+    "MA": {
+      "contract": "MA2703",
+      "net": 42494.0,
+      "net_chg_today": 1759.0,
+      "net_chg_window": -73357.0,
+      "consecutive_days": 1,
+      "long_concentration": 0.8456,
+      "short_concentration": 0.7843,
+      "status": "净多减仓",
+      "days": 5,
+      "contract_changed": true
+    }
+  }
+}
