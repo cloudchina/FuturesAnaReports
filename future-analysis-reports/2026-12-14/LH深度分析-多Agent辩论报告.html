@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生猪LHLH2703深度分析-多Agent辩论报告</title>
+<style>:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px} .sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right} .price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:14px} .up{color:var(--bull)} .dn{color:var(--bear)}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:#2a1417}
+.banner.multi{border-color:#1f5e3a;background:#0f241a}
+.banner.neu{border-color:#33455f;background:#151d2b}
+.banner .d{font-size:22px;font-weight:700}
+.grid{display:grid;gap:12px} .g6{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.card h3{margin:0 0 10px;font-size:16px;color:#cfe2ff}
+.dh{display:flex;justify-content:space-between;font-weight:600} .dh b{color:var(--acc)}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden} .sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13.5px} .dim li{margin:3px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px} .tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px} .tcol p{margin:0;font-size:13.5px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid #1a2740;text-align:left} th{color:#8aa4c6;font-weight:600} .ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px} .tlab{width:78px;color:#9fb3cf} .tbar{flex:1;background:#16233a;border-radius:4px;height:16px} .tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px} .tval{width:80px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)} .bear{border-left:3px solid var(--bear)}
+.round-tag{font-size:12px;color:var(--mut);letter-spacing:1px;margin-top:20px}
+.verdict-table td:nth-child(2){text-align:center;font-weight:700}
+.verdict-table td:nth-child(3){text-align:center;color:var(--acc);font-weight:700}
+.ok{color:#2ecc71;font-weight:700} .no{color:#ff8d5d;font-weight:700}
+.kv td{border-bottom:1px solid #18253c} .kv td:nth-child(1),.kv td:nth-child(3){color:#8aa4c6;width:20%}
+.review{margin-top:14px;background:#1a2233;border:1px dashed #3a4e6d;border-radius:10px;padding:10px 14px;font-size:13px;color:#bcd0e8}
+.repl{margin-top:10px;background:#2a2110;border:1px solid #6b5220;color:#ffd98a;border-radius:10px;padding:8px 14px;font-size:13px}
+.conf{margin-top:16px;border:1px solid #2b4a6b;background:linear-gradient(120deg,#102a3f,#0d1c2e);border-radius:14px;padding:16px 20px}
+.conf .big{font-size:30px;font-weight:800;color:var(--gold)}
+.muted{color:var(--mut)} footer{margin-top:30px;color:#5f718c;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;margin-left:6px}
+.t-bear{background:#3a1b1f;color:#ff8d8d;border:1px solid #6b2a2a}
+.t-bull{background:#122c1e;color:#6ee7a0;border:1px solid #1f5e3a}
+.t-neu{background:#232c3a;color:#9fb3cf;border:1px solid #33455f}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>生猪 · LH2703</h1>
+<div class="sub">LH2703 | 大商所 DCE | 报告日期 2026-12-14 | 数据来源：新浪期货日K/小时线、交易所仓单、前20席位、iFinD资讯/行业研报</div></div>
+<div class="price"><div class="p">8,965</div><div class="chg dn">-1.21% ｜ 持仓 334,812（+22,993） ｜ 成交 196,848</div></div></header>
+
+<div class="banner "><div class="d">最终裁决：<span style="color:#ff5d5d">空</span> ｜ 胜率评估 空方55% / 多方45%</div>
+<p style="margin:12px 0 0">腌腊需求终于启动、全国外三元9.87元/公斤两日涨0.31元，现货反弹；但12月规模场出栏冲刺、出栏均重与冻品库存偏高，春节前存量必须释放，LH2703为节后淡季合约，日线/小时双空、前20净空连续3日扩大。现货与盘面背离，故只做反弹沽空、并下调置信度。</p>
+<p class="muted" style="margin:10px 0 0">入场 9020–9080 ｜ 目标1 8800 ｜ 目标2 8680 ｜ 止损 9180 ｜ 预期触发：1~3 个交易日</p></div>
+<div class="review"><b>5日滚动复盘上下文：</b>LH近5日有效样本1条、方向命中0条、当前连续错误1次：12-09空单于12-14触发止损（区间+1.1%）。按规则，同向（空）结论必须做反向证据复核——现货两日反弹0.31元、期货贴水现货905元（9.2%）、RSI26.7超卖三项反向证据成立，故基础置信度由67%下调至58%，并限定为反弹沽空。</div>
+<div class="conf"><div class="muted">置信度（结论在未来数个交易日触发的概率）</div>
+<div><span class="big">55.1%</span> 　<span class="muted">预期触发窗口：1~3 个交易日 ｜ 基础 58% × 档位系数 0.95（60-69档）</span></div>
+<div class="muted" style="margin-top:6px">校准过程：基础置信度58%×0.95（来自 2026-12-14 复盘 confidence-factors.json，整体系数1.04）= 55.1%，裁剪至10%~95% 后得 55.1%；依据多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确度。</div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">一、六维数据全景</h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>12月规模场出栏冲刺，出栏均重处高位，冻品库容率偏高，节前存量待释放</li><li>能繁母猪去化仅利多远月，03为春节后淡季合约</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-neu">中性</span></span><b>4/10</b></div><div class="sbar n"><i style="width:40%"></i></div><ul><li>仓单900张（+675），EM代理口径；绝对量小，对盘面影响有限</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-bear">利空</span></span><b>5/10</b></div><div class="sbar "><i style="width:50%"></i></div><ul><li>2701 9,155＞2703 8,965，03贴水01 190元；2705 10,015、2709 12,500，03之后大幅升水</li><li>现货9.87元/公斤，03贴水现货约905元（9.2%）</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>EMA5 9,032＞EMA10 9,123＞EMA20 9,259＞EMA60 9,988空头排列；ADX25.8，-DI24.5>+DI17.8</li><li>RSI26.7、WR-88、KDJ J16.5、%B0.160超卖；MACD -136绿柱-21.7</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bull">利多</span></span><b>5/10</b></div><div class="sbar b"><i style="width:50%"></i></div><ul><li>利多：腌腊启动、屠企开工回升至35-36%、集团场控量挺价、雨雪阻碍调运，现货两日涨0.31元</li><li>利空：猪粮比4.32仍亏损、冻品库存高、节前中大猪集中出栏压力未解；机构定性为“超跌反弹非趋势反转”</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>前20净空-16,535手，当日-1,470手（多头+10,828/空头+12,298），净空连续3日扩大</li><li>5日累计-3,002手；空头集中度61.6%>多头56.6%；国君空35,872（+1,333）、东证空17,810（+4,251）</li></ul></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">二、技术面深度面板</h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA5 9,032＞EMA10 9,123＞EMA20 9,259＞EMA60 9,988空头排列；ADX25.8属中等趋势，-DI24.5高于+DI17.8；MACD -136、绿柱-21.7未收敛。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 26.7进入超卖区、WR-88、KDJ K17.4/D17.9/J16.5低位钝化；日线%B0.160贴近下轨，小时%B0.370。</p></div><div class="tcol"><h4>量能</h4><p>成交19.7万手（1.21倍均量），持仓33.5万手（+22,993），增仓下跌，空头主导；但换月因素叠加，01减仓、03增仓。</p></div><div class="tcol"><h4>形态</h4><p>9,890以来下降通道，8,860为20日低点与关键支撑；今日收8,965，处于支撑上方1.5%区间，反弹压力9,123（EMA10）与9,259（EMA20）。</p></div></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">三、持仓席位面板</h2>
+<div class="card"><p>前20名净持仓：净空-16,535手，当日-1,470手（多头+10,828 / 空头+12,298）；5日累计-3,002手，净空增仓、连续3日扩大。</p><p>多头端：中信21,863（-539）、国君21,007（+146）、中信建投16,159（+1,396）、东财11,248（+1,798）；空头端：国君35,872（+1,333）、中信24,547（-584）、东证17,810（+4,251）、中泰13,884（+2,087）。</p><p>席位解读：空头集中度61.6%高于多头56.6%，东证单日+4,251手空单为最显著异动；多头以散户化席位（东财+1,798）为主，产业空头占优。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">四、期限结构</h2>
+<div class="card"><div class="trow"><span class="tlab">LH2701</span><div class="tbar"><i style="width:73.2%"></i></div><span class="tval">9155</span></div><div class="trow"><span class="tlab">LH2703</span><div class="tbar"><i style="width:71.7%"></i></div><span class="tval">8965</span></div><div class="trow"><span class="tlab">LH2705</span><div class="tbar"><i style="width:80.1%"></i></div><span class="tval">10015</span></div><div class="trow"><span class="tlab">LH2709</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">12500</span></div><p class="muted" style="margin-top:10px">03贴水01 190元，反映节后淡季定价；05/09大幅升水（10,015/12,500）体现能繁去化的远月预期，曲线形态本身支持“空03、多远月”的反套。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">五、三轮多空辩论</h2>
+<div class="round-tag">第一轮 · 立论陈词</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>现货已经转向：全国外三元9.87元/公斤，两日累计涨0.31元，屠企开工率回升至35-36%，集团场控量挺价、散户惜售，雨雪阻碍调运；LH2703贴水现货905元（9.2%），RSI26.7、WR-88、%B0.16三重超卖，基差修复往往以期货补涨完成。目标9,300。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>供应压力并未解除：12月规模场出栏冲刺、出栏均重高位、冻品库容偏高，春节前存量必须释放；03是节后淡季合约，05/09升水1,050/3,535元说明市场对节后一致看弱。日线ADX25.8、小时空头，前20净空连续3日扩至-1.65万手。</p></div></div>
+<div class="round-tag">第二轮 · 交叉驳斥</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>空头把“节后淡季”当铁律，但905元贴水已过度定价；现货连涨两日、屠宰开工回升，基差修复大概率以期货反弹实现。在RSI26.7的位置继续加空，风险收益不对等。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头把“超卖”当理由，但超卖可以更超卖（红枣RSI已到11.8）；9.87元仍是亏损价（猪粮比4.32），本轮是超跌修复而非周期反转；机构口径明确：供需双增、方向难辨，中线做结构反套。</p></div></div>
+<div class="round-tag">第三轮 · 最终陈词</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>胜负手是现货反弹+9%贴水。9,020以下不追空，回落8,850可轻仓试多，目标9,300。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>胜负手是节后淡季+供应后移。反弹9,020-9,080沽空，目标8,800/8,680，止损9,180。</p></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">六、总决策官裁决</h2>
+<div class="card"><table class="verdict-table"><thead><tr><th>维度</th><th>方向</th><th>强度</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td style="color:#ff8d8d">利空</td><td class="ctr">6</td><td>出栏冲刺、冻品偏高</td></tr><tr><td>仓单</td><td style="color:#9fb3cf">中性</td><td class="ctr">4</td><td>900张，影响有限</td></tr><tr><td>期限结构</td><td style="color:#ff8d8d">利空</td><td class="ctr">5</td><td>03贴水01，05/09升水</td></tr><tr><td>技术面</td><td style="color:#ff8d8d">利空</td><td class="ctr">6</td><td>双空排列但极度超卖</td></tr><tr><td>新闻基本面</td><td style="color:#6ee7a0">利多</td><td class="ctr">5</td><td>腌腊启动、现货两日反弹</td></tr><tr><td>持仓席位</td><td style="color:#ff8d8d">利空</td><td class="ctr">6</td><td>净空连续3日扩大</td></tr></tbody></table></div>
+<div class="grid g6">
+<div class="card"><h4>多空最强 / 最弱</h4><p><b>多头最强：</b>腌腊启动+9%贴水+三重超卖<br><b>多头最弱：</b>节前出栏压力、趋势仍空<br><b>空头最强：</b>净空连增3日+节后淡季定价<br><b>空头最弱：</b>现货反弹、贴水已深</p></div>
+<div class="card"><h4>决策方案</h4><p><b>方向：</b>空　<b>胜率：</b>空方55% / 多方45%</p><p><b>入场：</b>9020–9080<br><b>目标：</b>8800 / 8680<br><b>止损：</b>9180<br><b>窗口：</b>1~3 个交易日<br><b>基准收盘：</b>8,965<br><b>校准后置信度：</b>55.1%</p></div></div>
+<div class="card tl"><h3>双周期趋势与入场位置 <span class="ok">通过</span></h3>
+    <table class="kv">
+    <tr><td>日线趋势 / 强度</td><td>空 / 中</td>
+        <td>小时趋势 / 强度</td><td>空 / 中</td></tr>
+    <tr><td>日线布林%B</td><td>0.16</td><td>小时布林%B</td><td>0.365</td></tr>
+    <tr><td>距日EMA10(ATR)</td><td>-0.7</td><td>距小时EMA10(ATR)</td><td>-0.31</td></tr>
+    <tr><td>日线ADX</td><td>25.8</td><td>小时ADX</td><td>22.5</td></tr>
+    <tr><td>位置评分</td><td>75.9</td><td>建议仓位系数</td><td>1.0</td></tr>
+    <tr><td>评分构成</td><td colspan="3">方向40 + 位置25.9 + 确认5 + 赔率5（RR 1.88）</td></tr>
+    <tr><td>规则结论</td><td colspan="3"><span class="ok">通过</span>；方向、位置、确认与赔率均满足</td></tr>
+    </table></div>
+<div class="card"><h4>风险提示</h4><p>若腌腊放量、集团场继续控量，现货加速上涨将迫使期货补基差，空单止损9,180；反向若现货重回跌势，8,860支撑失守后看8,680。</p></div>
+<footer>本报告由 AI 多Agent辩论系统自动生成，数据来自公开渠道（新浪期货日K/小时线、交易所仓单、前20席位、iFinD资讯与行业研报），可能存在延迟或误差；仅供研究参考，不构成任何投资建议。期货有风险，入市需谨慎。</footer>
+</div></body></html>

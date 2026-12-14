@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苯乙烯EBEB2701深度分析-多Agent辩论报告</title>
+<style>:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px} .sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right} .price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:14px} .up{color:var(--bull)} .dn{color:var(--bear)}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:#2a1417}
+.banner.multi{border-color:#1f5e3a;background:#0f241a}
+.banner.neu{border-color:#33455f;background:#151d2b}
+.banner .d{font-size:22px;font-weight:700}
+.grid{display:grid;gap:12px} .g6{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px}
+.card h3{margin:0 0 10px;font-size:16px;color:#cfe2ff}
+.dh{display:flex;justify-content:space-between;font-weight:600} .dh b{color:var(--acc)}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden} .sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13.5px} .dim li{margin:3px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px} .tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px} .tcol p{margin:0;font-size:13.5px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid #1a2740;text-align:left} th{color:#8aa4c6;font-weight:600} .ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px} .tlab{width:78px;color:#9fb3cf} .tbar{flex:1;background:#16233a;border-radius:4px;height:16px} .tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px} .tval{width:80px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)} .bear{border-left:3px solid var(--bear)}
+.round-tag{font-size:12px;color:var(--mut);letter-spacing:1px;margin-top:20px}
+.verdict-table td:nth-child(2){text-align:center;font-weight:700}
+.verdict-table td:nth-child(3){text-align:center;color:var(--acc);font-weight:700}
+.ok{color:#2ecc71;font-weight:700} .no{color:#ff8d5d;font-weight:700}
+.kv td{border-bottom:1px solid #18253c} .kv td:nth-child(1),.kv td:nth-child(3){color:#8aa4c6;width:20%}
+.review{margin-top:14px;background:#1a2233;border:1px dashed #3a4e6d;border-radius:10px;padding:10px 14px;font-size:13px;color:#bcd0e8}
+.repl{margin-top:10px;background:#2a2110;border:1px solid #6b5220;color:#ffd98a;border-radius:10px;padding:8px 14px;font-size:13px}
+.conf{margin-top:16px;border:1px solid #2b4a6b;background:linear-gradient(120deg,#102a3f,#0d1c2e);border-radius:14px;padding:16px 20px}
+.conf .big{font-size:30px;font-weight:800;color:var(--gold)}
+.muted{color:var(--mut)} footer{margin-top:30px;color:#5f718c;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;margin-left:6px}
+.t-bear{background:#3a1b1f;color:#ff8d8d;border:1px solid #6b2a2a}
+.t-bull{background:#122c1e;color:#6ee7a0;border:1px solid #1f5e3a}
+.t-neu{background:#232c3a;color:#9fb3cf;border:1px solid #33455f}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>苯乙烯 · EB2701</h1>
+<div class="sub">EB2701 | 大商所 DCE | 报告日期 2026-12-14 | 数据来源：新浪期货日K/小时线、交易所仓单、前20席位、iFinD资讯/行业研报</div></div>
+<div class="price"><div class="p">8,380</div><div class="chg dn">-2.80% ｜ 持仓 210,603（-27,636） ｜ 成交 845,282</div></div></header>
+
+<div class="banner "><div class="d">最终裁决：<span style="color:#ff5d5d">空</span> ｜ 胜率评估 空方68% / 多方32%</div>
+<p style="margin:12px 0 0">原油-3%、纯苯-4%、PX-5%的成本塌方传导，叠加检修装置1月初复产与12月到港回升、港口累库启动；但现货9,056对01贴水676元（8%）、纯苯港库2.9万吨历史低位、绝对库存仍处中低位，故为“区间偏弱、反弹沽空”而非趋势性崩塌。</p>
+<p class="muted" style="margin:10px 0 0">入场 8480–8530 ｜ 目标1 8150 ｜ 目标2 8000 ｜ 止损 8660 ｜ 预期触发：1~3 个交易日</p></div>
+<div class="review"><b>5日滚动复盘上下文：</b>EB近5日有效样本2条、方向命中2条（100%）：12-07空单、12-09多单均止盈成功。今日主力换月（EB2701持仓-27,636），本次结论基于01合约，注意换月后流动性与价差变化。</div>
+<div class="conf"><div class="muted">置信度（结论在未来数个交易日触发的概率）</div>
+<div><span class="big">68.2%</span> 　<span class="muted">预期触发窗口：1~3 个交易日 ｜ 基础 55% × 档位系数 1.24（50-59档）</span></div>
+<div class="muted" style="margin-top:6px">校准过程：基础置信度55%×1.24（来自 2026-12-14 复盘 confidence-factors.json，整体系数1.04）= 68.2%，裁剪至10%~95% 后得 68.2%；依据多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确度。</div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">一、六维数据全景</h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bull">利多</span></span><b>5/10</b></div><div class="sbar b"><i style="width:50%"></i></div><ul><li>港口库存周中小幅回升但仍处底部盘整，工厂库存去化，总库存中低位</li><li>纯苯港口库存2.9万吨（周-44%），处近三年低位，成本端近月偏紧</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-neu">中性</span></span><b>4/10</b></div><div class="sbar n"><i style="width:40%"></i></div><ul><li>仓单800张（+600），EM代理口径（DCE官方接口反爬），绝对量小，无实盘压力</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-bull">利多</span></span><b>5/10</b></div><div class="sbar b"><i style="width:50%"></i></div><ul><li>2701 8,380＞2702 8,242＞2703 8,214＞2705 8,120，Back结构；华东现货9,056，01贴水676元（8%）</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>EMA5 8,601＞EMA10 8,621＞EMA20 8,664＞EMA60 8,798空头排列；ADX17.7弱趋势，-DI21.9>+DI18.8</li><li>MACD -43.4但红柱+27.4（底背离迹象）；RSI55.2、%B0.310、小时-1.44ATR</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>成本：原油-3%、纯苯-4%、PX-5%，BZN价差已在低位；供应：广东石化检修、浙石化一条线至1月初，1月复产预期强，12月到港回升</li><li>需求：EPS开工55.16%（-2.25pct）、PS 48.0%（+2.30pct）、ABS 57.9%（+0.40pct），ABS利润-899元/吨，3S利润压缩</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-bear">利空</span></span><b>5/10</b></div><div class="sbar "><i style="width:50%"></i></div><ul><li>前20净空-17,450手，当日-7,198手（多头-18,626/空头-11,428），净空连续扩大</li><li>5日累计-8,144手；空头集中度72.0%>多头63.8%；国君空42,343（+3,460）、中信多23,328（-4,213）</li></ul></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">二、技术面深度面板</h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA5 8,601＞EMA10 8,621＞EMA20 8,664＞EMA60 8,798，完整空头排列；ADX17.7显示趋势强度不足，属下跌后的低位整理；MACD -43.4但柱体由负转正（+27.4），出现底背离雏形。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 55.2中性偏强（未随价格创新低），KDJ K44.9/D61.6/J11.6低位，WR-76.8；日线%B0.310，仍在布林下半区。</p></div><div class="tcol"><h4>量能</h4><p>成交84.5万手（0.82倍均量），持仓21.1万手（-27,636），缩量减仓下跌——移仓换月主导，空头未大举增仓。</p></div><div class="tcol"><h4>形态</h4><p>9,009以来下降通道，今日跌破8,346（10日低）后收8,380；下方8,062为20日低点，上方8,532（小时EMA10）与8,664（日EMA20）构成双重压力。</p></div></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">三、持仓席位面板</h2>
+<div class="card"><p>前20名净持仓：净空-17,450手，当日-7,198手（多头-18,626 / 空头-11,428）；5日累计-8,144手，净空增仓、连续1日扩大。</p><p>多头端：国君33,763（-5,065）、中信23,328（-4,213）、华泰9,209（+603）；空头端：国君42,343（+3,460）、东证13,271（-2,113）、永安12,413（-1,607）。</p><p>席位解读：多空双边大幅减仓、净空扩大，属换月移仓叠加空头略占优；国君多空双增（多-5,065/空+3,460）显示其对01合约偏空，集中度空头72%高于多头63.8%。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">四、期限结构</h2>
+<div class="card"><div class="trow"><span class="tlab">EB2701</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">8380</span></div><div class="trow"><span class="tlab">EB2702</span><div class="tbar"><i style="width:98.4%"></i></div><span class="tval">8242</span></div><div class="trow"><span class="tlab">EB2703</span><div class="tbar"><i style="width:98.0%"></i></div><span class="tval">8214</span></div><div class="trow"><span class="tlab">EB2705</span><div class="tbar"><i style="width:96.9%"></i></div><span class="tval">8120</span></div><p class="muted" style="margin-top:10px">近月升水远月（01-02 +138、02-03 +28），Back结构反映当前低库存现实；但主力已开始向02/03移仓，01的Back含挤仓与交割博弈成分。</p></div>
+<h2 style="margin:26px 0 4px;font-size:18px">五、三轮多空辩论</h2>
+<div class="round-tag">第一轮 · 立论陈词</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>绝对库存低+8%贴水是不可忽视的安全垫：华东现货9,056对01贴水676元，纯苯港库2.9万吨（-44%）处近三年低位，EB工厂去库、港口仅底部盘整；非一体化装置才回到盈亏平衡，供应回升不会一蹴而就。MACD柱体转正+27.4，底背离初现，8,380下方空间有限。目标8,600。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>成本端已塌方：原油-3%、纯苯-4%、PX-5%，苯乙烯-2.80%只是补跌；供应端广东石化、浙石化检修1月初结束，12月到港回升，港口累库已经启动；下游3S利润被压缩（ABS -899元/吨）、EPS开工降至55.16%。机构口径一致：区间偏弱、反弹逢高做空。目标8,150/8,000。</p></div></div>
+<div class="round-tag">第二轮 · 交叉驳斥</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>空头用“累库”解释一切，却忽略了累库的起点是历史低位，且港口基差依旧坚挺；期货贴水676元已经把1月累库预期打满。今日多空双减（多-1.86万、空-1.14万）是移仓而非空头进攻，减仓下行难以持续。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头把贴水当护城河，但贴水正是市场对1月累库的合理定价，不是错杀；净空-1.75万且再扩7,198手、空头集中度72%高于多头63.8%，国君空单+3,460，资金在用脚投票。小时线-1.44ATR，反弹就是抛压。</p></div></div>
+<div class="round-tag">第三轮 · 最终陈词</div><div class="grid g6 debate"><div class="card bull"><h4>🐂 多头首席 · 金牛</h4><p>胜负手是低库存+8%贴水+MACD底背离。8,480以下不追空，若站稳8,530可看反弹8,650。</p></div><div class="card bear"><h4>🐻 空头首席 · 黑熊</h4><p>胜负手是成本塌陷+累库启动。反弹8,480-8,530沽空，目标8,150/8,000，止损8,660。</p></div></div>
+<h2 style="margin:26px 0 4px;font-size:18px">六、总决策官裁决</h2>
+<div class="card"><table class="verdict-table"><thead><tr><th>维度</th><th>方向</th><th>强度</th><th>理由</th></tr></thead><tbody><tr><td>库存</td><td style="color:#6ee7a0">利多</td><td class="ctr">5</td><td>绝对低位，纯苯2.9万吨</td></tr><tr><td>仓单</td><td style="color:#9fb3cf">中性</td><td class="ctr">4</td><td>800张，无实盘压力</td></tr><tr><td>期限结构</td><td style="color:#6ee7a0">利多</td><td class="ctr">5</td><td>Back，01贴水现货676</td></tr><tr><td>技术面</td><td style="color:#ff8d8d">利空</td><td class="ctr">6</td><td>空头排列，但MACD底背离</td></tr><tr><td>新闻基本面</td><td style="color:#ff8d8d">利空</td><td class="ctr">6</td><td>成本塌方+1月复产累库</td></tr><tr><td>持仓席位</td><td style="color:#ff8d8d">利空</td><td class="ctr">5</td><td>净空-1.75万且连续扩大</td></tr></tbody></table></div>
+<div class="grid g6">
+<div class="card"><h4>多空最强 / 最弱</h4><p><b>多头最强：</b>8%贴水+低库存+MACD底背离<br><b>多头最弱：</b>成本端仍在下跌、需求转淡<br><b>空头最强：</b>成本塌方+累库启动+空头集中度72%<br><b>空头最弱：</b>绝对库存低、贴水已深</p></div>
+<div class="card"><h4>决策方案</h4><p><b>方向：</b>空　<b>胜率：</b>空方68% / 多方32%</p><p><b>入场：</b>8480–8530<br><b>目标：</b>8150 / 8000<br><b>止损：</b>8660<br><b>窗口：</b>1~3 个交易日<br><b>基准收盘：</b>8,380<br><b>校准后置信度：</b>68.2%</p></div></div>
+<div class="card tl"><h3>双周期趋势与入场位置 <span class="no">不通过</span></h3>
+    <table class="kv">
+    <tr><td>日线趋势 / 强度</td><td>震荡 / 弱</td>
+        <td>小时趋势 / 强度</td><td>空 / 中</td></tr>
+    <tr><td>日线布林%B</td><td>0.31</td><td>小时布林%B</td><td>0.052</td></tr>
+    <tr><td>距日EMA10(ATR)</td><td>-0.82</td><td>距小时EMA10(ATR)</td><td>-1.44</td></tr>
+    <tr><td>日线ADX</td><td>17.7</td><td>小时ADX</td><td>19.3</td></tr>
+    <tr><td>位置评分</td><td>15.0</td><td>建议仓位系数</td><td>0.0</td></tr>
+    <tr><td>评分构成</td><td colspan="3">方向10 + 位置0.0 + 确认5 + 赔率0（RR 0.85）</td></tr>
+    <tr><td>规则结论</td><td colspan="3"><span class="no">不通过</span>；不在日线区间上沿（%B 0.31，距20日高 2.15ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；盈亏比不足（0.85<1.5）；位置评分不足（15<60）</td></tr>
+    </table></div>
+<div class="card"><h4>风险提示</h4><p>若原油企稳、纯苯低库存继续去化，EB可能快速修复676元贴水，空单止损8,660；1月初装置复产若推迟，空头逻辑弱化。</p></div>
+<footer>本报告由 AI 多Agent辩论系统自动生成，数据来自公开渠道（新浪期货日K/小时线、交易所仓单、前20席位、iFinD资讯与行业研报），可能存在延迟或误差；仅供研究参考，不构成任何投资建议。期货有风险，入市需谨慎。</footer>
+</div></body></html>
