@@ -1,0 +1,48 @@
+{
+  "asof": "2026-12-15",
+  "lookback_days": 5,
+  "dir_threshold": 0.003,
+  "min_samples": 5,
+  "overall": {
+    "n": 22,
+    "claimed_avg": 0.6012272727272727,
+    "actual_conclusion_hit_rate": 0.6363636363636364,
+    "factor": 1.06,
+    "direction_hit_rate": 0.8095238095238095
+  },
+  "buckets": {
+    ">=70": {
+      "n": 2,
+      "hits": 2,
+      "claimed_avg": 0.7390000000000001,
+      "actual_hit_rate": 1.0,
+      "factor": 1.0,
+      "applied": false
+    },
+    "60-69": {
+      "n": 11,
+      "hits": 8,
+      "claimed_avg": 0.629090909090909,
+      "actual_hit_rate": 0.7272727272727273,
+      "factor": 1.16,
+      "applied": true
+    },
+    "50-59": {
+      "n": 7,
+      "hits": 3,
+      "claimed_avg": 0.561,
+      "actual_hit_rate": 0.42857142857142855,
+      "factor": 0.76,
+      "applied": true
+    },
+    "<50": {
+      "n": 2,
+      "hits": 1,
+      "claimed_avg": 0.451,
+      "actual_hit_rate": 0.5,
+      "factor": 1.0,
+      "applied": false
+    }
+  },
+  "apply": "今日基础置信度 × 对应档位系数（未达 min_samples 的档位系数为 1.0），结果裁剪到 10%~95%，再用于 60% 替换阈值判断"
+}

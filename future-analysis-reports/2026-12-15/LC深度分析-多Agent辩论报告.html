@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碳酸锂LCLC2705深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right}
+.price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:13px;color:var(--mut)}
+.up{color:var(--bull)}
+.dn{color:var(--bear)}
+.n{color:#9fb3cf}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:linear-gradient(120deg,#2a1417,#1b1013)}
+.banner.bull{border-color:#1f5e3a;background:linear-gradient(120deg,#0f241a,#0b1a14)}
+.banner.neu{border-color:#33455f;background:linear-gradient(120deg,#151d2b,#101724)}
+.banner .d{font-size:21px;font-weight:700}
+.banner p{margin:12px 0 0;font-size:14px}
+.muted{color:var(--mut);font-size:13px}
+.review,.conf{margin-top:14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 18px;font-size:13.5px}
+.review b{color:var(--acc)}
+.big{font-size:26px;font-weight:700;color:var(--gold)}
+h2{margin:26px 0 6px;font-size:18px;color:#cfe2ff}
+h2 span{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.grid{display:grid;gap:12px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.dh b{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-left:7px;vertical-align:middle}
+.t-bull{background:#0f3a25;color:#54e39a}
+.t-bear{background:#3a1417;color:#ff8b8b}
+.t-neu{background:#22314a;color:#a8c3e6}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13px}
+.dim li{margin:4px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px}
+.tcol p{margin:0;font-size:13px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1a2740;text-align:left}
+th{color:#8aa4c6;font-weight:600}
+.ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.tlab{width:88px;color:#9fb3cf}
+.tbar{flex:1;background:#16233a;border-radius:4px;height:16px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px}
+.tval{width:78px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.bull h4,.bear h4{margin:0 0 8px;font-size:15px}
+.bull h4{color:#54e39a}
+.bear h4{color:#ff8b8b}
+.debate ol{margin:0;padding-left:18px;font-size:13px;color:#c3d3e8}
+.debate li{margin:7px 0}
+.final{font-size:13.5px;color:#d7e3f5}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:13px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{color:#8fc7ff;font-weight:600;display:block;font-size:12px;margin-bottom:3px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>碳酸锂 · LC2705</h1>
+<div class="sub">LC2705 ｜ 广期所 GFEX ｜ 报告日期 2026-12-15 ｜ 数据来源：新浪期货日K/小时线、交易所仓单日报、新浪前20席位、iFinD资讯与行业研报</div></div>
+<div class="price"><div class="p">85,160</div><div class="chg">今日 <span class="up">+0.12%</span> ｜ 持仓 324,425（+3,605） ｜ 成交 150,712</div></div></header>
+
+<div class="banner neu"><div class="d">最终裁决：<span style="color:#a8c3e6">中性</span> ｜ 胜率评估 多方48% / 空方52%</div>
+<p>多空在成本线附近形成僵持。利多侧：社会库存112,628吨（环比-2,414）连续去化、冶炼厂34,932吨（-186）、正极厂28,483吨（-663）、贸易商33,280吨（-1,890）全面下降；周产27,850吨（-4.38%）环比收缩；现货87,250对05合约升水2,190元；盘面85,160已击穿外购锂辉石成本86,691元/吨（单吨亏损759元）与中小型锂云母盈亏线，MACD底背离、红柱由1,081.5扩大至1,549.6。利空侧：12月开工率77.8%高位、月产12.5万吨以上，供给宽松格局未改；前20净空-7,098手当日扩大4,714手、空头集中度82.6%，资金明确偏空。双方均无压倒性优势，判定为83,000—88,000区间震荡。</p>
+<p class="muted" style="margin:10px 0 0">区间 83,000–88,000 ｜ 上沿88,000试空 / 下沿83,500试多 ｜ 止损 90,000 / 81,500 ｜ 预期触发：1~5 个交易日</p></div>
+
+<div class="review"><b>5日滚动复盘上下文（review-5d.txt / confidence-factors.json）：</b>LC近5日有效样本3条、方向命中3条（100%），当前连续错误0次：12-08、12-09、12-10三笔空单全部止盈成功，12-11与12-14空单仍在窗口内（未决）。历史方向为“空”，本次结论调整为“中性”，属方向退出而非同向失效，故不适用“同向结论强制反向复核”条款；但已针对空头逻辑（净空扩大）与多头逻辑（去库+成本支撑）分别做了交叉验证。</div>
+<div class="conf"><div class="muted">置信度（分析结论在下一交易日或未来数个交易日内触发的概率）</div>
+<div><span class="big">40%</span> 　<span class="muted">预期触发窗口：1~5 个交易日 ｜ 基础置信度 52% × 档位系数 0.76（50-59档）</span></div>
+<div class="muted" style="margin-top:6px">校准过程：52% × 0.76 = 39.5%，裁剪至 10%~95% 后得 40%。系数来源：2026-12-15 复盘 confidence-factors.json（整体触发率 63.6%、方向命中率 81.0%；60-69档×1.16、50-59档×0.76，样本不足档位取1.0）。评测依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确程度。</div></div>
+
+<h2>一、六维数据全景<span>库存 / 仓单 / 期限结构 / 技术面 / 新闻基本面 / 持仓席位</span></h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bull">利多</span></span><b>7/10</b></div><div class="sbar b"><i style="width:70%"></i></div><ul><li>SMM口径社会库存112,628吨（环比-2,414），上游34,932（-186）、正极厂28,483（-663）、贸易商33,280（-1,890）、电芯及其他15,933（+325）</li><li>广期所仓单23,792张（-1,900），周产27,850吨（-4.38%），冶炼端主动去库、货源压力缓解</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-bull">中性偏多</span></span><b>6/10</b></div><div class="sbar b"><i style="width:60%"></i></div><ul><li>广期所碳酸锂仓单23,792张（-1,900），单日大幅注销，盘面交割压力可控</li><li>高库存压制价格的逻辑已明显弱化，但绝对量仍处高位，不构成逼仓条件</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-neu">中性</span></span><b>5/10</b></div><div class="sbar n"><i style="width:50%"></i></div><ul><li>LC2701 86,740 ＞ 2703 84,660 ＜ 2705 85,160 ＜ 2707 85,240 ＜ 2709 85,500，曲线近月高、2703最低、远端微升</li><li>电池级碳酸锂现货87,250元，对05合约升水2,190元，现货偏紧但幅度温和</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bull">中性偏多</span></span><b>6/10</b></div><div class="sbar b"><i style="width:60%"></i></div><ul><li>收盘85,160站上EMA5 84,434.6、EMA10 84,329.6，但仍低于EMA20 85,468.9、EMA60 98,228.5；EMA60五日斜率-5.35%</li><li>MACD DIF-2,324.7 ＞ DEA-3,099.5形成底背离，红柱由1,081.5连续扩大至1,549.6；%B 0.516居中，KDJ金叉44.9/39.5/55.5</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>供给：12月行业开工率77.8%高位、月产12.5万吨以上，盐湖与锂云母装置稳定，澳矿与南美盐湖增量持续兑现</li><li>需求：年末下游排产偏弱、产业链低库存按需采购，无集中补库；成本端外购锂辉石86,691元/吨已亏损759元，盐湖现金成本33,900元仍有厚利</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-bear">利空</span></span><b>7/10</b></div><div class="sbar "><i style="width:70%"></i></div><ul><li>前20净空-7,098手，当日-4,714手扩大（多头260,751/+1,255，空头267,849/+5,969），5日累计-918手</li><li>空头集中度82.6%高于多头80.4%，空头增仓5,969手为多头4.75倍，资金明确偏空</li></ul></div></div>
+
+<h2>二、技术面深度面板<span>趋势指标 / 震荡指标 / 量能 / 形态</span></h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>收盘85,160站上EMA5 84,434.6与EMA10 84,329.6，但仍在EMA20 85,468.9与EMA60 98,228.5之下，EMA20斜率-0.89%、EMA60斜率-5.35%，中期下行未改。MACD DIF-2,324.7＞DEA-3,099.5，负值区间金叉且红柱连续三日扩大（1,081.5→1,419.3→1,549.6），构成典型的零轴下方底背离。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 45.7处中性；KDJ 44.9/39.5/55.5，K上穿D、J值反弹至55.5；日线布林%B 0.516位于中轨，带宽14.00%中性，方向尚未选择。</p></div><div class="tcol"><h4>量能</h4><p>成交15.07万手为5日均量1.11倍，持仓32.44万手当日+3,605手、5日+42,431手，呈“温和放量增仓”，多空在85,000一线持续加码，属僵持而非趋势。</p></div><div class="tcol"><h4>形态</h4><p>79,460为60日低点，本月自该位反弹至92,600后回落至85,000附近，形成“反弹—回踩中轨”的对称结构；上方压力85,469（EMA20）/90,914（布林上轨），下方支撑83,180（今日低点）/79,460（前低）。区间上沿88,000为前期密集成交区。</p></div></div></div>
+
+<h2>三、持仓席位面板<span>前20名净持仓 + 连续变化 + 席位行为</span></h2>
+<div class="card"><p>前20名净持仓：净空-7,098手，当日-4,714手（多头260,751/+1,255，空头267,849/+5,969）；5日累计-918手。多头集中度80.4%、空头82.6%。席位解读：空头单日增仓5,969手为多头增仓的4.75倍，且集中度更高，说明主力资金在85,000上方选择加空而非减仓；但净空绝对量仅7,098手、占总持仓不足2.2%，空头并未形成压倒性优势，这与“多空僵持”的价格形态一致。</p><p class="muted">数据日期 2026-12-15（新浪前20席位/广期所），5日窗口2026-12-09~12-15；LC2705持仓32.44万手，为主力合约。</p></div>
+
+<h2>四、期限结构<span>近月到远月收盘价</span></h2>
+<div class="card"><div class="trow"><span class="tlab">LC2701</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">86,740.0</span></div><div class="trow"><span class="tlab">LC2703</span><div class="tbar"><i style="width:45.0%"></i></div><span class="tval">84,660.0</span></div><div class="trow"><span class="tlab">LC2705</span><div class="tbar"><i style="width:58.2%"></i></div><span class="tval">85,160.0</span></div><div class="trow"><span class="tlab">LC2707</span><div class="tbar"><i style="width:60.3%"></i></div><span class="tval">85,240.0</span></div><div class="trow"><span class="tlab">LC2709</span><div class="tbar"><i style="width:67.2%"></i></div><span class="tval">85,500.0</span></div><p class="muted" style="margin-top:10px">曲线呈“近月高—2703最低—远端微升”的浅V结构，1-3价差2,080元、3-5价差500元，整体近似平水。这种结构说明市场对2027年一季度累库（03合约最低）与二季度后供需改善（05/07微升）已有定价，跨期套利空间有限。</p></div>
+
+<h2>五、三轮多空Agent辩论<span>立论陈词 → 交叉驳斥 → 最终陈词</span></h2>
+<div class="debate">
+<div class="card bull"><h4>🐂 多头Agent · 第一轮立论陈词</h4><ol><li>成本支撑真实存在：盘面85,160已击穿外购锂辉石成本86,691元（单吨亏759元）与中小型锂云母盈亏线，部分产能被动减产，周产27,850吨环比-4.38%即为证据。</li><li>库存全面去化：社会库存112,628吨（-2,414）、冶炼厂-186、正极厂-663、贸易商-1,890，四环节同步下降，仓单单日注销1,900张，现货升水2,190元。</li><li>技术底背离确立：MACD在零轴下方金叉、红柱连续三日扩大（1,081.5→1,549.6），KDJ金叉、站上EMA5/EMA10，79,460的60日低点已确认。</li></ol></div>
+<div class="card bear"><h4>🐻 空头Agent · 第一轮立论陈词</h4><ol><li>供给宽松未改：12月开工率77.8%高位、月产12.5万吨以上，盐湖现金成本33,900元盈利丰厚、排产动力十足，澳矿与南美盐湖增量持续到港，年末供给无收缩。</li><li>需求季节性走弱：下游排产偏弱、产业链低库存按需采购，无集中补库行情，正极厂库存虽降但属主动压库而非需求扩张。</li><li>资金明确偏空：前20净空-7,098手当日扩大4,714手、空头增仓5,969手为多头4.75倍，空头集中度82.6%，价格反弹即遭抛压。</li></ol></div>
+<div class="card bull"><h4>🐂 多头Agent · 第二轮交叉驳斥</h4><ol><li>对方以“供给宽松”立论，但宽松已被价格充分计价：盘面85,160低于外购矿成本，继续下跌将触发更多被动减产，供给宽松的边际正在收敛，周产-4.38%与仓单-1,900张是两个先行指标。</li><li>对方称“需求季节性走弱”，但正极厂库存-663吨、贸易商-1,890吨说明下游在消耗库存而非停止采购，一旦1月补库启动，低库存将放大价格弹性。</li><li>对方以“净空扩大”为据，但净空仅7,098手、占比不足2.2%，属试探性加空而非趋势性做空；且空头集中度82.6%已接近拥挤，一旦反弹易触发踩踏。</li></ol></div>
+<div class="card bear"><h4>🐻 空头Agent · 第二轮交叉驳斥</h4><ol><li>对方以“成本支撑”为核心，但成本是移动的：锂辉石矿价随锂盐下跌而回落，外购成本86,691元并非刚性底；且盐湖33,900元的现金成本意味着行业整体仍有盈利，出清远未完成。</li><li>对方以“库存去化”为据，但去化是主动压库的结果：冶炼厂与正极厂同步减产去库，是需求疲弱的表现而非需求改善，社会库存112,628吨绝对值仍高。</li><li>对方以“底背离”为技术理由，但MACD底背离在下跌中继中屡见不鲜，价格始终未能收复EMA20 85,469，反弹高点92,600后已回落7.9%，弱势结构未变。</li></ol></div>
+<div class="card bull"><h4>🐂 多头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方不主张趋势性做多，只主张“成本线下方不宜做空”。盘面已跌破外购矿成本、四环节库存同步去化、MACD底背离、现货升水2,190元，这些条件叠加意味着85,000下方的赔率极差。真正的机会在83,500附近低吸、88,000附近止盈的区间操作，而非单边押注。</p></div>
+<div class="card bear"><h4>🐻 空头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方也不主张追空，但必须指出供给宽松是2027年上半年的主线：开工77.8%、月产12.5万吨、盐湖成本33,900元，任何反弹都缺乏供给端支撑。价格在85,000—88,000区间反复是大概率，88,000上方是做空的最佳位置，83,000下方才是多头的位置。</p></div>
+</div>
+
+<h2>六、总决策官裁决<span>⚖️ 天平</span></h2>
+<div class="card"><table><tr><th>维度</th><th class="ctr">多方评分</th><th class="ctr">空方评分</th><th>裁决说明</th></tr><tr><td>库存</td><td class="ctr" style="color:#54e39a">7</td><td class="ctr" style="color:#ff8b8b">3</td><td>偏多（四环节同步去化）</td></tr><tr><td>仓单</td><td class="ctr" style="color:#54e39a">6</td><td class="ctr" style="color:#ff8b8b">4</td><td>偏多（单日注销1,900张）</td></tr><tr><td>期限结构</td><td class="ctr" style="color:#54e39a">5</td><td class="ctr" style="color:#ff8b8b">5</td><td>中性（近似平水）</td></tr><tr><td>技术面</td><td class="ctr" style="color:#54e39a">6</td><td class="ctr" style="color:#ff8b8b">4</td><td>偏多（底背离+站上EMA5/10）</td></tr><tr><td>新闻基本面</td><td class="ctr" style="color:#54e39a">3</td><td class="ctr" style="color:#ff8b8b">7</td><td>偏空（高开工+需求淡季）</td></tr><tr><td>持仓席位</td><td class="ctr" style="color:#54e39a">3</td><td class="ctr" style="color:#ff8b8b">7</td><td>偏空（净空扩大、空头集中度高）</td></tr></table>
+<p style="margin-top:12px"><b style="color:#54e39a">多头最强点：</b>最强点：盘面已跌破外购锂辉石成本（86,691元），成本线下方做空的赔率极差。</p>
+<p><b style="color:#ff8b8b">空头最强点：</b>最强点：盐湖现金成本仅33,900元、开工77.8%，供给端毫无收缩压力。</p>
+<p class="muted"><b>多头最弱点：</b>最弱点：把“主动压库”当成需求改善，社会库存绝对值仍在11万吨以上。　｜　<b>空头最弱点：</b>最弱点：净空仅7,098手、占比不足2.2%，空头缺乏决定性筹码。</p>
+<table style="margin-top:12px"><tr><td style="color:#8aa4c6">方向</td><td><b>中性（83,000–88,000区间）</b></td></tr><tr><td style="color:#8aa4c6">胜率</td><td><b>多方48% / 空方52%</b></td></tr><tr><td style="color:#8aa4c6">上沿</td><td><b>88,000附近试空，止损90,000</b></td></tr><tr><td style="color:#8aa4c6">下沿</td><td><b>83,500附近试多，止损81,500</b></td></tr><tr><td style="color:#8aa4c6">中轴</td><td><b>85,160（当前价，不建议追单）</b></td></tr><tr><td style="color:#8aa4c6">仓位</td><td><b>区间轻仓，单笔不超过标准仓50%</b></td></tr></table>
+<p style="margin-top:12px;color:#ffca4b"><b>风险提示：</b>风险提示：碳酸锂ATR占比4.65%为8品种最高，日内3%—5%波动属常态，区间边界易被瞬时击穿；此外矿端政策（江西枧下窝合规审批、津巴布韦出口政策）与新能源车排产数据均可能单方面改变供需预期，导致区间失效，需严格止损。</p></div>
+
+<h2>七、双周期趋势与入场位置<span>日线定方向 / 小时定位置</span></h2>
+<div class="card">
+<div class="kv">
+<div><b>日线趋势</b>空（强度：中）｜ADX 21.2</div>
+<div><b>小时趋势</b>震荡（强度：弱）｜ADX 15.5</div>
+<div><b>日线布林%B</b>0.516｜<b>小时布林%B</b>0.755</div>
+<div><b>距EMA10（ATR倍数）</b>日线 0.21｜小时 0.49</div>
+<div><b>位置评分</b><span style="color:#ff8b8b;font-size:16px;font-weight:700">0</span> / 100（阈值60）</div>
+<div><b>规则判定</b><span style="color:#ff8b8b">不通过</span></div>
+
+<div><b>建议止损（小时结构）</b>—</div>
+</div>
+<p style="margin-top:10px"><b>判定说明：</b>日线定方向、小时定位置。未通过原因：无</p>
+<p class="muted">口径来自 tools/trend_location.py（EMA10/20/60排列+ADX+布林%B+前高前低+持仓连续同向），
+并非主观打分；评分≥60且无硬伤才判定通过，通过品种方可进入推送排序。</p></div>
+
+<div class="footer">本报告由 futures-deep-analysis 技能自动生成（6大维度数据收集 + 3轮多空Agent辩论 + 总决策官裁决），行情与持仓数据来自新浪财经/交易所公开数据，资讯与研报观点来自 iFinD。<br>
+所有数据均标注来源，未做人工补判；报告仅供研究参考，不构成投资建议，据此操作风险自担。生成日期：2026-12-15。</div>
+</div></body></html>

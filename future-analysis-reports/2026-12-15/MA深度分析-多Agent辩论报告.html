@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>甲醇MAMA2703深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right}
+.price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:13px;color:var(--mut)}
+.up{color:var(--bull)}
+.dn{color:var(--bear)}
+.n{color:#9fb3cf}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:linear-gradient(120deg,#2a1417,#1b1013)}
+.banner.bull{border-color:#1f5e3a;background:linear-gradient(120deg,#0f241a,#0b1a14)}
+.banner.neu{border-color:#33455f;background:linear-gradient(120deg,#151d2b,#101724)}
+.banner .d{font-size:21px;font-weight:700}
+.banner p{margin:12px 0 0;font-size:14px}
+.muted{color:var(--mut);font-size:13px}
+.review,.conf{margin-top:14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 18px;font-size:13.5px}
+.review b{color:var(--acc)}
+.big{font-size:26px;font-weight:700;color:var(--gold)}
+h2{margin:26px 0 6px;font-size:18px;color:#cfe2ff}
+h2 span{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.grid{display:grid;gap:12px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.dh b{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-left:7px;vertical-align:middle}
+.t-bull{background:#0f3a25;color:#54e39a}
+.t-bear{background:#3a1417;color:#ff8b8b}
+.t-neu{background:#22314a;color:#a8c3e6}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13px}
+.dim li{margin:4px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px}
+.tcol p{margin:0;font-size:13px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1a2740;text-align:left}
+th{color:#8aa4c6;font-weight:600}
+.ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.tlab{width:88px;color:#9fb3cf}
+.tbar{flex:1;background:#16233a;border-radius:4px;height:16px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px}
+.tval{width:78px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.bull h4,.bear h4{margin:0 0 8px;font-size:15px}
+.bull h4{color:#54e39a}
+.bear h4{color:#ff8b8b}
+.debate ol{margin:0;padding-left:18px;font-size:13px;color:#c3d3e8}
+.debate li{margin:7px 0}
+.final{font-size:13.5px;color:#d7e3f5}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:13px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{color:#8fc7ff;font-weight:600;display:block;font-size:12px;margin-bottom:3px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>甲醇 · MA2703</h1>
+<div class="sub">MA2703 ｜ 郑商所 CZCE ｜ 报告日期 2026-12-15 ｜ 数据来源：新浪期货日K/小时线、交易所仓单日报、新浪前20席位、iFinD资讯与行业研报</div></div>
+<div class="price"><div class="p">3,003</div><div class="chg">今日 <span class="up">+0.03%</span> ｜ 持仓 953,776（-3,968） ｜ 成交 1,865,584</div></div></header>
+
+<div class="banner bull"><div class="d">最终裁决：<span style="color:#2ecc71">多</span> ｜ 胜率评估 多方54% / 空方46%</div>
+<p>结构性多头信号与成本端空头信号激烈对撞。多头侧：江苏现货3,670元对03合约升水668元（22%）、2701-2709价差684元深度Back，港口库存41.68万吨（-3.53万吨）、可流通货源23.84万吨（-3.83万吨）再度去库，伊朗进口低位、西南气头限气停车；前20净多+60,950手单日暴增24,385手、5日+18,456手，多头集中度78.5%。空头侧：开工率92.48%、周产213.14万吨高位，企业库存36.33万吨（+3.29万吨、+9.95%）边际累库，12-14跌停显示地缘溢价集中出清、成本支撑减弱，价格位于EMA5/10/20下方、MACD红柱由45.7快速收缩至12.2。昨日跌停后今日仅微涨0.03%，方向未明，故给多但置信度低。</p>
+<p class="muted" style="margin:10px 0 0">入场 2,980–3,030 ｜ 目标1 3,100 ｜ 目标2 3,150 ｜ 止损 2,930 ｜ 预期触发：1~3 个交易日</p></div>
+<div class="review" style="border-color:#6b2a2a"><b>替换状态：</b>本品种置信度43%低于60%阈值，已触发关联品种替换流程。关联品种原油（SC）置信度71%高于本品种，故最终呈现结果替换为原油（SC2702），本报告作为原品种分析归档保存。</div>
+<div class="review"><b>5日滚动复盘上下文（review-5d.txt / confidence-factors.json）：</b>MA近5日有效样本3条、方向命中1条（33.3%）、当前连续错误1次，已触发“命中率≤40%”强制复核条款：12-08多单未命中、12-09多单止盈、12-11多单止损失败（-4.6%），近期失效方向恰为“多”，与本次结论同向，故按规则执行反向证据专项复核——开工92.48%高位、企业库存+3.29万吨、12-14跌停三项反向证据确实成立，因此把基础置信度压至57%（而非60%以上），并在报告中标注“该方向近期失效风险”。</div>
+<div class="conf"><div class="muted">置信度（分析结论在下一交易日或未来数个交易日内触发的概率）</div>
+<div><span class="big">43%</span> 　<span class="muted">预期触发窗口：1~3 个交易日 ｜ 基础置信度 57% × 档位系数 0.76（50-59档）</span></div>
+<div class="muted" style="margin-top:6px">校准过程：57% × 0.76 = 43.3%，裁剪至 10%~95% 后得 43%。系数来源：2026-12-15 复盘 confidence-factors.json（整体触发率 63.6%、方向命中率 81.0%；60-69档×1.16、50-59档×0.76，样本不足档位取1.0）。评测依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确程度。</div></div>
+
+<h2>一、六维数据全景<span>库存 / 仓单 / 期限结构 / 技术面 / 新闻基本面 / 持仓席位</span></h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bull">利多</span></span><b>7/10</b></div><div class="sbar b"><i style="width:70%"></i></div><ul><li>港口库存41.68万吨（环比-3.53万吨，12-10）、沿海可流通货源23.84万吨（-3.83万吨）再度去库，同比大幅偏低</li><li>企业库存36.33万吨（环比+3.29万吨、+9.95%）、订单待发19.92万吨（-2.68万吨、-11.86%），内地边际累库是唯一瑕疵</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-neu">中性</span></span><b>5/10</b></div><div class="sbar n"><i style="width:50%"></i></div><ul><li>郑商所甲醇仓单4,950张（-3）、有效预报0，无增量交割压力</li><li>仓单绝对量中性，对03合约不构成压制</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-bull">利多</span></span><b>9/10</b></div><div class="sbar b"><i style="width:90%"></i></div><ul><li>MA2701 3,257 ＞ 2703 3,003 ＞ 2705 2,794 ＞ 2709 2,573，1-9价差684元、1-3价差254元，深度Back结构</li><li>江苏现货3,670元对03合约升水668元（22%），太仓基差报03+668，现货升水处年内极值</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bear">利空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>收盘3,003低于EMA5 3,053.0、EMA10 3,050.0、EMA20 3,027.0，仅高于EMA60 2,959.5；EMA20仍上行（+1.02%）</li><li>MACD DIF+25.9 ＞ DEA+19.7但红柱由5日前45.7快速收缩至12.2；%B 0.550、RSI 49.0、KDJ J值仅3.4</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bear">中性偏空</span></span><b>5/10</b></div><div class="sbar "><i style="width:50%"></i></div><ul><li>供给：产量213.14万吨、产能利用率92.48%（+）高位，煤制与焦炉气利润驱动开工偏高；进口低位（伊朗）、西南气头限气停车</li><li>需求：下游亏损严重、部分停车降负，西北MTO投产推迟使需求预期落空；12-14地缘溢价出清致跌停，成本支撑减弱</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-bull">利多</span></span><b>8/10</b></div><div class="sbar b"><i style="width:80%"></i></div><ul><li>前20净多+60,950手，当日+24,385手为8品种最大单日净多增量（多头748,267/+25,715，空头687,317/+1,330）</li><li>5日累计+18,456手，多头集中度78.5%高于空头72.1%；空头几乎未增仓，多头单独加码</li></ul></div></div>
+
+<h2>二、技术面深度面板<span>趋势指标 / 震荡指标 / 量能 / 形态</span></h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>收盘3,003低于EMA5 3,053.0、EMA10 3,050.0、EMA20 3,027.0，但EMA20五日斜率仍为+1.02%、EMA60斜率+1.61%，中期均线系统依旧向上，属“上升趋势中的回调”而非趋势反转。MACD DIF+25.9＞DEA+19.7维持零轴上方金叉，但红柱由5日前45.7收缩至12.2，动能明显衰减。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 49.0回到中性；KDJ 40.4/58.8/3.4，J值跌至3.4属极端低位，K、D尚未死叉；日线布林%B 0.550位于中轨附近，带宽16.58%偏宽，波动率仍高。</p></div><div class="tcol"><h4>量能</h4><p>成交186.56万手为5日均量1.33倍，持仓95.38万手当日-3,968手、5日+299,092手（换月放量），呈“放量换月、持仓微减”，多空在3,000一线重新集结。</p></div><div class="tcol"><h4>形态</h4><p>3,255为近期高点，12-14跌停至3,002、今日窄幅收3,003，形成“跌停后的十字星止跌”形态；上方压力3,053（EMA5）/3,100（整数关口），下方支撑2,978（布林中轨）/2,930（止损位）。</p></div></div></div>
+
+<h2>三、持仓席位面板<span>前20名净持仓 + 连续变化 + 席位行为</span></h2>
+<div class="card"><p>前20名净持仓：净多+60,950手，当日+24,385手（多头748,267/+25,715，空头687,317/+1,330）；5日累计+18,456手。多头集中度78.5%、空头72.1%。席位解读：单日净多暴增24,385手、5日+18,456手，是8品种中最强的多头增量，且空头几乎未增仓（+1,330），属多头单向加码而非双方对垒。在深Back+大基差的背景下，这种席位结构通常对应“买近月、抛远月”的正套或产业锁货，对近月价格有实质支撑；但需警惕单日巨量增仓后的次日回吐。</p><p class="muted">数据日期 2026-12-15（新浪前20席位/郑商所），5日窗口2026-12-09~12-15；主力已由MA2701切换至MA2703，持仓95.38万手为全曲线最高。</p></div>
+
+<h2>四、期限结构<span>近月到远月收盘价</span></h2>
+<div class="card"><div class="trow"><span class="tlab">MA2701</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">3,257.0</span></div><div class="trow"><span class="tlab">MA2703</span><div class="tbar"><i style="width:79.6%"></i></div><span class="tval">3,003.0</span></div><div class="trow"><span class="tlab">MA2705</span><div class="tbar"><i style="width:62.8%"></i></div><span class="tval">2,794.0</span></div><div class="trow"><span class="tlab">MA2709</span><div class="tbar"><i style="width:45.0%"></i></div><span class="tval">2,573.0</span></div><p class="muted" style="margin-top:10px">1-9价差684元的深度Back结构，为8品种中最陡。Back结构的核心驱动是港口低库存与进口低位，近月现货紧张、远月定价供给恢复；这也意味着做多03合约天然获得“移仓收益”，但若港口累库确立，Back结构将快速平坦化并反噬多头。</p></div>
+
+<h2>五、三轮多空Agent辩论<span>立论陈词 → 交叉驳斥 → 最终陈词</span></h2>
+<div class="debate">
+<div class="card bull"><h4>🐂 多头Agent · 第一轮立论陈词</h4><ol><li>基差与结构极值：江苏现货3,670元对03升水668元（22%），1-9价差684元深度Back，做多的贴水保护为全化工品最厚。</li><li>港口再度去库：41.68万吨（-3.53万吨）、可流通23.84万吨（-3.83万吨），伊朗进口低位、西南气头限气停车，供应偏紧格局未改。</li><li>资金单向加码：前20净多+60,950手，单日+24,385手、5日+18,456手，空头几乎未增仓（+1,330），多头集中度78.5%。</li></ol></div>
+<div class="card bear"><h4>🐻 空头Agent · 第一轮立论陈词</h4><ol><li>供给高位压制：产量213.14万吨、产能利用率92.48%，煤制与焦炉气利润驱动下开工易升难降，开工率进一步上升空间虽小但无减产动力。</li><li>内地边际累库：企业库存36.33万吨（+3.29万吨、+9.95%）、订单待发-11.86%，西北雨雪物流受阻导致产区外运不畅，企业面临累库压力。</li><li>成本与情绪双杀：12-14地缘溢价出清致跌停，原油与煤炭同步走弱，成本支撑减弱；MACD红柱由45.7收缩至12.2，价格跌破EMA5/10/20。</li></ol></div>
+<div class="card bull"><h4>🐂 多头Agent · 第二轮交叉驳斥</h4><ol><li>对方以“供给高位”立论，但开工92.48%已接近产能上限，进一步上升空间极小；而进口端处于低位、西南气头限气停车，边际供给实际在收缩，供给的“高位”是存量而非增量。</li><li>对方称“内地累库”，但累库原因是西北雨雪导致物流受阻、属阶段性扰动；一旦道路恢复，内地货源将补充华东缺口，企业库存会快速回落，不构成趋势性累库。</li><li>对方以“成本下移”为据，但甲醇的定价锚是港口现货而非原油：江苏3,670与期货3,003的668元价差，说明现货端并未跟随成本下跌，期货贴水本身就是最好的多头保护。</li></ol></div>
+<div class="card bear"><h4>🐻 空头Agent · 第二轮交叉驳斥</h4><ol><li>对方以“基差668元”为核心，但基差收敛的路径可以是现货下跌：12-14跌停已示范了期货领跌，若港口到港回升、内地货源流入，现货补跌会让668元的升水快速收敛。</li><li>对方称“开工接近上限”，但92.48%的开工对应213万吨周产，只要MTO重启不及预期、传统下游继续亏损停车，需求端会主动压缩采购，供给的“存量高位”足以压垮价格。</li><li>对方以“净多暴增”为资金证据，但单日+24,385手在95万手持仓中仅占2.6%，且历史上甲醇单日巨量增仓后次日回吐的比例很高；净多增加同时价格不涨，是“多头被套”的早期信号。</li></ol></div>
+<div class="card bull"><h4>🐂 多头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方的核心是“期货贴水现货22%”这一不可持续的结构。只要港口库存不出现连续两周以上的累库，03合约终将向现货靠拢。方向偏多，入场2,980—3,030，目标3,100/3,150，止损2,930；但必须承认，昨日跌停后今日仅微涨0.03%，多头尚未夺回主动权，因此建议轻仓、等待站稳EMA10（3,050）后再加。</p></div>
+<div class="card bear"><h4>🐻 空头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方的核心是“供给高位+需求负反馈”。92.48%的开工、213万吨周产、企业库存+9.95%，而下游亏损停车、MTO投产推迟，供需差正在由负转正。668元的基差将以现货补跌完成。方向偏空，反弹至3,050—3,080沽空，目标2,930/2,880，止损3,130。</p></div>
+</div>
+
+<h2>六、总决策官裁决<span>⚖️ 天平</span></h2>
+<div class="card"><table><tr><th>维度</th><th class="ctr">多方评分</th><th class="ctr">空方评分</th><th>裁决说明</th></tr><tr><td>库存</td><td class="ctr" style="color:#54e39a">7</td><td class="ctr" style="color:#ff8b8b">3</td><td>偏多（港口去库，企业小累）</td></tr><tr><td>仓单</td><td class="ctr" style="color:#54e39a">5</td><td class="ctr" style="color:#ff8b8b">5</td><td>中性（4,950张，无压力）</td></tr><tr><td>期限结构</td><td class="ctr" style="color:#54e39a">9</td><td class="ctr" style="color:#ff8b8b">1</td><td>极强偏多（668元基差+684元Back）</td></tr><tr><td>技术面</td><td class="ctr" style="color:#54e39a">4</td><td class="ctr" style="color:#ff8b8b">6</td><td>偏空（跌破EMA5/10/20，红柱收缩）</td></tr><tr><td>新闻基本面</td><td class="ctr" style="color:#54e39a">4</td><td class="ctr" style="color:#ff8b8b">6</td><td>偏空（高开工+需求负反馈）</td></tr><tr><td>持仓席位</td><td class="ctr" style="color:#54e39a">8</td><td class="ctr" style="color:#ff8b8b">2</td><td>明显偏多（净多单日+24,385手）</td></tr></table>
+<p style="margin-top:12px"><b style="color:#54e39a">多头最强点：</b>最强点：现货升水668元（22%）+1-9价差684元，期货贴水结构提供了极厚的安全垫。</p>
+<p><b style="color:#ff8b8b">空头最强点：</b>最强点：开工92.48%、周产213万吨的存量高位，叠加下游亏损停车的需求负反馈。</p>
+<p class="muted"><b>多头最弱点：</b>最弱点：昨日跌停后未能有效反弹，多头尚未夺回盘面主动权，且该方向近5日已两次失效。　｜　<b>空头最弱点：</b>最弱点：低估了进口低位与气头停车带来的边际供给收缩，以及净多单向加码的资金力量。</p>
+<table style="margin-top:12px"><tr><td style="color:#8aa4c6">方向</td><td><b>多（轻仓，待站稳EMA10确认）</b></td></tr><tr><td style="color:#8aa4c6">胜率</td><td><b>多方54% / 空方46%</b></td></tr><tr><td style="color:#8aa4c6">入场</td><td><b>2,980–3,030（分批，站稳3,050加仓）</b></td></tr><tr><td style="color:#8aa4c6">目标</td><td><b>T1 3,100（整数关口）/ T2 3,150（前高密集区）</b></td></tr><tr><td style="color:#8aa4c6">止损</td><td><b>2,930（跌破布林中轨下方，约2.4%）</b></td></tr><tr><td style="color:#8aa4c6">仓位</td><td><b>轻仓（近期同向失效风险已标注）</b></td></tr></table>
+<p style="margin-top:12px;color:#ffca4b"><b>风险提示：</b>风险提示：该方向近5日命中率仅33.3%，存在“逻辑失效”风险；若港口库存转为连续累库、或伊朗装置重启导致进口回升，668元基差将以现货补跌方式快速收敛；此外甲醇日内波动可达3%以上，2,930止损可能被单日跳空击穿。</p></div>
+
+<h2>七、双周期趋势与入场位置<span>日线定方向 / 小时定位置</span></h2>
+<div class="card"><p>双周期趋势数据不足（该合约日线或小时线样本未达65根），无法完成位置评分。规则判定：<b style="color:#ff8b8b">不通过（数据不足）</b>。</p></div>
+
+<div class="footer">本报告由 futures-deep-analysis 技能自动生成（6大维度数据收集 + 3轮多空Agent辩论 + 总决策官裁决），行情与持仓数据来自新浪财经/交易所公开数据，资讯与研报观点来自 iFinD。<br>
+所有数据均标注来源，未做人工补判；报告仅供研究参考，不构成投资建议，据此操作风险自担。生成日期：2026-12-15。</div>
+</div></body></html>
