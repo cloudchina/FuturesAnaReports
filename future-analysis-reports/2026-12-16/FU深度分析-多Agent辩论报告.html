@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃料油FUFU2703深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right}
+.price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:13px;color:var(--mut)}
+.up{color:var(--bull)}
+.dn{color:var(--bear)}
+.n{color:#9fb3cf}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:linear-gradient(120deg,#2a1417,#1b1013)}
+.banner.bull{border-color:#1f5e3a;background:linear-gradient(120deg,#0f241a,#0b1a14)}
+.banner.neu{border-color:#33455f;background:linear-gradient(120deg,#151d2b,#101724)}
+.banner .d{font-size:21px;font-weight:700}
+.banner p{margin:12px 0 0;font-size:14px}
+.muted{color:var(--mut);font-size:13px}
+.review,.conf{margin-top:14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 18px;font-size:13.5px}
+.review b{color:var(--acc)}
+.big{font-size:26px;font-weight:700;color:var(--gold)}
+h2{margin:26px 0 6px;font-size:18px;color:#cfe2ff}
+h2 span{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.grid{display:grid;gap:12px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.dh b{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-left:7px;vertical-align:middle}
+.t-bull{background:#0f3a25;color:#54e39a}
+.t-bear{background:#3a1417;color:#ff8b8b}
+.t-neu{background:#22314a;color:#a8c3e6}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13px}
+.dim li{margin:4px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px}
+.tcol p{margin:0;font-size:13px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1a2740;text-align:left}
+th{color:#8aa4c6;font-weight:600}
+.ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.tlab{width:88px;color:#9fb3cf}
+.tbar{flex:1;background:#16233a;border-radius:4px;height:16px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px}
+.tval{width:78px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.bull h4,.bear h4{margin:0 0 8px;font-size:15px}
+.bull h4{color:#54e39a}
+.bear h4{color:#ff8b8b}
+.debate ol{margin:0;padding-left:18px;font-size:13px;color:#c3d3e8}
+.debate li{margin:7px 0}
+.final{font-size:13.5px;color:#d7e3f5}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:13px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{color:#8fc7ff;font-weight:600;display:block;font-size:12px;margin-bottom:3px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>燃料油 · FU2703</h1>
+<div class="sub">FU2703 ｜ 上期所 SHFE ｜ 报告日期 2026-12-16 ｜ 数据来源：新浪期货日K、iFinD资讯与期货公司研报、生意社现货；主力换月后FU2703仓单与席位数据未取到，标注缺失</div></div>
+<div class="price"><div class="p">3,439</div><div class="chg">今日 <span class="dn">-1.49%</span> ｜ 持仓 86,680（+7,967） ｜ 成交 189,566</div></div></header>
+<div class="banner "><div class="d">最终裁决：<span style="color:#ff8b8b">空</span> ｜ 胜率评估 空方60% / 多方40%</div><p>FU2703收3,439元（-1.49%），5日累计-9.78%为能化板块最弱，20日-5.86%。燃料油是原油最直接的下游，成本端SC 5日-7.09%的塌陷被1:1传导；同时高硫发电需求进入冬季淡季、中东发电旺季结束，新加坡高硫裂解价差走弱。技术上EMA10 3,633、EMA20 3,719、EMA60 3,822完全空头排列，MACD绿柱由-13.7放大至-31.9，%B 0.064贴下轨、J值-2.5进入负值区，20日低3,351为下一支撑。因主力刚换月至03合约、仓单与席位数据缺失，置信度按60%处理，低于原油的66%。</p><p class="muted" style="margin:10px 0 0">入场 3,420–3,460 ｜ 目标1 3,350 ｜ 目标2 3,260 ｜ 止损 3,520 ｜ 预期触发：1~3 个交易日 ｜ 仓位建议：轻仓（数据缺失+换月初期）</p></div>
+<div class="review"><b>5日滚动复盘上下文（review-5d.txt / confidence-factors.json）：</b>FU在最近5个交易日的predictions.csv中无记录，复盘引擎无有效样本，故本次不适用档位命中率调整，基础置信度按信号质量给定65%，乘整体档位系数0.92（60-69档）得60%。按规则，无历史样本的品种不享受命中率加成，也不承担连续错误的折价。</div>
+<div class="conf"><div class="muted">置信度（分析结论在下一交易日或未来数个交易日内触发的概率）</div><div><span class="big">60%</span> 　<span class="muted">预期触发窗口：1~3 个交易日 ｜ 基础置信度 65% × 档位系数 0.92（60-69档）</span></div><div class="muted" style="margin-top:6px">校准过程：65% × 0.92 = 59.8%，裁剪至 10%~95% 后得 60%。系数来源：2026-12-16 复盘 confidence-factors.json（整体 n=25、结论触发率 60.0% 系数 0.94；>=70档×0.92、60-69档×0.92、50-59档×1.03、<50档样本不足取1.0）。评测依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确程度。</div></div>
+<h2>一、六维数据全景<span>库存 / 仓单 / 期限结构 / 技术面 / 新闻基本面 / 持仓席位</span></h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bear">偏空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>新加坡高硫燃料油岸罐库存与浮仓在冬季发电淡季累积，中东发电需求（沙特/科威特）自10月高点回落，高硫供应相对宽松</li><li>国内保税船燃需求平稳但无增量，炼厂低硫出口配额充足，库存维度缺乏向上驱动</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-neu">缺失</span></span><b>5/10</b></div><div class="sbar n"><i style="width:50%"></i></div><ul><li>主力已由FU2701切换至FU2703，换月后仓单数据未取到（fetch_positions.py 对燃料油主力解析失败），本维度按中性处理</li><li>替代观察：FU2701-FU2703价差94元、FU2703-FU2705价差101元，全曲线Back，近月升水反映现货尚可，但远月贴水更深</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-bear">偏空</span></span><b>6/10</b></div><div class="sbar "><i style="width:60%"></i></div><ul><li>FU2701 3,533 ＞ 2703 3,439 ＞ 2705 3,338 ＞ 2709 3,176，1-9价差357元，全曲线Back且远月贴水幅度大于近月升水</li><li>现货6,775元（内贸低硫/高硫混算口径）对03合约基差3,336元，因交割品级与税费差异极大，基差参考意义有限，不作为方向依据</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bear">强偏空</span></span><b>8/10</b></div><div class="sbar "><i style="width:80%"></i></div><ul><li>EMA10 3,633、EMA20 3,719、EMA60 3,822空头排列，收盘低于EMA10达194元（-1.15 ATR）；MACD DIF-108.7＜DEA-92.8，绿柱-31.9较前值-13.7翻倍放大</li><li>RSI 35.0、KDJ 20.4/31.8/-2.5（J值负值）、%B 0.064贴近下轨，5日-9.78%为主力合约中最大跌幅；20日低3,351仅差88元，破位风险未解除</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bear">偏空</span></span><b>7/10</b></div><div class="sbar "><i style="width:70%"></i></div><ul><li>成本端：SC2702 5日-7.09%，IEA确认过剩，燃料油作为最直接下游1:1传导，裂解价差被动压缩</li><li>需求端：北半球冬季高硫发电需求进入淡季，中东旺季结束，船燃需求受全球贸易量走弱拖累；新加坡高硫纸货月差转弱</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-neu">缺失</span></span><b>5/10</b></div><div class="sbar n"><i style="width:50%"></i></div><ul><li>新浪与交易所接口对燃料油主力映射失败（报错：主力合约解析失败），前20席位数据缺失，未做趋势判断</li><li>替代观察：FU2703持仓86,680手当日+7,967手，在下跌1.49%中大幅增仓，符合空头增仓压价特征</li></ul></div></div>
+<h2>二、技术面深度面板<span>趋势指标 / 震荡指标 / 量能 / 形态</span></h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA10 3,633、EMA20 3,719、EMA60 3,822完整空头排列，收盘3,439低于EMA10达194元；EMA20五日斜率-2.4%，下行加速。MACD DIF-108.7＜DEA-92.8，绿柱由-13.7放大至-31.9，零轴下方死叉后二次加速，无底背离。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 35.0接近超卖；KDJ 20.4/31.8/-2.5，J值转负为极端超卖信号；布林%B 0.064贴下轨（下轨约3,300），带宽扩张。指标显示趋势极强但位置极端，追空需等反抽至3,480—3,500。</p></div><div class="tcol"><h4>量能</h4><p>成交18.96万手（+30.9%）、持仓8.67万手（+7,967），放量大跌且增仓，空头主动建仓；5日累计-9.78%，为主力合约中最弱，资金流出明显。</p></div><div class="tcol"><h4>形态</h4><p>日线自5,217元（60日高）形成单边下降通道，今日下探3,351（20日新低）后收3,439，留88元下影；上方压力3,533（FU2701价）、3,633（EMA10），下方支撑3,351（前低）、3,260（2026年低位）。形态为下降通道加速段，未见止跌信号。</p></div></div></div>
+<h2>三、持仓席位面板<span>前20名净持仓 + 连续变化 + 席位行为</span></h2>
+<div class="card"><p>前20名会员持仓数据缺失（fetch_positions.py 报错：燃料油主力合约解析失败），本维度不做方向判断。</p><table><tr><th class="ctr">#</th><th>多头席位</th><th class="ctr">多单</th><th class="ctr">增减</th><th>空头席位</th><th class="ctr">空单</th><th class="ctr">增减</th></tr><tr><td class="ctr">1</td><td>数据缺失</td><td class="ctr">0</td><td class="ctr" style="color:#ff8b8b">+0</td><td>数据缺失</td><td class="ctr">0</td><td class="ctr" style="color:#ff8b8b">+0</td></tr></table><p>替代观察：FU2703当日持仓86,680手、增仓7,967手，价格下跌1.49%伴随大幅增仓，符合「空头增仓压价」的量仓特征；FU2701持仓67,525手持续萎缩，资金已完成向03合约的移仓。因缺少席位明细，无法识别产业套保与投机资金构成，本维度在裁决中按中性5分处理。</p><p class="muted">数据日期2026-12-16；来源缺失说明：脚本对「燃料油」品种的主力合约解析失败（新浪接口返回异常），且未取到上期所仓单数据，本报告未编造席位数据。</p></div>
+<h2>四、期限结构<span>近月到远月收盘价</span></h2>
+<div class="card"><div class="trow"><span class="tlab">FU2701</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">3,533.0</span></div><div class="trow"><span class="tlab">FU2703</span><div class="tbar"><i style="width:97.3%"></i></div><span class="tval">3,439.0</span></div><div class="trow"><span class="tlab">FU2705</span><div class="tbar"><i style="width:94.5%"></i></div><span class="tval">3,338.0</span></div><div class="trow"><span class="tlab">FU2709</span><div class="tbar"><i style="width:89.9%"></i></div><span class="tval">3,176.0</span></div><p class="muted" style="margin-top:10px">全曲线Back，1-9价差357元（10.4%）；远月贴水幅度大于近月升水，说明市场对2027年高硫供应宽松与需求下滑的定价更深。做空03合约处于曲线中段，兼顾流动性与贴水保护。</p></div>
+<h2>五、三轮多空Agent辩论<span>立论陈词 → 交叉驳斥 → 最终陈词</span></h2>
+<div class="debate"><div class="card bull"><h4>🐂 多头Agent · 第一轮立论陈词</h4><ol><li>跌幅已极端：5日-9.78%，J值-2.5、%B 0.064，属能化板块最弱品种，短期存在超跌修复的技术需求；今日下探3,351后收回3,439，留88元下影，是止跌的初步信号。</li><li>Back结构提供保护：1-9价差357元，近月升水，做空远月需承担移仓成本，空头持有03合约的性价比不如近月，向下空间受曲线结构限制。</li><li>高硫需求存在季节性韧性：冬季取暖与部分新兴市场发电仍有刚需，一旦原油企稳，燃料油作为高弹性下游反弹幅度会大于原油。</li></ol></div><div class="card bear"><h4>🐻 空头Agent · 第一轮立论陈词</h4><ol><li>成本塌陷1:1传导：燃料油是原油最直接下游，SC 5日-7.09%、IEA确认过剩、美国产量创纪录，成本端毫无支撑，裂解价差被动压缩。</li><li>需求进入淡季：中东发电旺季结束、北半球冬季高硫发电需求回落、全球贸易量走弱拖累船燃，需求端三重走弱。</li><li>技术与量仓双重确认：空头排列+MACD绿柱翻倍放大+放量增仓下跌（成交+30.9%、持仓+7,967），5日-9.78%为主力合约最弱，趋势结构完整。</li></ol></div><div class="card bull"><h4>🐂 多头Agent · 第二轮交叉驳斥</h4><ol><li>对方以成本1:1传导为核心，但燃料油的裂解价差并非线性：当原油下跌时，高硫裂解往往因供应收紧而走扩，今日FU跌幅1.49%小于SC的1.23%乘以弹性系数，说明裂解并未崩塌。</li><li>对方称需求淡季，但淡季已被5日-9.78%充分计价，盘面贴水现货3,336元（虽品级不同），继续下跌需要新的边际利空，而当前并无新增利空。</li><li>对方以量仓为证据，但增仓下跌到末端往往是空头拥挤，一旦原油反弹，空头回补会放大涨幅，此时做空的赔率极差。</li></ol></div><div class="card bear"><h4>🐻 空头Agent · 第二轮交叉驳斥</h4><ol><li>对方称「裂解未崩塌」，但今日FU跌1.49%大于SC的1.23%，裂解实际在收缩，说明高硫自身供需比原油更弱；「跌幅小于弹性系数」的说法缺乏数据支撑。</li><li>对方称「淡季已计价」，但计价的前提是原油企稳；在原油5日-7.09%的背景下，成本下移每天都在创造新的下跌空间，淡季利空是动态的而非静态的。</li><li>对方称「空头拥挤」，但持仓8.67万手对应86,680手持仓量并不极端，且增仓7,967手是在下跌中完成，说明新空头主动进场而非被动被套，拥挤度可控。</li></ol></div><div class="card bull"><h4>🐂 多头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方不主张做多，只主张「不在3,439追空」。胜负手是位置：下方3,351仅88元，风险收益比不足；若必须交易，等反弹至3,500—3,530（FU2701价下方）再空，或跌破3,351放量后顺势短空。</p></div><div class="card bear"><h4>🐻 空头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：胜负手是成本塌陷的持续性。只要原油维持下行、IEA过剩预期不被证伪、高硫发电淡季延续，燃料油的下跌就不会结束。因此给出：入场3,420—3,460（反抽即空）、目标3,350/3,260、止损3,520、轻仓（因席位数据缺失）。</p></div></div>
+<h2>六、总决策官裁决<span>⚖️ 天平</span></h2>
+<div class="card"><table><tr><th>维度</th><th class="ctr">多方评分</th><th class="ctr">空方评分</th><th>裁决说明</th></tr><tr><td>库存</td><td class="ctr" style="color:#54e39a">3</td><td class="ctr" style="color:#ff8b8b">6</td><td>偏空：高硫岸罐与浮仓累积、发电淡季</td></tr><tr><td>仓单</td><td class="ctr" style="color:#54e39a">5</td><td class="ctr" style="color:#ff8b8b">5</td><td>数据缺失：换月后仓单未取到，按中性处理</td></tr><tr><td>期限结构</td><td class="ctr" style="color:#54e39a">4</td><td class="ctr" style="color:#ff8b8b">6</td><td>偏空：全曲线Back但远月贴水更深，反映远端过剩定价</td></tr><tr><td>技术面</td><td class="ctr" style="color:#54e39a">2</td><td class="ctr" style="color:#ff8b8b">8</td><td>强偏空：空头排列+MACD绿柱翻倍+%B 0.064，但J值-2.5极端超卖</td></tr><tr><td>新闻基本面</td><td class="ctr" style="color:#54e39a">2</td><td class="ctr" style="color:#ff8b8b">7</td><td>偏空：成本1:1传导+发电淡季+船燃走弱</td></tr><tr><td>持仓席位</td><td class="ctr" style="color:#54e39a">5</td><td class="ctr" style="color:#ff8b8b">5</td><td>数据缺失：席位接口失败；量仓上增仓下跌偏空</td></tr></table><div class="kv" style="margin-top:14px"><div><b>多方最强点</b>5日-9.78%的极端跌幅与J值-2.5，短线超跌修复赔率存在</div><div><b>空方最强点</b>成本端1:1传导叠加发电与船燃需求双淡季，基本面最弱</div><div><b>多方最弱点</b>无任何供给收缩或需求增量叙事，反弹缺乏基本面支撑</div><div><b>空方最弱点</b>席位与仓单数据缺失，无法验证空头资金结构，且换月初期流动性不稳</div></div><table style="margin-top:14px"><tr><th>决策项</th><th>内容</th></tr><tr><td>方向</td><td>空（反抽沽空）</td></tr><tr><td>入场区间</td><td>3,420–3,460</td></tr><tr><td>目标1</td><td>3,350</td></tr><tr><td>目标2</td><td>3,260</td></tr><tr><td>止损</td><td>3,520</td></tr><tr><td>仓位</td><td>轻仓（数据缺失+换月初期）</td></tr><tr><td>窗口</td><td>1~3个交易日</td></tr><tr><td>胜率评估</td><td>空方60% / 多方40%</td></tr></table><p style="margin-top:12px">总决策官意见：技术面（8分）与新闻基本面（7分）明确偏空，库存偏空（6分），期限结构偏空（6分），仓单与持仓因数据缺失按中性。综合裁定反抽沽空，置信度60%——低于原油的66%，原因正是燃料油自身席位/仓单数据缺失、且主力刚换月。作为沥青的关联品种，其60%高于沥青的57%，但低于原油的66%，故最终以原油替换沥青而非燃料油。</p><p class="muted">风险提示：若原油因OPEC+紧急减产或地缘事件反弹，燃料油弹性更大，可能单日跳涨4%以上击穿3,520；若高硫发电需求超预期（如日韩冬季补库），裂解价差走扩将压缩空头空间。</p></div>
+<h2>七、双周期趋势与入场位置</h2>
+<div class="card"><div class="dh"><span>双周期趋势与入场位置</span></div><p class="muted">本品种为沥青的关联品种，置信度60%低于原油66%，未获替换资格，故不参与本轮位置过滤排序。</p></div>
+<div class="footer">免责声明：本报告由 AI 多Agent辩论系统自动生成，全部数据来自新浪财经期货日K/小时线、交易所仓单日报、新浪前20名会员持仓、iFinD 资讯检索与公开行业研报，已尽力标注来源但不保证绝对准确；报告仅供研究参考，不构成任何投资建议，据此操作风险自负。<br>
+生成时间：2026-12-16 ｜ 分析框架：futures-deep-analysis（6维数据 + 3轮辩论 + 总决策官裁决）。</div>
+</div></body></html>

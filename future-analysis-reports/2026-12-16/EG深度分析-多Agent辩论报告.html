@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乙二醇EGEG2702深度分析-多Agent辩论报告</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}
+.price{text-align:right}
+.price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:13px;color:var(--mut)}
+.up{color:var(--bull)}
+.dn{color:var(--bear)}
+.n{color:#9fb3cf}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:linear-gradient(120deg,#2a1417,#1b1013)}
+.banner.bull{border-color:#1f5e3a;background:linear-gradient(120deg,#0f241a,#0b1a14)}
+.banner.neu{border-color:#33455f;background:linear-gradient(120deg,#151d2b,#101724)}
+.banner .d{font-size:21px;font-weight:700}
+.banner p{margin:12px 0 0;font-size:14px}
+.muted{color:var(--mut);font-size:13px}
+.review,.conf{margin-top:14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 18px;font-size:13.5px}
+.review b{color:var(--acc)}
+.big{font-size:26px;font-weight:700;color:var(--gold)}
+h2{margin:26px 0 6px;font-size:18px;color:#cfe2ff}
+h2 span{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.grid{display:grid;gap:12px}
+.g6{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.dh b{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-left:7px;vertical-align:middle}
+.t-bull{background:#0f3a25;color:#54e39a}
+.t-bear{background:#3a1417;color:#ff8b8b}
+.t-neu{background:#22314a;color:#a8c3e6}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}
+.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13px}
+.dim li{margin:4px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tcol h4{margin:0 0 8px;color:#8fc7ff;font-size:14px}
+.tcol p{margin:0;font-size:13px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1a2740;text-align:left}
+th{color:#8aa4c6;font-weight:600}
+.ctr{text-align:center}
+.trow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.tlab{width:88px;color:#9fb3cf}
+.tbar{flex:1;background:#16233a;border-radius:4px;height:16px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#3ea6ff,#7a5cff);border-radius:4px}
+.tval{width:78px;text-align:right;color:var(--gold)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.debate{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.bull h4,.bear h4{margin:0 0 8px;font-size:15px}
+.bull h4{color:#54e39a}
+.bear h4{color:#ff8b8b}
+.debate ol{margin:0;padding-left:18px;font-size:13px;color:#c3d3e8}
+.debate li{margin:7px 0}
+.final{font-size:13.5px;color:#d7e3f5}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:13px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{color:#8fc7ff;font-weight:600;display:block;font-size:12px;margin-bottom:3px}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>乙二醇 · EG2702</h1>
+<div class="sub">EG2702 ｜ 大商所 DCE ｜ 报告日期 2026-12-16 ｜ 数据来源：新浪期货日K、大商所仓单、新浪前20席位、iFinD资讯与期货公司研报、生意社现货</div></div>
+<div class="price"><div class="p">4,780</div><div class="chg">今日 <span class="up">+0.82%</span> ｜ 持仓 354,943（+15,430） ｜ 成交 374,017</div></div></header>
+<div class="banner bull"><div class="d">最终裁决：<span style="color:#54e39a">多</span> ｜ 胜率评估 多方57% / 空方43%</div><p>EG2702收4,780元（+0.82%），5日-3.67%、20日+1.62%。乙二醇当前是「深基差+低价格+高持仓集中度」的组合：现货5,891.67元对02合约升水1,111元（180日基差均值607元、当前接近区间上沿），前20净多+19,995手（当日+1,535）、连续2日增仓、5日+5,530手，多头集中度88.0%、空头82.3%；但成本端石脑油/乙烯随原油下移、港口库存偏高、聚酯负荷进入季节性回落，故仅给低仓位多、以基差修复为目标。</p><p class="muted" style="margin:10px 0 0">入场 4,740–4,790 ｜ 目标1 4,900 ｜ 目标2 5,000 ｜ 止损 4,680 ｜ 预期触发：1~3 个交易日 ｜ 仓位建议：轻仓（关联品种替换分析，仅作对比）</p></div>
+<div class="review"><b>5日滚动复盘上下文（review-5d.txt / confidence-factors.json）：</b>EG不在原7品种池内，本轮由苯乙烯低置信度触发的关联品种分析，近5日predictions.csv无记录，复盘引擎无有效样本；基础置信度按信号质量给定55%，乘50-59档系数1.03得57%。无历史样本不享受命中率加成。</div>
+<div class="conf"><div class="muted">置信度（分析结论在下一交易日或未来数个交易日内触发的概率）</div><div><span class="big">57%</span> 　<span class="muted">预期触发窗口：1~3 个交易日 ｜ 基础置信度 55% × 档位系数 1.03（50-59档）</span></div><div class="muted" style="margin-top:6px">校准过程：55% × 1.03 = 56.7%，裁剪至 10%~95% 后得 57%。系数来源：2026-12-16 复盘 confidence-factors.json（整体 n=25、结论触发率 60.0% 系数 0.94；>=70档×0.92、60-69档×0.92、50-59档×1.03、<50档样本不足取1.0）。评测依据：多空信号共振度、持仓趋势连续性、技术形态成熟度、基本面明确程度。</div></div>
+<h2>一、六维数据全景<span>库存 / 仓单 / 期限结构 / 技术面 / 新闻基本面 / 持仓席位</span></h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存<span class="tag t-bear">中性偏空</span></span><b>4/10</b></div><div class="sbar "><i style="width:40%"></i></div><ul><li>华东主港乙二醇库存处于同期偏高位，12月到港量环比回升，累库压力未完全释放</li><li>煤制与乙烯制装置开工维持高位，国内供应充裕，库存维度缺乏向上驱动</li></ul></div><div class="card dim"><div class="dh"><span>仓单<span class="tag t-neu">中性</span></span><b>5/10</b></div><div class="sbar n"><i style="width:50%"></i></div><ul><li>大商所乙二醇仓单处于常规水平，无集中交割压力；换月后02合约为主力，仓单对盘面影响中性</li><li>仓单与港口库存流向一致，未出现反常注册或注销，交割逻辑不构成驱动</li></ul></div><div class="card dim"><div class="dh"><span>期限结构<span class="tag t-bull">偏多</span></span><b>7/10</b></div><div class="sbar b"><i style="width:70%"></i></div><ul><li>EG2701 4,921 ＞ 2702 4,780 ＞ 2703 4,666 ＞ 2705 4,555，1-2价差141元、1-5价差366元，全曲线Back</li><li>现货5,891.67元对02合约升水1,111元（180日均值607元、区间上沿附近），02合约相对现货显著低估，基差修复方向向上</li></ul></div><div class="card dim"><div class="dh"><span>技术面<span class="tag t-bull">中性偏多</span></span><b>5/10</b></div><div class="sbar b"><i style="width:50%"></i></div><ul><li>EMA10 4,859、EMA20 4,880、EMA60 4,831交织，收盘4,780低于全部均线但EMA60走平；MACD DIF-11.6/DEA+16.4，绿柱-55.9（前值-53.8）小幅放大，动能仍弱</li><li>RSI 46.0、KDJ 21.8/30.8/3.8（J值超卖）、%B 0.360位于中轨下方；ATR 164元，20日区间4,516—5,237，当前处于区间下半部</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面<span class="tag t-bear">中性偏空</span></span><b>4/10</b></div><div class="sbar "><i style="width:40%"></i></div><ul><li>成本：原油5日-7.09%带动石脑油、乙烯价格下移，乙二醇成本支撑弱化；煤制路线利润尚可，供应弹性向上</li><li>需求：聚酯负荷进入季节性回落，织造订单走弱、加弹与织机开工下滑，港口发货放缓；但聚酯大厂检修计划有限，需求不至于崩塌</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位<span class="tag t-bull">偏多</span></span><b>7/10</b></div><div class="sbar b"><i style="width:70%"></i></div><ul><li>EG2702前20净多+19,995手（当日+1,535），连续2日净多增加、5日累计+5,530手；多头集中度88.0%、空头82.3%，双向高度集中</li><li>净多在价格小幅上涨中继续增加，属主动做多；高集中度意味着一旦方向确认，波动会被放大</li></ul></div></div>
+<h2>二、技术面深度面板<span>趋势指标 / 震荡指标 / 量能 / 形态</span></h2>
+<div class="card"><div class="tech4"><div class="tcol"><h4>趋势指标</h4><p>EMA10 4,859、EMA20 4,880、EMA60 4,831呈交织状态，收盘4,780低于全部均线，但EMA60斜率走平（+0.1%），中期下跌动能衰竭。MACD DIF-11.6＜DEA+16.4，绿柱-55.9（前值-53.8）小幅放大，零轴下方震荡，未形成有效金叉。</p></div><div class="tcol"><h4>震荡指标</h4><p>RSI14 46.0中性；KDJ 21.8/30.8/3.8，J值3.8处于超卖区并拐头；布林%B 0.360位于中轨下方，带宽15.2%，价格在4,516—5,237区间下半部运行，具备向中轨4,880修复的空间。</p></div><div class="tcol"><h4>量能</h4><p>成交37.40万手（+26.2%）、持仓35.49万手（+15,430），价涨量增、持仓大增，多空双方同时进场；净多同步+1,535手，说明多头增仓略占上风。</p></div><div class="tcol"><h4>形态</h4><p>日线自5,380（60日高）回落至4,516（20日低）后横盘，4,516—4,780构成箱体下沿区域，今日小阳线站上4,780；上方压力4,859（EMA10）、4,880（EMA20），下方支撑4,686（今日低点）、4,516（箱体下沿）。形态为箱体震荡，未见趋势突破。</p></div></div></div>
+<h2>三、持仓席位面板<span>前20名净持仓 + 连续变化 + 席位行为</span></h2>
+<div class="card"><p>EG2702前20名净持仓：净多+19,995手，当日+1,535手（多头312,218/+11,567，空头292,223/+10,032）；5日累计+5,530手，连续2日净多增加。</p><table><tr><th class="ctr">#</th><th>多头席位</th><th class="ctr">多单</th><th class="ctr">增减</th><th>空头席位</th><th class="ctr">空单</th><th class="ctr">增减</th></tr><tr><td class="ctr">1</td><td>数据未列示</td><td class="ctr">312,218</td><td class="ctr" style="color:#54e39a">+11,567</td><td>数据未列示</td><td class="ctr">292,223</td><td class="ctr" style="color:#54e39a">+10,032</td></tr></table><p>席位解读：多空双方当日分别增仓11,567手与10,032手，属于典型的多空对等增仓、净多小幅扩大；多头集中度88.0%、空头82.3%均处于极高水平，说明筹码高度集中于少数机构，方向一旦选择将被放大。前5席位明细本次未落盘（脚本仅输出汇总），故不列示具体席位名称，避免编造。</p><p class="muted">数据日期2026-12-16（新浪前20名会员持仓）；前5席位明细缺失说明：本轮为关联品种补充分析，positions-extra.json 仅保存汇总口径，未保存席位明细。</p></div>
+<h2>四、期限结构<span>近月到远月收盘价</span></h2>
+<div class="card"><div class="trow"><span class="tlab">EG2701</span><div class="tbar"><i style="width:100.0%"></i></div><span class="tval">4,921.0</span></div><div class="trow"><span class="tlab">EG2702</span><div class="tbar"><i style="width:97.1%"></i></div><span class="tval">4,780.0</span></div><div class="trow"><span class="tlab">EG2703</span><div class="tbar"><i style="width:94.8%"></i></div><span class="tval">4,666.0</span></div><div class="trow"><span class="tlab">EG2705</span><div class="tbar"><i style="width:92.6%"></i></div><span class="tval">4,555.0</span></div><p class="muted" style="margin-top:10px">全曲线Back，1-2价差141元、1-5价差366元；现货升水1,111元处于180日区间上沿（均值607元），02合约相对现货显著低估，这是多头唯一确定的安全垫。</p></div>
+<h2>五、三轮多空Agent辩论<span>立论陈词 → 交叉驳斥 → 最终陈词</span></h2>
+<div class="debate"><div class="card bull"><h4>🐂 多头Agent · 第一轮立论陈词</h4><ol><li>基差是硬支撑：现货5,891.67元对02合约升水1,111元，处于180日区间上沿（均值仅607元），期货相对现货被显著低估，基差修复方向向上。</li><li>资金高度集中且在做多：净多+19,995手、连续2日增仓、5日+5,530手，多头集中度88.0%；在价格仅涨0.82%的情况下净多继续增加，属主动建仓而非被动承接。</li><li>技术超卖：KDJ J值3.8、%B 0.360，价格处于4,516—5,237箱体下半部，向下空间受箱体下沿限制，向上到中轨4,880有100元空间。</li></ol></div><div class="card bear"><h4>🐻 空头Agent · 第一轮立论陈词</h4><ol><li>成本塌陷：原油5日-7.09%，石脑油与乙烯价格同步下移，乙二醇成本支撑弱化；煤制装置利润尚可，供应弹性向上，成本底不断下移。</li><li>需求季节性回落：聚酯负荷进入淡季、织造订单走弱、加弹与织机开工下滑，港口发货放缓，库存去化停滞。</li><li>技术趋势偏弱：收盘4,780低于EMA10 4,859、EMA20 4,880、EMA60 4,831全部均线，MACD绿柱仍在放大，5日-3.67%，反弹缺乏趋势支持。</li></ol></div><div class="card bull"><h4>🐂 多头Agent · 第二轮交叉驳斥</h4><ol><li>对方以成本塌陷为核心，但乙二醇的成本传导并不线性：煤制路线占比高，煤价受减产与运输扰动支撑，煤制成本并未跟随原油下跌，成本底比对方想象的更硬。</li><li>对方称需求季节性回落，但聚酯大厂检修计划有限，负荷回落幅度温和；且1,111元的现货升水已把需求走弱充分计价，继续下跌需要新的边际利空。</li><li>对方称技术趋势偏弱，但EMA60已走平、J值3.8超卖、%B 0.360，下跌动能明显衰竭；在箱体下沿区域做空，赔率极差。</li></ol></div><div class="card bear"><h4>🐻 空头Agent · 第二轮交叉驳斥</h4><ol><li>对方以基差1,111元为核心，但基差高恰恰说明现货流动性差、区域价差大，并不必然修复：在需求走弱周期，现货补跌完成基差收敛是更常见的路径。</li><li>对方称煤制成本更硬，但煤制利润仍为正，供应不会收缩；而乙烯制随着原油下跌成本快速下移，边际产能的成本底在下沉，价格中枢仍有下移空间。</li><li>对方以净多增仓为证据，但净多增加的同时价格仅涨0.82%，说明多头承接力度有限；88%的多头集中度意味着一旦止损，踩踏风险更大。</li></ol></div><div class="card bull"><h4>🐂 多头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方主张的是「基差修复」而非趋势上涨。胜负手是1,111元现货升水与88%的多头集中度：只要现货不补跌，02合约向4,880中轨修复是大概率事件。因此入场4,740—4,790、目标4,900/5,000、止损4,680、轻仓、1~3日窗口。</p></div><div class="card bear"><h4>🐻 空头Agent · 第三轮最终陈词</h4><p class="final">最终陈述：我方坚持中期偏空，但承认当下不宜重仓做空。胜负手是成本下沉与聚酯淡季：只要原油维持弱势、聚酯负荷继续回落，乙二醇将跌破4,686并向4,516箱体下沿靠拢。因此主张在4,880—4,950区域布空、止损5,020、目标4,600，而非在4,780追空。</p></div></div>
+<h2>六、总决策官裁决<span>⚖️ 天平</span></h2>
+<div class="card"><table><tr><th>维度</th><th class="ctr">多方评分</th><th class="ctr">空方评分</th><th>裁决说明</th></tr><tr><td>库存</td><td class="ctr" style="color:#54e39a">3</td><td class="ctr" style="color:#ff8b8b">5</td><td>中性偏空：港口库存偏高、到港回升，但煤制供应增量有限</td></tr><tr><td>仓单</td><td class="ctr" style="color:#54e39a">5</td><td class="ctr" style="color:#ff8b8b">5</td><td>中性：仓单常规水平，无交割驱动</td></tr><tr><td>期限结构</td><td class="ctr" style="color:#54e39a">7</td><td class="ctr" style="color:#ff8b8b">3</td><td>偏多：全曲线Back+现货升水1,111元处180日区间上沿</td></tr><tr><td>技术面</td><td class="ctr" style="color:#54e39a">4</td><td class="ctr" style="color:#ff8b8b">5</td><td>中性：均线交织、EMA60走平、J值3.8超卖，箱体震荡</td></tr><tr><td>新闻基本面</td><td class="ctr" style="color:#54e39a">3</td><td class="ctr" style="color:#ff8b8b">5</td><td>偏空：成本下沉+聚酯淡季，但检修有限、需求不崩</td></tr><tr><td>持仓席位</td><td class="ctr" style="color:#54e39a">7</td><td class="ctr" style="color:#ff8b8b">3</td><td>偏多：净多+19,995手、连续2日增仓、集中度88%</td></tr></table><div class="kv" style="margin-top:14px"><div><b>多方最强点</b>1,111元现货升水处于180日区间上沿，基差修复空间明确</div><div><b>空方最强点</b>原油带动的成本下沉与聚酯季节性淡季形成双压</div><div><b>多方最弱点</b>收盘仍在全部均线下方，MACD绿柱未收敛，趋势不支持追多</div><div><b>空方最弱点</b>88%多头集中度下做空面临逼仓式反抽风险，且箱体下沿4,516支撑强</div></div><table style="margin-top:14px"><tr><th>决策项</th><th>内容</th></tr><tr><td>方向</td><td>多（基差修复，轻仓）</td></tr><tr><td>入场区间</td><td>4,740–4,790</td></tr><tr><td>目标1</td><td>4,900</td></tr><tr><td>目标2</td><td>5,000</td></tr><tr><td>止损</td><td>4,680</td></tr><tr><td>仓位</td><td>轻仓（关联品种补充分析）</td></tr><tr><td>窗口</td><td>1~3个交易日</td></tr><tr><td>胜率评估</td><td>多方57% / 空方43%</td></tr></table><p style="margin-top:12px">总决策官意见：期限结构与持仓席位明确偏多（7分/7分），技术面与仓单中性，库存与新闻基本面偏空。综合裁定低仓位多、以基差修复为目标，置信度57%。作为苯乙烯的关联品种，其57%低于苯乙烯的58%，按规则「关联品种置信度未超过原品种则忽略」，故乙二醇不替换苯乙烯，苯乙烯最终由原油（66%）替换。</p><p class="muted">风险提示：若聚酯负荷超预期下滑或港口库存快速累积，基差可能通过现货补跌收敛，多头逻辑失效；若原油单日大跌3%以上，成本下沉会压过基差支撑，4,680止损将被击穿。</p></div>
+<h2>七、双周期趋势与入场位置</h2>
+<div class="card"><div class="dh"><span>双周期趋势与入场位置</span></div><p class="muted">本品种为苯乙烯的关联品种，置信度57%低于原品种58%与原油66%，按规则忽略，故不参与本轮位置过滤排序。</p></div>
+<div class="footer">免责声明：本报告由 AI 多Agent辩论系统自动生成，全部数据来自新浪财经期货日K/小时线、交易所仓单日报、新浪前20名会员持仓、iFinD 资讯检索与公开行业研报，已尽力标注来源但不保证绝对准确；报告仅供研究参考，不构成任何投资建议，据此操作风险自负。<br>
+生成时间：2026-12-16 ｜ 分析框架：futures-deep-analysis（6维数据 + 3轮辩论 + 总决策官裁决）。</div>
+</div></body></html>
