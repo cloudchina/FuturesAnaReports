@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苯乙烯EBEB2701深度分析-多Agent辩论报告</title><style>
+:root{--bg:#0b1220;--panel:#111c2f;--panel2:#0e1728;--line:#1e2d47;--txt:#dbe6f5;--mut:#7f93b0;--acc:#3ea6ff;--bull:#2ecc71;--bear:#ff5d5d;--gold:#ffca4b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#070d17,#0b1220 30%);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header.top{border:1px solid var(--line);background:linear-gradient(120deg,#10233c,#0c1728);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{margin:0;font-size:26px}h1 span{font-size:14px;color:var(--mut);margin-left:10px;font-weight:400}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}.price{text-align:right}.price .p{font-size:32px;font-weight:700;color:var(--gold)}
+.chg{font-size:13px;color:var(--mut)}.up{color:var(--bull)}.dn{color:var(--bear)}
+.banner{margin-top:18px;border-radius:16px;padding:22px 26px;border:1px solid #6b2a2a;background:linear-gradient(120deg,#2a1417,#1b1013)}
+.banner.bull{border-color:#1f5e3a;background:linear-gradient(120deg,#0f241a,#0b1a14)}
+.banner.neu{border-color:#33455f;background:linear-gradient(120deg,#151d2b,#101724)}
+.banner .d{font-size:21px;font-weight:700}.banner p{margin:12px 0 0;font-size:14px}.muted{color:var(--mut);font-size:13px}
+.review,.conf{margin-top:14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:14px 18px;font-size:13.5px}
+.review b,.conf b{color:var(--acc)}.big{font-size:26px;font-weight:700;color:var(--gold)}
+h2{margin:26px 0 6px;font-size:18px;color:#cfe2ff}h2 span{font-size:12px;color:var(--mut);font-weight:400;margin-left:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.grid{display:grid;gap:12px}.g6{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:14px}.dh b{color:var(--acc)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;margin-left:7px}
+.t-bull{background:#0f3a25;color:#54e39a}.t-bear{background:#3a1417;color:#ff8b8b}.t-neu{background:#22314a;color:#a8c3e6}
+.sbar{height:6px;background:#1b2a42;border-radius:4px;margin:8px 0 10px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ffca4b)}
+.sbar.b i{background:linear-gradient(90deg,#2ecc71,#3ea6ff)}.sbar.n i{background:linear-gradient(90deg,#5f718c,#8aa4c6)}
+.dim ul{margin:0;padding-left:18px;color:#c3d3e8;font-size:13px}.dim li{margin:5px 0}
+.tech4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tcol{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tcol h4{margin:0 0 8px;color:#9fc6f5;font-size:13.5px}.tcol p{margin:5px 0;font-size:13px;color:#c3d3e8}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:500}
+.tbar{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:10px}
+.tb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.tb i{display:block;width:100%;background:linear-gradient(180deg,#3ea6ff,#1b4d7a);border-radius:6px 6px 0 0}
+.tb .v{font-size:12px;color:var(--gold)}.tb .l{font-size:11.5px;color:var(--mut)}
+.debate{display:grid;gap:12px}.rnd{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.rnd h4{margin:0 0 6px;font-size:14px;color:#cfe2ff}
+.card.bull{border-left:3px solid var(--bull)}.card.bear{border-left:3px solid var(--bear)}
+.card.bull .dh b{color:#54e39a}.card.bear .dh b{color:#ff8b8b}
+.card.bull p,.card.bear p{font-size:13.5px;color:#c8d7ea;margin:8px 0 0;white-space:pre-wrap}
+.final{background:linear-gradient(120deg,#101f33,#0d1726);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.final p{font-size:13.5px;color:#cddcee;white-space:pre-wrap;margin:8px 0 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.kv div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.kv b{display:block;color:var(--mut);font-weight:400;font-size:11.5px;margin-bottom:3px}
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:12px}
+.ctr{text-align:center}.rule-pass{color:#54e39a}.rule-fail{color:#ff8b8b}
+</style></head><body><div class="wrap">
+<header class="top"><div><h1>苯乙烯 <span>EB · EB2701</span></h1>
+<div class="sub">2026-12-17 收盘 · 6大维度数据 + 3轮多空Agent辩论 + 总决策官裁决</div>
+<div class="sub">数据来源：iFinD 新闻检索 / 新浪财经期货日K / akshare 持仓与仓单 / 仓库复盘引擎</div></div>
+<div class="price"><div class="p">9050</div><div class="chg up">+5.38%　量 864750　持仓 185479（-1970）</div></div></header>
+
+<div class="banner bull"><div class="d">裁决：多　|　多方59%/空方41%</div>
+<p>EB2701放量涨5.38%收9050，收在BOLL上轨9009.4之外（%B=104.5），MACD柱+104.155翻红、站上全部均线与MA60 9023.4；仓单仅200手、2701-2705价差+368的深back、江苏商品量库存1.13万吨（-46.19%）构成硬结构，成本端SC+8.34%点火，1~3日定价权仍在近月。但ADX仅16.4、价距EMA10达1.27个ATR，供应端检修回归与利润偏高复产压制上方，故不追涨停。执行：回踩8880-8980分两批做多，目标9250/9380，止损8600。</p>
+<p class="muted">预期窗口：1~3 个交易日　·　入场 8880~8980　·　目标 9250 / 9380　·　止损 8600</p></div>
+
+<div class="conf"><b>置信度</b>：76%（基础 59% × 档位系数 1.28，档位 50-59，系数来源 future-analysis-reports/2026-12-17/confidence-factors.json，结果裁剪至 10%~95%）　·　预期触发窗口：1~3 个交易日
+<div style="margin-top:6px"><b>评判依据</b>：①信号共振：六维打分库存7、仓单8、期限结构7、技术面5、新闻基本面4、持仓席位4，均值5.83，三维明确偏多、一维中性、两维偏空，方向一致性中等偏上，但两维偏空（供应回归、净多仅4.4%）足以把置信压在中档；②持仓趋势连续性：EB2702前20净持仓+9718手，当日仅-49手、连续2日↓，5日窗口累计-401301手系换月口径失真（2702持仓221323手已超2701的185479手），真实信号是“净多小幅减、多空同增”，连续性不足以支撑高置信；③技术形态成熟度：突破已成立（上轨外收盘、MACD翻红、价在EMA5/10/20/60与MA60之上），但%B=104.5、距EMA10 1.27个ATR、ADX16.4，属“突破成立、成熟度低”，故技术面只给5分；④基本面明确程度：库存与仓单是硬数据且方向一致（2.51万吨、200手），成本端是当日硬事实（SC+8.34%、EIA去库207.4万桶），但供应端“检修回归、开工抬升、利润偏高”同属数据包明写，多空各半，明确度中等；⑤复盘校准：原始评分62落在60-69档，该档历史仅8个样本声称73.4%、实际触发75.0%但整体60-69档实际触发率45.5%、系数0.7，说明该档信心虚高；同时EB近2次方向1中1（12-14空68%被+8.0%打止损、12-15多44%止盈6.5%），当日追涨杀跌均易挨打，下修至59（落入50-59档，该档历史触发71.4%），并配套“不追高、只回踩”的执行约束。</div></div>
+<div class="review"><b>替换来源</b>：由原品种 <b>沥青、甲醇</b> 低置信度触发，本品种作为关联品种参与替补分析，校准后置信度 76% 高于原品种，故最终呈现为本品种。</div>
+<div class="review"><b>5日复盘上下文</b>（tools/review_engine.py 确定性判分，2026-12-10 ~ 2026-12-16）
+<div style="margin-top:6px;white-space:pre-wrap">【EB】有效样本 2，方向命中 1（50.0%），当前连续错误 0 次
+  日期        方向  置信  窗口  已评  区间涨跌   结果日      入场  目标  止损  判定
+  2026-12-14  空    68%   1~3   3/3   8.0%      2026-12-17  1     0     1     止损失败
+  2026-12-15  多    44%   1~3   2/3   6.5%      2026-12-17  1     1     0     止盈成功</div>
+<div style="margin-top:6px"><b>持仓趋势一句话</b>：2026-12-16 EB2702前20净持仓+9718手（净多），当日-49手、连续2日↓，5日窗口（12-11~12-17）累计-401301手系换月失真、状态标注净多减仓（换月），多头CR5 63.2%对空头CR5 58.9%仅差4.3个百分点。</div></div>
+
+<h2>一、六维数据全景<span>库存 / 仓单 / 期限结构 / 技术面 / 新闻基本面 / 持仓席位</span></h2>
+<div class="grid g6"><div class="card dim"><div class="dh"><span>库存</span>
+            <span>7/10<span class="tag t-bull">偏多</span></span></div>
+            <div class="sbar b"><i style="width:70%"></i></div><ul><li>12月14日江苏苯乙烯港口样本库存2.51万吨，较12月7日减0.55万吨（-17.97%）；商品量库存1.13万吨，环比减0.97万吨（-46.19%），绝对水平与可流通量双低</li><li>同期周产量32.07万吨（环比-4.35%）、产能利用率63.94%（环比-2.92个百分点），供给端当期仍在收缩，与低库存互为印证</li><li>反向证据：首创12月16日称“本周华东港口苯乙烯库存环比增加2万吨”，新浪12月17日称“港口库存底部回升仍慢”，累库方向已现但斜率慢，故7分而非9分</li></ul></div><div class="card dim"><div class="dh"><span>仓单</span>
+            <span>8/10<span class="tag t-bull">偏多</span></span></div>
+            <div class="sbar b"><i style="width:80%"></i></div><ul><li>12月17日交易所仓单200手，单日变化-600手，对2701合约185479手持仓而言可交割量近乎为零</li><li>12月11日仓单同为200手且环比持平，说明低仓单是持续状态而非单日扰动，近月挤仓的物理条件成立</li><li>低仓单与“EB基差坚挺在高位”（新浪12-17）同向，现货端无降价交货意愿，是六维中最硬的偏多证据</li></ul></div><div class="card dim"><div class="dh"><span>期限结构</span>
+            <span>7/10<span class="tag t-bull">偏多</span></span></div>
+            <div class="sbar b"><i style="width:70%"></i></div><ul><li>EB2701 9050、EB2702 8860、EB2704 8763、EB2705 8682，近远月价差+368，呈深backwardation，近强远弱结构完整</li><li>深back对应低库存＋低仓单＋高基差，是“现在紧、将来松”的定价，1~3日窗口内定价权仍在近月</li><li>反向证据：2701较2705贵4.1%，多头在9050接货需承担换月贴水损耗，backwardation对近月多头是顺风、对远月是逆风，故7分</li></ul></div><div class="card dim"><div class="dh"><span>技术面</span>
+            <span>5/10<span class="tag t-neu">中性</span></span></div>
+            <div class="sbar n"><i style="width:50%"></i></div><ul><li>突破成立：收9050站上EMA5 8732.48、EMA10 8678.94、EMA20 8681.45、EMA60 8790.48与MA60 9023.4，MACD柱+104.155翻红，+DI28.9&gt;-DI17.9，最高9088即20日高</li><li>超买同样成立：%B=104.5已跑到BOLL上轨9009.4之外，收盘价距EMA10达1.27个ATR（ATR14=292.0），KDJ J值68.6、RSI14 62.7，追高的赔率不佳</li><li>趋势强度不足：ADX仅16.4，属事件跳空而非趋势行情；60日区间仍-3.02%，60日高10324在上方，中期未转势，故只给5分</li></ul></div><div class="card dim"><div class="dh"><span>新闻基本面</span>
+            <span>4/10<span class="tag t-bear">偏空</span></span></div>
+            <div class="sbar "><i style="width:40%"></i></div><ul><li>利多：伊朗16日4艘油轮在霍尔木兹海峡爆炸起火、巴士拉港2艘油轮遭袭；EIA 12月11日当周美国商业原油库存减207.4万桶至4.225亿桶（预期+45.3万桶）；SC主力+8.34%，纯苯、PTA、PX等集体涨停</li><li>利空：同花顺12-15明写“四季度检修装置陆续回归”“检修回归、开工抬升的边际转松格局”“利润修复后复产动力还在，供应弹性向上”；新浪12-17称“现货生产利润仍偏高”“苯乙烯仍待进一步复工”</li><li>需求与出口：EPS季节性淡季降负、ABS成品库存压力尚存、欧美苯乙烯价格偏低影响远期出口商谈；国泰君安提示“需注意油价反弹的持续性”，地缘溢价可持续性存疑，故4分</li></ul></div><div class="card dim"><div class="dh"><span>持仓席位</span>
+            <span>4/10<span class="tag t-bear">偏空</span></span></div>
+            <div class="sbar "><i style="width:40%"></i></div><ul><li>EB2702（20261216）前20多单139974（+12008）、空单130256（+12057），净持仓+9718（-49），多空同增、净多仅占合约总持仓221323手的4.4%</li><li>集中度偏弱：多头CR5 63.2%对空头CR5 58.9%仅差4.3个百分点；国泰君安多24586（+3214）与空22082（+3916）对锁，中信建投空单-3087在减空</li><li>5日趋势为净多减仓（换月）、连续2日↓，紧随其后的2702持仓已超2701，说明今日涨停的筹码主要由换月移仓与空头回补构成，故4分</li></ul></div></div>
+
+<h2>二、技术面深度面板<span>趋势指标 / 震荡指标 / 量能 / 形态</span></h2>
+<div class="tech4">
+<div class="tcol"><h4>趋势指标</h4><p><b>EMA5/10/20/60</b>：8732.48 / 8678.94 / 8681.45 / 8790.48（交织）</p>
+<p><b>MACD</b>：DIF -41.633、DEA -93.71、柱 104.155（多头）</p>
+<p><b>ADX</b>：16.4（+DI 28.9 / -DI 17.9）</p>
+<p><b>趋势判断</b>：短期（1~3日）偏多、中期（60日）待修复：收9050同时站上EMA5 8732.48、EMA10 8678.94、EMA20 8681.45、EMA60 8790.48与MA60 9023.4，四线由交织转向向上发散；MACD DIF-41.633、DEA-93.71、柱+104.155已翻红；ADX16.4、+DI28.9&gt;-DI17.9。但ADX低于20说明趋势强度尚未建立，60日区间-3.02%说明中期仍在修复途中，属“事件驱动型向上突破”。</p></div>
+<div class="tcol"><h4>震荡指标</h4><p><b>RSI14</b>：62.7</p><p><b>KDJ</b>：K 57.2 / D 51.5 / J 68.6</p>
+<p><b>BOLL</b>：中轨 8559.75、上轨 9009.4、下轨 8110.1、%B 104.5</p>
+<p><b>ATR14</b>：292.0；距EMA10 1.27 ATR</p></div>
+<div class="tcol"><h4>量能与形态</h4><p><b>成交量</b>：864750（环比 24.9%）</p>
+<p><b>持仓量</b>：185479（-1970）</p>
+<p><b>形态</b>：涨停级长阳突破：今日开8650、最低8618、最高9088、收9050，实体400点，收在BOLL上轨9009.4之外，盘中最高9088即20日高，形成对上轨与20日高的双重突破。形态定性为“深backwardation结构下的向上突破＋上轨外收盘”，强势但已进入超买延伸段，第二日高开低走的概率与继续冲高并存，需以回踩不破EMA5作为多头有效性的检验。</p><p><b>量能验证</b>：成交864750手环比+24.9%，持仓185479手减1970手（-1.06%），为放量减仓上行。增量主要来自空头回补与换月移仓（EB2702持仓221323手已超2701的185479手），趋势性多头建仓证据不足，量价对“突破”支持、对“趋势延续”保留。</p></div>
+<div class="tcol"><h4>多空信号与结论</h4><p><b>支撑</b>：第一支撑8732（EMA5 8732.48，回踩确认位）；第二支撑8618（今日最低，与今日开盘8650构成跳空缺口区，昨收约8588由9050/1.0538推算）；强支撑8559.75（BOLL中轨）。理由：9050距EMA10达1.27个ATR（ATR14=292.0），一次正常回踩的目标就在EMA5至今日低点一带；收盘跌破8559.75则本次突破判定失败。</p><p><b>压力</b>：第一压力9088（今日最高，同时是20日高）；第二压力9250-9380（以今日振幅470点与ATR 292.0向上测算的延伸区，数据包未提供该区间内的历史成交密集位）；强压力10324（60日高）。理由：9088是数据包唯一确认的实体压力，收盘站上并放量才算打开第二段空间；60日高10324是本轮上方的最大参照。</p>
+<p><b>多头信号</b>：放量长阳收9050、涨5.38%，成交864750手环比+24.9%，收在BOLL上轨9009.4之外（%B=104.5），属上轨外强势收盘、价格站上EMA5/EMA10/EMA20/EMA60与MA60 9023.4，MACD柱+104.155翻红、DIF自-41.633向零轴收敛，+DI28.9&gt;-DI17.9、今日最高9088恰为20日高，属于对20日区间上沿的实体突破，20日区间涨跌+6.42%、backwardation近远月价差+368、仓单仅200手、港口商品量库存1.13万吨，结构对近月形成实物支撑</p><p><b>空头信号</b>：%B=104.5已越出上轨9009.4，收盘9050距EMA10 8678.94达1.27个ATR，单日透支幅度大，均值回归压力显著、ADX仅16.4、低20，趋势强度不足；KDJ J值68.6、RSI14 62.7虽未极端，但已处偏高区，日内续攻动能有限、持仓185479手减1970手，放量减仓上行，增量资金证据不足，突破缺乏筹码确认、60日区间-3.02%、60日高10324在上方，中期均线MA60 9023.4刚被触及，属压力位而非支撑位、数据包仅提供日线指标，未提供小时线RSI等分时超买读数，短线过热程度只能以%B与1.27ATR近似，无法排除分时级别更极端的超买</p>
+<p><b>结论</b>：技术面偏多但已透支：突破有效（上轨外收盘、MACD翻红、价在四线上方、20日高被触及），追高风险同样明确（%B104.5、距EMA10 1.27ATR、ADX16.4、减仓上行）。操作上以回踩EMA5至今日低点区间（8732-8618）分批做多为主，收盘跌破8559.75（BOLL中轨）视为突破失败。强度评级：中（突破成立、成熟度不足）。</p></div></div>
+<div class="card"><p class="muted">区间涨跌：5日 1.98%　20日 6.42%　60日 -3.02%；20日高/低 9088.0/8062.0；60日高/低 10324.0/8062.0；MA5/20/60 = 8627.2/8559.8/9023.4。</p></div>
+
+<h2>三、持仓席位面板<span>前20名净持仓 + 5日连续变化 + 席位行为</span></h2>
+<div class="card"><div class="dh"><span>前20名会员持仓（EB2702，数据日期 20261217）</span>
+            <span>净持仓 <b>+17589</b>（当日 +9013）</span></div>
+            <div class="kv"><div><b>前20多单</b>171619（+34320）</div>
+            <div><b>前20空单</b>154030（+25307）</div>
+            <div><b>多头集中度CR5</b>77.5%</div>
+            <div><b>空头集中度CR5</b>69.6%</div>
+            <div><b>总持仓</b>221323</div></div>
+            <div class="grid g6" style="margin-top:12px">
+            <div class="tcol"><h4>前5多头席位</h4><table><tr><th>席位</th><th>多单</th><th>增减</th></tr><tr><td>国泰君安</td><td>26070</td><td class="up">+1484</td></tr><tr><td>中信期货</td><td>22621</td><td class="up">+3639</td></tr><tr><td>东证期货</td><td>18087</td><td class="up">+4219</td></tr><tr><td>高盛期货</td><td>16386</td><td class="up">+10415</td></tr><tr><td>华泰期货</td><td>13506</td><td class="up">+1434</td></tr></table></div>
+            <div class="tcol"><h4>前5空头席位</h4><table><tr><th>席位</th><th>空单</th><th>增减</th></tr><tr><td>国泰君安</td><td>26083</td><td class="up">+4001</td></tr><tr><td>申银万国</td><td>15006</td><td class="up">+9375</td></tr><tr><td>中信期货</td><td>14016</td><td class="up">+4216</td></tr><tr><td>华泰期货</td><td>13814</td><td class="up">+753</td></tr><tr><td>中信建投</td><td>13730</td><td class="up">+5310</td></tr></table></div></div></div><div class="card"><div class="dh"><span>5日持仓趋势（前20名净持仓，2026-12-11 ~ 2026-12-17）</span></div>
+        <table><tr><th>品种</th><th>合约</th><th>最新净持仓</th><th>当日变化</th><th>窗口累计</th><th>连续同向</th><th>多/空集中度</th><th>状态</th></tr>
+        <tr><td>EB</td><td>EB2702</td><td>+17589</td><td>+9013</td><td>-393430</td><td>1日↑</td><td>77.5%/69.6%</td><td>净多减仓（换月）</td></tr></table>
+        <p class="muted">口径：净持仓 = 前20名多头合计 − 前20名空头合计；连续同向为净持仓变化连续同向天数（↑增加/↓减少）。</p></div>
+
+<h2>四、期限结构<span>近月到远月收盘价</span></h2>
+<div class="card"><div class="dh"><span>期限结构</span><span>近强远弱 BACK，近远月价差 +368</span></div>
+        <div class="tbar"><div class='tb'><div class='v'>9050</div><i style='height:140.0px'></i><div class='l'>EB2701<br>持仓185479</div></div><div class='tb'><div class='v'>8860</div><i style='height:88.4px'></i><div class='l'>EB2702<br>持仓221323</div></div><div class='tb'><div class='v'>8763</div><i style='height:62.0px'></i><div class='l'>EB2704<br>持仓19885</div></div><div class='tb'><div class='v'>8682</div><i style='height:40.0px'></i><div class='l'>EB2705<br>持仓8678</div></div></div><p class="muted">数据来源：新浪财经期货日K，2026-12-17 收盘。</p></div><div class="card"><div class="dh"><span>双周期趋势与入场位置（tools/trend_location.py）</span><span>规则 <span class="rule-fail">未通过</span></span></div>
+            <div class="kv"><div><b>日线趋势 / 强度</b>震荡 / 弱</div>
+            <div><b>小时趋势</b>多</div>
+            <div><b>日线布林%B</b>1.045</div><div><b>小时布林%B</b>1.007</div>
+            <div><b>距EMA10（ATR倍数）</b>1.26</div><div><b>位置评分</b>20.0</div></div>
+            <p class="muted">未通过原因：不在日线区间下沿（%B 1.04，距20日低 3.35ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；盈亏比不足（0.56&lt;1.5）；位置评分不足（20&lt;60）</p></div>
+
+<h2>五、三轮多空Agent辩论<span>立论陈词 → 交叉驳斥 → 最终陈词</span></h2>
+<div class="debate"><div class="rnd"><h4>第一轮 · 立论陈词</h4><div class="grid g6">
+            <div class="card bull"><div class="dh"><span>🐂 多头 · 金牛</span></div><p>9050这个收盘不是一条新闻堆出来的，是库存、结构和成本三条线同时收敛的结果。
+
+第一，结构最诚实。2701收9050、2702收8860、2704收8763、2705收8682，近远月价差+368，四个多月贴水4.1%。近月贵、远月便宜只说明一件事：近端现货真的紧。远月给折价，是市场在赌明年一季度供应恢复；可盘面交易的始终是现在。
+
+第二，仓单近乎为零。12月17日交易所仓单200手，单日还减600手。200手对2701合约185479手持仓，可交割量连零头都不够，而12月11日仓单同样只有200手，说明这不是一天的偶然。仓单是空头最后的弹药，现在弹匣是空的。
+
+第三，库存是硬的。12月14日江苏港口样本库存2.51万吨，环比减0.55万吨、-17.97%；商品量库存1.13万吨，环比减0.97万吨、-46.19%。同期周产量32.07万吨、产能利用率63.94%，环比还在下滑（-4.35%、-2.92个百分点）。低库存加上商品量腰斩、开工下滑，现货没有降价卖的理由，所以新浪12月17日的原文写的是“EB基差坚挺在高位”。
+
+第四，成本端今天集体点火。SC原油主力+8.34%，燃料油涨超7%，甲醇、乙二醇、纯苯、PTA、对二甲苯、聚乙烯、瓶片、短纤、液化气全部涨停，苯乙烯涨超6%。EIA显示12月11日当周美国商业原油库存减207.4万桶至4.225亿桶，预期是增45.3万桶；伊朗16日4艘油轮在霍尔木兹海峡爆炸起火、巴士拉港2艘油轮遭无人机袭击。整个能化一起涨停的时候，EB的方向不由自己决定。
+
+第五，技术面确认突破。收9050站上EMA5 8732.48、EMA10 8678.94、EMA20 8681.45、EMA60 8790.48，也站上MA60 9023.4；MACD柱+104.155翻红，DIF-41.633向零轴收敛；+DI28.9&gt;-DI17.9；成交864750手环比+24.9%；最高9088正好是20日高，收盘离它只有38点。这叫上轨外收盘的突破，不叫反弹到压力位。
+
+黑熊一定会拿%B=104.5说超买。可在强势突破里%B站上100是常态，不是卖点；RSI14才62.7，日线离超买区还远。真正的超买要RSI过75、KDJ高位钝化、放量滞涨三者同现，现在一条都不全。1~3个交易日，我看9250，再看9380。</p></div>
+            <div class="card bear"><div class="dh"><span>🐻 空头 · 黑熊</span></div><p>我承认今天收得强，但9050这个价格里至少有三样东西是“预期”而不是“事实”。
+
+第一，供应在往回走，这是数据包明写的。12月15日同花顺原文：“检修回归、开工抬升的边际转松格局”“四季度检修装置陆续回归”“利润修复后复产动力还在，供应弹性向上”。新浪12月17日写“现货生产利润仍偏高”——利润偏高就是复产的邀请函。首创12月16日更直接：“本周华东港口苯乙烯库存环比增加2万吨”，并称“随着加工差修复，供应存在增加预期”。金牛用12月14日的库存解释12月17日的涨停，用的是旧地图，而12月16日的口径已经在增。
+
+第二，深back不是多头的护城河，是2701的估值负担。2701比2705贵368元、比2702贵190元，买9050的2701等于比四个月后的货多付4.1%。这个价差只有现货持续紧张、仓单持续短缺才能维持；1月交割前现货一旦松动，收敛方向是2701往下靠，不是2705往上追。
+
+第三，今天的上涨没换来筹码。成交864750手放大24.9%，持仓却减1970手至185479手——放量减仓，是空头被涨停锁住后的回补与多头兑现，不是新增资金。席位更关键：EB2702前20净多只有+9718手，占221323手持仓的4.4%，当日减49手，5日窗口连续2日↓、状态标“净多减仓（换月）”。多单+12008、空单+12057，两边加得一样多，这是换月对锁；国泰君安多空同时在加（24586/+3214对22082/+3916）、中信建投空单-3087，这叫分歧，不叫一致。
+
+第四，这是突破还是透支？%B=104.5已跑出BOLL上轨9009.4之外，距EMA10 8678.94达1.27个ATR（ATR14=292.0）。一天走完1.27个ATR，第二天均值回归与继续上冲至少对半。ADX只有16.4，这不是趋势行情，是事件跳空；+DI28.9虽大于-DI17.9，趋势确实未建立。60日仍是-3.02%，60日高10324悬在头顶。
+
+第五，需求不接力。EPS淡季降负、ABS开工低位回升但成品库存仍有压力、欧美价格偏低压制远期出口；上游挺价靠库存低，不是需求好。
+
+最后说复盘。12月14日我们给EB空68%，三个交易日被+8.0%打止损；12月15日转多44%，反而止盈6.5%。所以我不主张在9050追空，我要的是反弹到9088-9200、且看到持仓由减转增再空，止损9350。</p></div>
+            </div></div><div class="rnd"><h4>第二轮 · 交叉驳斥</h4><div class="grid g6">
+            <div class="card bull"><div class="dh"><span>🐂 多头 · 金牛</span></div><p>黑熊说我用旧地图。那把时间轴摆平：2.51万吨是数据包给的最新一期港口样本库存（12月14日），而首创说12月16日“华东港口库存环比增加2万吨”，同一份数据包里新浪12月17日的判断是“港口库存底部回升仍慢”。一家说增2万、一家说回升仍慢，你只挑对自己有利的那家，这不叫证据，叫立场。
+
+第二，他说backwardation是2701的估值负担。可+368恰恰是仓单只有200手定价出来的结果：可交割量1000吨，空头拿什么交？深back加低库存、高基差、零仓单的组合下，近月升水不是负担，是挤仓的门票。真要收敛，压力也在2705，因为远月没有低库存和低仓单托底。
+
+第三，减仓上涨。持仓减1970手只占185479手的1.06%，成交却放大24.9%，换手在增加而不是资金在撤。席位多单+12008、空单+12057，两边同增、净多稳在+9718，这叫换月移仓；真派发会看到净多快速塌陷，而不是5个交易日里只减49手。
+
+第四，%B=104.5。我承认超上轨，但9050只用收盘就穿过上轨9009.4，说明是趋势型突破而非假突破；RSI14 62.7、J值68.6都没钝化。ADX16.4我不否认趋势弱，可弱趋势加突破的组合，方向由突破决定，不由ADX决定——ADX是滞后指标，突破当天它一定低。
+
+第五，需求弱我部分接受。但PS开工低位回升且成品库存进一步下降、利润仍可，ABS低位小幅回升，硬胶没有塌。需求是慢变量，供应紧、仓单空、成本涨是快变量，1~3日的窗口里快变量定价。</p></div>
+            <div class="card bear"><div class="dh"><span>🐻 空头 · 黑熊</span></div><p>金牛说库存是“最新一期”，可盘面不奖励最新的旧数据，只奖励边际。12月14日2.51万吨是减的，12月16日首创说增2万吨，新浪说“回升仍慢”——两句话都不支持“继续去库”。他自己引的产量32.07万吨、开工63.94%是“环比降”，但首创原文在“开工环比下降1.6个百分点”后紧接“加工差修复、供应存在增加预期”。开工降是上周的事，供应增是下周的事，这是时间差，不是我的立场。
+
+第二，挤仓有个致命前提：得有人愿意接货。2701持仓185479手、仓单200手，看着像挤仓；但2701是1月合约，产业空头可以用2702、2705对锁和现货库存来化解。仓单200手不是“弹药空了”，是“还没到注册的时候”——12月11日仓单同样是200手持平，注册高峰在交割月前才启动。
+
+第三，减仓1.06%这条我接受，不再作为主证据。但净多+9718只占持仓4.4%骗不了人：一个涨停品种，前20净多只有4.4%，说明主力没在这个位置压重注。多头CR5 63.2%对空头58.9%只差4.3个百分点，是全年偏弱的集中度。
+
+第四，%B超轨加1.27个ATR再加ATR292.0，意味着明日合理波动就是±3%。你要在9050做多，是用已透支1.27个ATR的浮盈赌第二天不回归；止损放8600是450点、1.54个ATR。这个位置多头赔率并不比空头好。
+
+第五，成本端。国泰君安自己提示“需注意油价反弹的持续性”，SC一天+8.34%是脉冲；EIA去库207.4万桶是利多，但盘面已经在涨停板上把这份利多一次性兑付。事件溢价来得快去得也快，第二天高开低走是最常见的形态。</p></div>
+            </div></div><div class="rnd"><h4>第三轮 · 最终陈词</h4><div class="grid g6">
+            <div class="card bull"><div class="dh"><span>🐂 多头 · 金牛</span></div><p>我先让三条。第一，减仓1.06%确实不构成派发证据，这条我不再用；第二，需求弱是事实，EPS淡季降负我认；第三，9050这个位置我不追，%B=104.5加1.27个ATR，追高的赔率确实不划算。
+
+但黑熊有两条我必须顶回去。其一说仓单“还没到注册的时候”，可今日仓单是-600手，注销方向明确，12月11日至今一直是200手的极低水平；在2701只剩一个多月、现货基差坚挺的背景下，空头要交仓单之外的货，只能去现货市场买，这就是挤仓的机制。其二说深back让2701贵4.1%，可多头不一定要接货到交割，1~3日的窗口里，交易的是“近月紧”这个事实，不是“远月松”这个预期。
+
+我的最终方案不是追多，是回踩多。理由：突破已被验证（9050收在上轨9009.4之外、站上MA60 9023.4、20日高9088被触及、MACD柱+104.155翻红），但成熟度不足（ADX16.4、60日-3.02%），所以用位置换确定性——回踩8880-8980（2702收盘8860上方、EMA5 8732.48之上的缺口区）分两批建三成仓，目标1 9250（9088上方一个ATR的六成延伸）、目标2 9380，止损8600（今日最低8618下方，约1.54个ATR）。
+
+失效条件写清：收盘跌破8618、或明日高开后回吐全部涨幅并收在8732下方，多头逻辑失败，我离场不辩论。仓位不超三成，是因为净多只占持仓4.4%、供应端确有复产，我不打算用重仓去赌一个ADX只有16.4的品种。</p></div>
+            <div class="card bear"><div class="dh"><span>🐻 空头 · 黑熊</span></div><p>我也让两条。第一，“旧地图”这个指控我不再扩大，12月14日2.51万吨是数据包里最新的库存事实，我承认它偏多；第二，挤仓机制在1月合约上确实存在，仓单200手加基差坚挺，我不能排除2701在交割前再冲一段。
+
+但我的核心判断不变：9050是多头用一天走完1.27个ATR换来的位置，而供应端的边际是往松走的。同花顺12-15写“检修回归、开工抬升”，新浪12-17写“仍待进一步复工”“生产利润仍偏高”，首创12-16写“供应存在增加预期”“远期出口转弱”——三家口径一致，这不是我的臆测。利润偏高这四个字，在化工品里的含义就是复产。
+
+所以我给的不是“在9050追空”，而是区间上沿沽空：反弹至9150-9250（9088上方至9250的延伸区）分批试空两成，目标1 8860（2702收盘，也是2701回补190点价差的合理位置）、目标2 8700（EMA5 8732.48下方），止损9350（约0.9个ATR）。若明日直接跌破8618，我不加空，因为那时已是恐慌，赔率变差。
+
+我同意金牛的一点：这个品种现在最忌讳满仓单向。所以我接受“轻仓、分批、按收盘价判定”的纪律，但方向上，我仍然认为9250是多头要减仓、而不是加仓的位置。
+
+最后提醒置信度：EB近2次方向1中1，12月14日空68%被+8.0%打止损，说明这个品种在地缘窗口里会惩罚任何高置信的单向判断。今天涨停，我更愿意等位置，不愿意等情绪；若9250真被多头拿下，我认错离场，不摊平。</p></div>
+            </div></div></div>
+
+<h2>六、总决策官裁决<span>⚖️ 天平</span></h2>
+<div class="final"><div class="dh"><span>⚖️ 总决策官 · 天平</span><span>六维多方总分 35/60</span></div>
+        <table><tr><th>维度</th><th>多方得分</th><th>理由</th></tr><tr><td>库存</td><td>7/10</td><td>12月14日江苏港口库存2.51万吨（-0.55万吨、-17.97%）、商品量1.13万吨（-46.19%），叠加周产量32.07万吨与开工63.94%双降，绝对低库存与低可流通量是硬数据；但首创12-16称华东港口环比增2万吨、新浪称回升仍慢，累库方向已现，故7分。</td></tr><tr><td>仓单</td><td>8/10</td><td>12月17日仓单200手、单日-600手，对2701的185479手持仓近乎零可交割量，且12月11日同为200手，低仓单是持续状态而非扰动；与“基差坚挺在高位”同向，是六维中最硬的偏多证据。</td></tr><tr><td>期限结构</td><td>7/10</td><td>2701 9050、2702 8860、2704 8763、2705 8682，近远月价差+368，深backwardation与低库存、低仓单、高基差自洽，1~3日窗口定价权在近月；扣分项是2701较2705贵4.1%，多头承担换月贴水。</td></tr><tr><td>技术面</td><td>5/10</td><td>突破成立（收在上轨9009.4外、站上EMA5/10/20/60与MA60 9023.4、触及20日高9088、MACD柱+104.155），但%B=104.5、距EMA10 1.27个ATR、ADX仅16.4、放量减仓，突破与透支同时成立，只能给中性5分。</td></tr><tr><td>新闻基本面</td><td>4/10</td><td>成本端当日极强（SC+8.34%、EIA去库207.4万桶、能化集体涨停），但供应端三家口径一致偏松：检修回归、开工抬升、利润偏高复产、远期出口转弱；国泰君安提示油价持续性存疑，多空相抵偏空，4分。</td></tr><tr><td>持仓席位</td><td>4/10</td><td>EB2702前20净多仅+9718手、占持仓4.4%，当日-49手、连续2日↓、状态标净多减仓（换月）；多空同增（+12008/+12057）、CR5差仅4.3个百分点、国泰君安双向对锁，筹码结构不支撑高置信多头，4分。</td></tr></table>
+        <div class="grid g6" style="margin-top:12px">
+        <div class="card"><div class="dh"><span>多头最强点</span></div><p style="font-size:13.5px;color:#c8d7ea">结构三连：仓单仅200手（-600）、2701-2705价差+368的深backwardation、江苏港口商品量库存1.13万吨（-46.19%）——这三条把“近月紧”从故事变成了可交付量约束，也是黑熊始终无法正面拆解的一条。</p>
+        <div class="dh" style="margin-top:10px"><span>多头最弱点</span></div><p style="font-size:13.5px;color:#c8d7ea">把9050的突破当成可追的位置。价已距EMA10 1.27个ATR、%B=104.5越出上轨、ADX仅16.4，金牛自己也承认“不追”，说明其第一轮的进攻性结论与第三轮的执行方案并不一致，实际已退为“回踩多”。</p></div>
+        <div class="card"><div class="dh"><span>空头最强点</span></div><p style="font-size:13.5px;color:#c8d7ea">供应端边际转松的三家交叉印证：同花顺12-15“检修回归、开工抬升”、新浪12-17“现货生产利润仍偏高”“仍待进一步复工”、首创12-16“供应存在增加预期”。利润偏高＝复产动力，这是1~3周级别的真实压力，也是把多头置信压在中档的主因。</p>
+        <div class="dh" style="margin-top:10px"><span>空头最弱点</span></div><p style="font-size:13.5px;color:#c8d7ea">对“仓单200手＋基差坚挺＋深back”的挤仓机制只做了口头化解（“还没到注册的时候”），未能量化2701的可交割量缺口，且其9150-9250沽空方案与“次日高开低走”的判断互相矛盾——若真高开低走，根本等不到9250。</p></div></div>
+        <p>三回合交锋后，我把六维定在均值5.83：库存7、仓单8、期限结构7三维偏多且都是硬数据，技术面5中性，新闻基本面4与持仓席位4偏空。这不是一个可以高置信做多的组合，但也不是可以做空的组合——空方最有力的供应回归是“未来时”，多方最有力的仓单与库存是“现在时”，而窗口只有1~3个交易日，现在时优先。
+
+先判双方的胜负手。金牛真正立住的是结构三连：仓单200手、价差+368、商品量库存1.13万吨，尤其仓单，两个月来稳定在200手，黑熊提出的“还没到注册的时候”无法解释今日的-600手注销。黑熊真正立住的是供应端：利润偏高、检修回归、开工抬升三家交叉，这条会在1~3周内兑现，但它压的是远月与中期，不是明后两天的近月。
+
+再看两处硬伤。金牛的硬伤是位置：9050距EMA10 1.27个ATR、%B=104.5、ADX16.4，他自己第三轮也承认不追，等于承认9050不是入场点。黑熊的硬伤是方案自相矛盾：他判断次日高开低走，却把沽空点设在9150-9250，二者只能成立一个；而若次日不高开，他连仓位都建不起来。
+
+因此裁决为“多”，但不是“涨停追多”，而是“位置换确定性”的回踩多：入场8880-8980（2702收盘8860上方的缺口区、EMA5 8732.48之上），分两批建三成仓；目标1 9250（9088上方约半个ATR）、目标2 9380；止损8600（今日最低8618下方，约1.54个ATR）。以入场中枢8930计，到9250约+3.6%、到9380约+5.0%，止损约-3.7%，赔率约1:1至1.35:1，符合“中置信、中赔率”的定位。
+
+执行纪律三条：一，只在回踩时买，若明日直接跳空高开于9200上方，不追，改为观望等回落；二，收盘跌破8618或收在EMA5 8732.48下方，多头逻辑作废，无条件离场；三，9250-9380区间只减不加，因为那正是黑熊的沽空区，不做方向对赌。
+
+置信度定59（原始62）：六维共振程度中等偏上（三多一中两空）、持仓趋势不连续（净多仅4.4%、2日↓）、技术形态“突破成立但成熟度低”、基本面多空各有硬数据。复盘校准提示60-69档实际触发率仅45.5%、系数0.7，说明该档信心系统性虚高；EB近2次方向1中1，12-14空68%被+8.0%打止损，证明地缘窗口会惩罚高置信。59落入50-59档（历史触发71.4%），既不过度自信，也不浪费结构优势。
+
+一句话：这是一个“结构支持做多、位置不支持追多”的盘面，用回踩把赔率买回来，用8600把错误截断。</p>
+        <div class="dh" style="margin-top:16px"><span>风险提示</span></div><ul style="font-size:13px;color:#c8d7ea"><li>地缘溢价快速回吐：SC单日+8.34%属脉冲，EIA去库207.4万桶已被涨停板一次性兑付，国泰君安明确提示“需注意油价反弹的持续性”；若原油次日回落5%以上，EB的+5.38%将同步回补，8600止损可能被跳空跨越</li><li>供应回归速度快于预期：检修装置陆续回归、开工抬升、生产利润偏高带来复产，若港口库存单周累库超2万吨或仓单从200手快速回升至千手级，近月挤仓逻辑直接瓦解，深back将反向收敛</li><li>换月与流动性风险：EB2702持仓221323手已超2701的185479手，主力正在迁移，2701的成交与持仓将持续衰减，1.27个ATR的波动下容易出现滑点与假突破；同时前20净多仅占持仓4.4%，一旦集中减仓缺乏承接</li></ul></div>
+<div class="card"><div class="dh"><span>决策方案</span><span>置信度 76% · 窗口 1~3 个交易日</span></div><table><tr><th>方向</th><th>入场区间</th><th>目标1</th><th>目标2</th><th>止损</th><th>胜率评估</th></tr>
+            <tr><td><b>多</b></td><td>8880 ~ 8980</td><td>9250</td>
+            <td>9380</td><td>8600</td><td>多方59%/空方41%</td></tr></table></div>
+
+<div class="footer">本报告由 AI 依据公开数据自动生成，6大维度数据均标注来源；持仓/仓单数据来自 akshare 与交易所公开口径，新闻基本面来自 iFinD 同花顺财经资讯检索。报告仅供研究参考，不构成投资建议。生成时间：2026-12-17。</div>
+</div></body></html>
