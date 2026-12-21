@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生猪（LH2703）深度分析 · 多Agent辩论报告 2026-12-21</title>
+<style>
+:root{--bg:#0a0d14;--panel:#111621;--panel2:#151b28;--line:#222c3d;--txt:#dbe4f0;
+--dim:#8b9ab1;--up:#f2555a;--down:#3ecf8e;--neu:#e8b93b;--accent:#4aa3ff;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#162033433,#0a0d14 60%),var(--bg);
+color:var(--txt);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.3px}
+a{color:var(--accent);text-decoration:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+padding:22px 26px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(135deg,#131a27,#0e131d)}
+.hd .nm{font-size:28px}.hd .nm small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.hd .px{font-size:30px;font-weight:800}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.kv div{background:#0d1219;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font-size:16px}
+.banner{margin-top:18px;border-radius:16px;padding:20px 24px;border:1px solid var(--line);
+background:linear-gradient(120deg,#151d2b,#101620)}
+.banner .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.dir{font-size:22px;font-weight:800;padding:6px 18px;border-radius:12px}
+.dir.u{background:rgba(242,85,90,.15);color:var(--up);border:1px solid rgba(242,85,90,.4)}
+.dir.d{background:rgba(62,207,142,.13);color:var(--down);border:1px solid rgba(62,207,142,.4)}
+.dir.n{background:rgba(232,185,59,.13);color:var(--neu);border:1px solid rgba(232,185,59,.4)}
+.big{font-size:26px;font-weight:800}
+.sec{margin-top:26px}
+.sec>h2{font-size:17px;padding-left:12px;border-left:3px solid var(--accent);margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:14px;color:#c9d6e8;margin-bottom:8px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;font-size:11px;color:var(--dim)}
+.card p{margin:6px 0;color:#b8c6da;font-size:13.5px}
+.card ul{margin:6px 0 0;padding-left:18px;color:#b8c6da;font-size:13.5px}
+.card li{margin:3px 0}
+.bar{height:6px;border-radius:99px;background:#1b2330;margin:8px 0 4px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .l{background:linear-gradient(90deg,#f2555a,#ff8a8d)}
+.bar .s{background:linear-gradient(90deg,#3ecf8e,#7ce8b7)}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}.dimc{color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1b2431;text-align:right}
+th{color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+.term{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:10px;padding:0 4px}
+.term .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.term .b i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4aa3ff,#1f4f80)}
+.term .b b{font-size:12px;color:#cddcf0}.term .b span{font-size:11px;color:var(--dim)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.debate>div{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:#0f141d}
+.debate .bull{border-left:3px solid var(--up)}.debate .bear{border-left:3px solid var(--down)}
+.debate h4{font-size:13px;margin-bottom:6px}
+.debate p{font-size:13px;color:#b8c6da;margin:5px 0}
+.round{margin-top:18px}.round>h3{font-size:14px;color:#c9d6e8}
+.sc{display:flex;gap:6px}
+.sc i{width:11px;height:11px;border-radius:3px;background:#1e2836;display:block}
+.sc i.on{background:var(--up)}.sc i.on2{background:var(--down)}
+.warn{border-left:3px solid var(--gold);background:rgba(217,164,65,.08);padding:12px 16px;border-radius:10px;font-size:13px;color:#dcc79a}
+.pass{border-left:3px solid var(--down);background:rgba(62,207,142,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.fail{border-left:3px solid var(--up);background:rgba(242,85,90,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6f7d92;font-size:12px;line-height:1.9}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1 class="nm">生猪 <small>LH2703 · 大商所 DCE · 主力合约</small></h1>
+    <div style="margin-top:10px"><span class="chip">报告日期 2026-12-21</span>
+    <span class="chip">数据源 iFinD/新浪日K · 交易所仓单 · akshare席位</span>
+    
+    </div>
+  </div>
+  <div style="text-align:right">
+    <div class="px down">8,635.0</div>
+    <div class="down">-0.23%</div>
+  </div>
+</div>
+
+<div class="kv">
+  <div><span>持仓量（手）</span><b>375,992</b></div>
+  <div><span>持仓变化</span><b class="up">+908</b></div>
+  <div><span>成交量（手）</span><b>181,513</b></div>
+  <div><span>量比（/MA20）</span><b>0.97×</b></div>
+  <div><span>ATR14</span><b>205.8（2.38%）</b></div>
+  <div><span>近5日涨跌</span><b class="down">-3.68%</b></div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir d">空</div>
+    <div><span class="dimc" style="font-size:12px">方向胜率评估</span><div class="big">空方 58% / 多方 42%</div></div>
+    <div><span class="dimc" style="font-size:12px">校准后置信度</span><div class="big d">56%</div></div>
+    <div><span class="dimc" style="font-size:12px">触发窗口</span><div class="big">1~3 个交易日</div></div>
+    <div><span class="dimc" style="font-size:12px">入场区间</span><div class="big">8680~8740</div></div>
+    <div><span class="dimc" style="font-size:12px">目标位 T1 / T2</span><div class="big">8500 / 8380</div></div>
+    <div><span class="dimc" style="font-size:12px">止损</span><div class="big">8895</div></div>
+  </div>
+  <p style="margin:14px 0 0;color:#c3d1e4;font-size:14px">日线完全空头排列（EMA5 8748 < EMA10 8874 < EMA20 9056 < EMA60 9798）、ADX27.3 且 MDI30.1 对 PDI13.5，小时线同步空头（ADX28.9、评分 -4），趋势方向明确；但 RSI19.5、%B0.091、KDJ 的 J 值 6.5 处于极端超卖，且 03 合约贴水现货约 985 元/吨，追空风险极高。策略为反抽 8680~8740 分批做空，目标 8500/8380，站上 8895（EMA10 上方）离场。</p>
+</div>
+
+<div class="sec"><h2>置信度评估与校准</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>基础置信度</span><b>56%</b></div>
+      <div><span>档位系数</span><b>×1.0</b></div>
+      <div><span>校准后</span><b class="d">56%</b></div>
+      <div><span>预期触发窗口</span><b>1~3 个交易日</b></div>
+    </div>
+    <p class="dimc" style="font-size:12.5px;margin-top:10px">系数来源：confidence-factors.json：按基础置信度所在档位取系数（>=70 → ×0.9；60-69 → ×0.7；50-59 → ×1.0 样本不足不调整；<50 → ×1.0 样本不足不调整），整体口径系数 ×0.91；本档位 n=2 样本不足，系数按 1.0 不调整</p>
+    <p style="font-size:13px;color:#b8c6da">基础置信度 56%：趋势与结构信号明确（空头排列 + ADX27.3 + 深 contango + 冻品高库存），近 5 日该品种方向命中率 100%（2/2）；扣分项为极端超卖（RSI19.5、%B0.091）与期货大幅贴水现货，短线反弹概率不低，故仅给 56%。56×1.0=56%，触发窗口 1~3 个交易日。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>近5日复盘上下文（review-5d.txt · 确定性引擎判分）</h2>
+  <div class="card"><p style="color:#b8c6da">近5日有效样本 2 条、方向命中 2 条（100%），当前连续错误 0 次；12-14、12-15 两次空单均止盈成功，12-16/12-17 中性观望，12-18 空 45% 未决（1/3，区间 -0.2%）。该品种近期空头结论稳定性最好，但连续命中后需警惕均值回归，故不因历史高命中率上调基础置信度。</p></div>
+</div>
+
+<div class="sec"><h2>六维数据全景</h2><div class="grid g6"><div class="card"><h3>① 库存<em>冻品高压</em></h3>
+        <div class="pill">多 2/10 · 空 8/10</div><div class="bar"><i class="l" style="width:20%"></i><i class="s" style="width:80%"></i></div>
+        <ul><li>冻品库容率仍处历史同期高位，去化缓慢，压制鲜品购销（东证期货口径）</li><li>出栏均重尚未出现趋势性回落，供给端未完成出清</li><li>能繁母猪 2026Q2 末 3,780 万头，同比 -6.5%，产能去化方向确定但节奏偏缓</li><li>现货端 12-21 全国外三元均价 9.62 元/公斤（-0.07），同比 -16.20%</li></ul></div><div class="card"><h3>② 仓单<em>低位</em></h3>
+        <div class="pill">多 4/10 · 空 6/10</div><div class="bar"><i class="l" style="width:40%"></i><i class="s" style="width:60%"></i></div>
+        <ul><li>大商所生猪仓单 900 手（12-21，EM 代理口径），环比 +0</li><li>总持仓 375,992 手（+908），加权持仓处历史高位，资金分歧大</li><li>成交量 181,513 手（0.97×MA20），缩量阴跌，空头未加速</li></ul></div><div class="card"><h3>③ 期限结构<em>深 contango</em></h3>
+        <div class="pill">多 5/10 · 空 7/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:70%"></i></div>
+        <ul><li>LH2701 8,685 / LH2703 8,635 / LH2705 9,545 / LH2707 10,830</li><li>05 对 03 升水 910 元（+10.5%），07 对 03 升水 2,195 元（+25.4%）</li><li>现货 9,620 元/吨，03 合约贴水现货约 985 元（-10.2%）</li><li>远月大幅升水反映节后供给收缩预期，但对 03 无支撑</li></ul></div><div class="card"><h3>④ 技术面<em>空头趋势</em></h3>
+        <div class="pill">多 2/10 · 空 8/10</div><div class="bar"><i class="l" style="width:20%"></i><i class="s" style="width:80%"></i></div>
+        <ul><li>EMA5 8748 < EMA10 8874 < EMA20 9056 < EMA60 9798，完全空头排列，EMA20 斜率 -2.19%</li><li>MACD 零轴下方绿柱 -58.5（前值 -54.3，柱体扩张）</li><li>RSI14 19.5、KDJ 10.0/11.8/6.5、%B 0.091，三重极端超卖</li><li>ADX 27.3、MDI 30.1 对 PDI 13.5，趋势强度中等偏强</li></ul></div><div class="card"><h3>⑤ 新闻基本面<em>供强需弱</em></h3>
+        <div class="pill">多 3/10 · 空 8/10</div><div class="bar"><i class="l" style="width:30%"></i><i class="s" style="width:80%"></i></div>
+        <ul><li>12-21 全国均价 9.62 元/公斤，环比虽 +2.67% 但同比 -16.20%，供强需弱格局未改</li><li>出栏量增加、大体重猪占比上升，肥猪消化不畅，屠宰订单增长但吸纳能力有限</li><li>2027 春节较 2026 提前约 10 天，备货窗口提前至 1 月中下旬，节后存需求真空</li><li>11 月猪价曾下探 9.81 元/公斤，与 4 月 9.75 元形成双底，为 2021 年以来首次</li></ul></div><div class="card"><h3>⑥ 持仓席位<em>净空减仓</em></h3>
+        <div class="pill">多 5/10 · 空 5/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>前20净空 -14,720 手，当日 +1,033（净空缩减）；5 日窗口累计 +630</li><li>多头集中度 56.1%、空头 60.0%，双方集中度均低，分歧分散</li><li>国泰君安多 -831 / 空 -1,929、中信多 -37 / 空 -1,503，头部双向减仓且空头减幅更大</li><li>空头连续 1 日减仓，与价格新低形成轻微背离</li></ul></div></div></div>
+
+<div class="sec"><h2>技术面深度面板</h2>
+  <div class="grid g2">
+    <div class="card"><h3>① 趋势类指标</h3><ul><li>EMA5/10/20/60 完全空头排列，EMA20 5 日斜率 -2.19%，中期趋势向下</li><li>MACD 零轴下方绿柱扩张（-58.5，前值 -54.3），空头动能仍在增强</li><li>布林带下轨 8522、中轨 9147，价格贴近下轨，%B 0.091</li><li>ADX 27.3 > 20，MDI 30.1 远高于 PDI 13.5，空头趋势成立</li></ul></div>
+    <div class="card"><h3>② 震荡类指标</h3><ul><li>RSI14 19.5，处于深度超卖区（低于 20 为年内少见）</li><li>KDJ 10.0/11.8/6.5，三线全部进入超卖区，J 值 6.5 极度钝化</li><li>威廉指标贴近 -100，超卖极值</li><li>小时线 %B 0.171、距 EMA10 -0.80 ATR，短线仍在弱势区</li></ul></div>
+    <div class="card"><h3>③ 量能分析</h3><ul><li>成交量 181,513 手，量比 0.97，缩量阴跌，空头未加速</li><li>持仓 375,992 手创阶段高位，加权持仓历史新高，多空分歧极大</li><li>近 8 个交易日持仓从 31.5 万增至 37.6 万手（+19%），空头持续增仓压制</li><li>量价关系：增仓下跌 → 空头主导，但今日缩量，动能衰减</li></ul></div>
+    <div class="card"><h3>④ 形态与关键价位</h3><ul><li>12-10 以来连续 8 根阴线为主，12-18 创上市新低 8645，12-21 低点 8570 再创新低后收 8635</li><li>下跌通道完整，通道上沿约 8,780，与 EMA5 8748 形成反抽压力带</li><li>第一支撑 8570（当日低点）/ 第二支撑 8,500（整数关）/ 强支撑 8,380（贴水修复位）</li><li>第一压力 8,720（当日高点）/ 第二压力 8,748~8,780（EMA5/通道上沿）/ 强压力 8,874（EMA10）</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>多指标共振</h3>
+    <p><span class="up">多头信号（2个）</span>：RSI/KDJ/%B 三重超卖、03 贴水现货 985 元、空头连续减仓、出栏成本支撑</p>
+    <p><span class="down">空头信号（6个）</span>：完全空头排列、MACD 绿柱扩张、ADX/MDI 空头趋势、深 contango、冻品库容率高、供强需弱</p>
+    <p><span class="neu">中性/冲突</span>：仓单低位、持仓集中度偏低、成交量缩量</p>
+    <p><b>综合结论：</b>技术面整体偏空、强度中；但超卖极值与深贴水意味着「顺势不追低」，只能等反抽至 8,680~8,740 再做空，破位追空的赔率极差。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>持仓席位面板</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>前20净持仓（手）</span><b class="down">-14,720</b></div>
+      <div><span>当日变化</span><b class="up">+1,033</b></div>
+      <div><span>5日窗口累计</span><b class="up">+630</b></div>
+      <div><span>连续同向</span><b>1 日净空减仓</b></div>
+      <div><span>多头集中度 CR5</span><b>56.1</b></div>
+      <div><span>空头集中度 CR5</span><b>60.0</b></div>
+    </div>
+    <p class="dimc" style="font-size:12px;margin-top:10px">数据日期 2026-12-21｜净空减仓｜来源：fetch_positions.py（akshare 会员持仓）</p>
+    <table><thead><tr><th>#</th><th>多头席位</th><th>多单</th><th>增减</th>
+        <th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>中信期货</td><td>25,443</td><td class="down">-37</td><td>国泰君安</td><td>37,680</td><td class="down">-1,929</td></tr><tr><td>2</td><td>国泰君安</td><td>23,104</td><td class="down">-831</td><td>中信期货</td><td>26,632</td><td class="down">-1,503</td></tr><tr><td>3</td><td>中信建投</td><td>17,557</td><td class="down">-48</td><td>东证期货</td><td>19,364</td><td class="down">-544</td></tr><tr><td>4</td><td>银河期货</td><td>13,182</td><td class="up">+448</td><td>中泰期货</td><td>15,894</td><td class="up">+979</td></tr><tr><td>5</td><td>东方财富</td><td>12,615</td><td class="down">-389</td><td>中信建投</td><td>14,535</td><td class="up">+248</td></tr></tbody></table>
+    <p style="margin-top:12px;color:#b8c6da;font-size:13.5px"><b>席位研判：</b>前20净空 1.47 万手、空头集中度仅 60.0%，绝对水平不算极端，说明空头并未形成高度一致的拥挤交易。当日国君空单减 1,929 手、中信空单减 1,503 手，头部空头在新低位置部分止盈；而中泰加空 979 手为少数逆势增仓席位。空头减仓 + 价格新低构成轻微底背离，这是「不追空、等反抽」的席位依据。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>期限结构与基差</h2>
+  <div class="card">
+    <div class="term"><div class="b"><b>8,685</b><i style="height:43px"></i><span>LH2701</span></div><div class="b"><b>8,635</b><i style="height:40px"></i><span>LH2703</span></div><div class="b"><b>9,545</b><i style="height:86px"></i><span>LH2705</span></div><div class="b"><b>10,830</b><i style="height:150px"></i><span>LH2707</span></div></div>
+    <p class="dimc" style="font-size:12.5px;margin-top:8px">大商所生猪 2026-12-21 收盘；现货全国外三元均价 9.62 元/公斤（中国养猪网 12-21）</p>
+    <p style="color:#b8c6da;font-size:13.5px"><b>结构研判：</b>03 贴水现货 985 元、05 升水 03 达 910 元、07 升水 03 达 25.4%，是典型的「近弱远强」产能去化结构：市场认为 2027 年下半年供给收缩才会兑现，而 2027 年一季度仍要面对出栏高峰与节后需求真空。对 03 合约而言，深贴水既是安全垫也是压制——现货不涨，期货难有独立上行空间；只看 03 自身，结构没有给出做多的理由。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>双周期趋势与入场位置（tools/trend_location.py 确定性判定）</h2>
+        <div class="card">
+          <div class="kv">
+            <div><span>日线趋势 / 强度</span><b class="d">空 / 中</b></div>
+            <div><span>小时趋势 / 强度</span><b class="d">空 / 中</b></div>
+            <div><span>日线 ADX / 日线 %B</span><b>27.3 / 0.091</b></div>
+            <div><span>小时 %B</span><b>0.171</b></div>
+            <div><span>距小时 EMA10</span><b>-0.8 ATR</b></div>
+            <div><span>位置评分</span><b>47.5</b></div>
+            <div><span>规则判定</span><b class="up">不通过</b></div>
+          </div>
+          <p class="dimc" style="margin-top:10px;font-size:12.5px">
+          评分子项：方向一致 40 + 位置 7.5 +
+          确认 0 + 赔率 0
+          （实际盈亏比 1.42）</p>
+          <div class="fail" style="margin-top:10px">未通过/通过原因：盈亏比不足（1.42<1.5）；位置评分不足（48<60）</div>
+        </div></div>
+
+<div class="sec"><h2>三轮多空Agent辩论</h2><div class="round"><h3>第一轮 · 立论陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>生猪 03 合约已经跌到 8,635，创上市以来新低，而现货还有 9.62 元/公斤（9,620 元/吨），期货贴水 985 元、贴水率 10.2%，这是把「春节后猪价再探底」的悲观预期一次性打满。三个核心逻辑：第一，估值修复。03 合约对应 2027 年 3 月交割，而能繁母猪自 2025 年 10 月跌破 4,000 万头后持续去化，2026Q2 末 3,780 万头、同比 -6.5%，按 10 个月传导，2027 年二季度出栏供给将确定性收缩，03 合约处在供给拐点前夜却被定价为「无底洞」。第二，超卖极值。RSI19.5、KDJ 的 J 值 6.5、%B0.091，三重极端超卖在近两年只出现过 3 次，每次都在 3~5 个交易日内出现 3% 以上反弹。第三，空头在撤。前20净空单日缩减 1,033 手，国泰君安减空 1,929 手、中信减空 1,503 手，价格新低而空头减仓，是标准的底部背离信号。8,380~8,500 是本轮下跌的合理目标，反弹看 8,900~9,050。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头的第一个错误是把「贴水」当成「低估」。现货 9.62 元/公斤是外三元全国均价，而 03 合约交割对应的是 3 月的现货，不是今天的现货；历史上 03 合约在 12 月对现货贴水 8%~12% 是常态，因为 3 月是全年最弱的月份。第二个错误是「产能去化=价格见底」：能繁去化确实在推进，但养殖效率（PSY）同步提升，2026 年出栏均重与冻品库容率双双高位，供给端远未出清；节后 2027 年 2~3 月是需求真空期，现货再探 9 元以下是大概率事件。第三个错误是把「空头减仓」当反转：前20净空只有 1.47 万手、空头集中度 60%，这本身说明空头并不拥挤，减仓只是止盈，不是撤退——真正的趋势空头（中泰加空 979 手）还在加。技术面 EMA 完全空头排列、MACD 绿柱扩张、ADX27.3，趋势没有任何转折证据。我们的目标位 8,380，止损 8,895。</p></div></div></div><div class="round"><h3>第二轮 · 交叉驳斥</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>空头说「3 月是全年最弱月」，我同意——但市场已经把这个共识定价到贴水 10.2% 里了，问题是有没有更弱。空头的目标是 8,380，意味着现货要跌到 8.6 元/公斤以下，而当前出栏成本（自繁自养）约 13~14 元/公斤，行业已深度亏损 4 个月，这种亏损不可持续，二季度产能加速去化是必然，03 合约正是在这个转折点上。至于「空头不拥挤所以减仓只是止盈」，恰恰相反：如果空头不拥挤，说明下跌缺乏新的增量资金，而价格已经创新低——这就是动能衰竭。多头的证据链（深贴水 + 三重超卖 + 头部空头减仓）是三个独立维度同向，不是单一指标。8,635 做多的风险是跌破 8,570，即 0.75%，而反弹到 8,900 是 3%，赔率 4 倍。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头把「亏损」当成「底部」，这是最典型的逻辑谬误。2021-2022 年行业亏损持续 10 个月以上，猪价从 16 元跌到 12 元，亏损从不构成短期止跌理由；真正的止跌信号是能繁去化到位 + 冻品去库完成 + 出栏均重下降，这三项现在一项都没兑现。至于赔率，多头算的是「跌 0.75% 对涨 3%」，但止损 8,570 就在当日低点，一个夜盘的跳空就能击穿，真实风险远大于 0.75%。而空头方案是等反抽到 8,680~8,740（EMA5 与通道上沿共振）再做空，止损 8,895（EMA10 上方），风险 155~215 点即 1.8%~2.5%，目标 8,500/8,380 有 200~355 点空间，赔率 1.4~2.0 倍，且顺应 ADX27.3 的空头趋势。趋势交易的本质是「在反弹中卖出」，不是「在超卖中抄底」。</p></div></div></div><div class="round"><h3>第三轮 · 最终陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>我不否认趋势向下，我否认的是「现在做空」这个动作。8,635 距离 8,570 只有 65 点，而 RSI19.5、J 值 6.5 意味着随时可能出现 2%~3% 的技术性反抽；此时做空，等于把止损放在最容易被扫的位置。我的最终建议：不做空、也不重仓做多，而是等两个信号之一——若反抽至 8,900~9,050 且量能萎缩，则做空；若在 8,570 上方缩量横盘 2 日并出现放量长下影，则以 8,570 为止损轻仓试多，目标 8,900。基本面上，能繁去化与深度亏损决定了 2027 年二季度前后必有供给拐点，03 合约的深贴水终将修复。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>我的最终结论只有一句：方向做空，但绝不在 8,635 追空。执行方案：8,680~8,740 分两批做空（对应 EMA5 8748 与下跌通道上沿 8,780 的下沿），均价 8,710，止损 8,895（EMA10 上方，也是 12-18 高点 8,835 上方），目标 8,500（第一目标，贴水修复与整数关）、8,380（第二目标，对应现货 8.6 元/公斤）。核心胜负手有两个：一是冻品库容率与出栏均重没有任何拐头迹象，供给出清尚未开始；二是 2027 年春节提前导致 2 月需求真空，03 合约天然承压。风险我也讲清楚：若现货在冬至后出现超预期反弹、或能繁去化数据大幅超预期，空单立即离场。</p></div></div></div></div>
+
+<div class="sec"><h2>总决策官裁决</h2>
+  <div class="card">
+    <table><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>裁决理由</th></tr></thead>
+    <tbody><tr><td>库存</td><td class='up'>2</td><td class='down'>8</td><td style='text-align:left'>冻品库容率历史同期高位、出栏均重未降，供给未出清</td></tr><tr><td>仓单</td><td class='up'>4</td><td class='down'>6</td><td style='text-align:left'>仓单 900 手低位，但总持仓历史高位显示空头压制</td></tr><tr><td>期限结构</td><td class='up'>5</td><td class='down'>7</td><td style='text-align:left'>03 贴水现货 985 元为安全垫，但 05/07 大幅升水说明近月无支撑</td></tr><tr><td>技术面</td><td class='up'>2</td><td class='down'>8</td><td style='text-align:left'>完全空头排列 + 绿柱扩张 + ADX27.3；超卖极值为唯一多头筹码</td></tr><tr><td>新闻基本面</td><td class='up'>3</td><td class='down'>8</td><td style='text-align:left'>供强需弱、节后需求真空、大体重猪占比上升</td></tr><tr><td>持仓席位</td><td class='up'>5</td><td class='down'>5</td><td style='text-align:left'>净空 1.47 万手偏低、头部空头减仓，与价格新低轻微背离</td></tr></tbody></table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>双方最强点</h3>
+      <p><span class="up">多方最强：</span>03 合约贴水现货 985 元 + RSI19.5/J6.5/%B0.091 三重超卖 + 头部空头减仓，构成短线反弹的三重条件</p>
+      <p><span class="down">空方最强：</span>供给端三项指标（冻品库容率、出栏均重、能繁节奏）均未出现拐点，趋势空头结构完整</p></div>
+    <div class="card"><h3>双方最弱点</h3>
+      <p><span class="up">多方最弱：</span>把行业亏损当作短期止跌理由，且止损 8,570 距现价过近，易被跳空扫损</p>
+      <p><span class="down">空方最弱：</span>目标 8,380 需要现货再跌 10%，在深度亏损与政策托底下实现路径偏长；未充分回应超卖风险</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>决策方案</h3>
+    <p>方向做空，1~3 个交易日窗口。入场：8,680~8,740 分两批（首批 8,690、次批 8,730），不追低于 8,600 的价格；目标：T1 8,500、T2 8,380；止损：8,895（EMA10 与 12-18 高点上方），单笔风险约 2.1%；仓位：首笔不超过计划 50%，若反抽至 8,780 且量能萎缩可补足。若价格先跌破 8,570 且放量，则放弃本次做空计划，等下一次反抽。</p></div>
+  <div class="card" style="margin-top:14px"><h3>风险提示</h3>
+    <p>最大风险是超卖后的急速反抽：RSI19.5 与 J 值 6.5 属于年内极端读数，一旦现货在冬至、元旦备货下企稳，03 合约 3~5 个交易日内反弹 3%~4%（至 8,900~9,000）完全可能，空单将被止损。此外政策端若出台收储或产能调控加码，将直接打击空头逻辑。以 8,895 止损计，单笔最大亏损约 2.1%。</p></div>
+</div>
+
+<div class="ft">
+数据来源：新浪财经期货日K/小时线（行情）、iFinD 及公开资讯（现货、库存、新闻）、SHFE/CZCE/DCE/GFEX 仓单日报、akshare 席位数据（fetch_positions.py）。
+复盘与校准来自 tools/review_engine.py 的 5 日滚动判分与 confidence-factors.json；位置过滤来自 tools/trend_location.py。<br>
+本报告由 AI 多Agent辩论系统自动生成，所有数据均可追溯至上述来源；报告不构成投资建议，期货交易有杠杆风险，请自行独立决策并严格止损。
+</div>
+</div></body></html>

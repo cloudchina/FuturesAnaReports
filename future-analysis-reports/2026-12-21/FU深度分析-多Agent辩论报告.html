@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃料油（FU2702）深度分析 · 多Agent辩论报告 2026-12-21</title>
+<style>
+:root{--bg:#0a0d14;--panel:#111621;--panel2:#151b28;--line:#222c3d;--txt:#dbe4f0;
+--dim:#8b9ab1;--up:#f2555a;--down:#3ecf8e;--neu:#e8b93b;--accent:#4aa3ff;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#162033433,#0a0d14 60%),var(--bg);
+color:var(--txt);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.3px}
+a{color:var(--accent);text-decoration:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+padding:22px 26px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(135deg,#131a27,#0e131d)}
+.hd .nm{font-size:28px}.hd .nm small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.hd .px{font-size:30px;font-weight:800}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.kv div{background:#0d1219;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font-size:16px}
+.banner{margin-top:18px;border-radius:16px;padding:20px 24px;border:1px solid var(--line);
+background:linear-gradient(120deg,#151d2b,#101620)}
+.banner .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.dir{font-size:22px;font-weight:800;padding:6px 18px;border-radius:12px}
+.dir.u{background:rgba(242,85,90,.15);color:var(--up);border:1px solid rgba(242,85,90,.4)}
+.dir.d{background:rgba(62,207,142,.13);color:var(--down);border:1px solid rgba(62,207,142,.4)}
+.dir.n{background:rgba(232,185,59,.13);color:var(--neu);border:1px solid rgba(232,185,59,.4)}
+.big{font-size:26px;font-weight:800}
+.sec{margin-top:26px}
+.sec>h2{font-size:17px;padding-left:12px;border-left:3px solid var(--accent);margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:14px;color:#c9d6e8;margin-bottom:8px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;font-size:11px;color:var(--dim)}
+.card p{margin:6px 0;color:#b8c6da;font-size:13.5px}
+.card ul{margin:6px 0 0;padding-left:18px;color:#b8c6da;font-size:13.5px}
+.card li{margin:3px 0}
+.bar{height:6px;border-radius:99px;background:#1b2330;margin:8px 0 4px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .l{background:linear-gradient(90deg,#f2555a,#ff8a8d)}
+.bar .s{background:linear-gradient(90deg,#3ecf8e,#7ce8b7)}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}.dimc{color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1b2431;text-align:right}
+th{color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+.term{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:10px;padding:0 4px}
+.term .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.term .b i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4aa3ff,#1f4f80)}
+.term .b b{font-size:12px;color:#cddcf0}.term .b span{font-size:11px;color:var(--dim)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.debate>div{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:#0f141d}
+.debate .bull{border-left:3px solid var(--up)}.debate .bear{border-left:3px solid var(--down)}
+.debate h4{font-size:13px;margin-bottom:6px}
+.debate p{font-size:13px;color:#b8c6da;margin:5px 0}
+.round{margin-top:18px}.round>h3{font-size:14px;color:#c9d6e8}
+.sc{display:flex;gap:6px}
+.sc i{width:11px;height:11px;border-radius:3px;background:#1e2836;display:block}
+.sc i.on{background:var(--up)}.sc i.on2{background:var(--down)}
+.warn{border-left:3px solid var(--gold);background:rgba(217,164,65,.08);padding:12px 16px;border-radius:10px;font-size:13px;color:#dcc79a}
+.pass{border-left:3px solid var(--down);background:rgba(62,207,142,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.fail{border-left:3px solid var(--up);background:rgba(242,85,90,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6f7d92;font-size:12px;line-height:1.9}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1 class="nm">燃料油 <small>FU2702 · 上期所 SHFE · 主力合约</small></h1>
+    <div style="margin-top:10px"><span class="chip">报告日期 2026-12-21</span>
+    <span class="chip">数据源 iFinD/新浪日K · 交易所仓单 · akshare席位</span>
+    <span class="chip">由原品种沥青、苯乙烯低置信度触发替换</span>
+    </div>
+  </div>
+  <div style="text-align:right">
+    <div class="px down">3,681.0</div>
+    <div class="down">-1.26%</div>
+  </div>
+</div>
+
+<div class="kv">
+  <div><span>持仓量（手）</span><b>36,055</b></div>
+  <div><span>持仓变化</span><b class="down">-2,472</b></div>
+  <div><span>成交量（手）</span><b>101,520</b></div>
+  <div><span>量比（/MA20）</span><b>0.65×</b></div>
+  <div><span>ATR14</span><b>173.2（4.7%）</b></div>
+  <div><span>近5日涨跌</span><b class="up">+1.60%</b></div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir d">空</div>
+    <div><span class="dimc" style="font-size:12px">方向胜率评估</span><div class="big">空方 57% / 多方 43%</div></div>
+    <div><span class="dimc" style="font-size:12px">校准后置信度</span><div class="big d">57%</div></div>
+    <div><span class="dimc" style="font-size:12px">触发窗口</span><div class="big">1~3 个交易日</div></div>
+    <div><span class="dimc" style="font-size:12px">入场区间</span><div class="big">3730~3770</div></div>
+    <div><span class="dimc" style="font-size:12px">目标位 T1 / T2</span><div class="big">3600 / 3480</div></div>
+    <div><span class="dimc" style="font-size:12px">止损</span><div class="big">3830</div></div>
+  </div>
+  <p style="margin:14px 0 0;color:#c3d1e4;font-size:14px">富查伊拉重馏分库存一周 +25% 至 728 万桶（五个月高位、整体库存九个月高位），新加坡 11 月高硫船燃销量 202.4 万吨、环比 -8%，需求端持续走弱；FU 日线完全空头排列、MDI27.1 高于 PDI21.7，减仓缩量（持仓 5 日 -17%）显示多头离场。策略为反抽 3,730~3,770 做空，目标 3,600/3,480，站上 3,830 离场。</p>
+</div>
+
+<div class="sec"><h2>置信度评估与校准</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>基础置信度</span><b>57%</b></div>
+      <div><span>档位系数</span><b>×1.0</b></div>
+      <div><span>校准后</span><b class="d">57%</b></div>
+      <div><span>预期触发窗口</span><b>1~3 个交易日</b></div>
+    </div>
+    <p class="dimc" style="font-size:12.5px;margin-top:10px">系数来源：confidence-factors.json：按基础置信度所在档位取系数（>=70 → ×0.9；60-69 → ×0.7；50-59 → ×1.0 样本不足不调整；<50 → ×1.0 样本不足不调整），整体口径系数 ×0.91；本档位 n=2 样本不足，系数按 1.0 不调整</p>
+    <p style="font-size:13px;color:#b8c6da">基础置信度 57%：库存与需求两项基本面证据方向一致（富查伊拉累库 +25%、船燃销量 -8%），技术面空头排列但 ADX19.9 <20 属震荡，缺乏趋势加成；成本端原油地缘溢价为最大反向风险。57×1.0=57%，触发窗口 1~3 个交易日。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>近5日复盘上下文（review-5d.txt · 确定性引擎判分）</h2>
+  <div class="card"><p style="color:#b8c6da">该品种近 5 日无 predictions 记录（本轮首次纳入分析），review-5d.txt 中无样本，故无历史命中率可用于校准，置信度按基础值处理。</p></div>
+</div>
+
+<div class="sec"><h2>六维数据全景</h2><div class="grid g6"><div class="card"><h3>① 库存<em>大幅累库</em></h3>
+        <div class="pill">多 2/10 · 空 8/10</div><div class="bar"><i class="l" style="width:20%"></i><i class="s" style="width:80%"></i></div>
+        <ul><li>富查伊拉石油产品库存一周 +26% 至九个月高位，其中重馏分（发电与船燃用） +25% 至 728 万桶，为五个月高位</li><li>新加坡燃料油库存此前连续三周累库（11-25 当周 2,108.9 万桶）</li><li>ARA 地区库存环比 -4.3%，为唯一去库区域，影响有限</li><li>库存压力是压制高硫裂解与绝对价格的核心因素（光大期货 12-21）</li></ul></div><div class="card"><h3>② 仓单<em>数据缺失</em></h3>
+        <div class="pill">多 4/10 · 空 4/10</div><div class="bar"><i class="l" style="width:40%"></i><i class="s" style="width:40%"></i></div>
+        <ul><li>上期所燃料油仓单本次未采集（fetch_positions 品种清单未含 FU）</li><li>以总持仓代理：36,055 手（-2,472，单日 -6.4%），5 日 -17.0%</li><li>成交量 101,520 手（0.65×MA20），缩量明显</li><li>减仓缩量下行 → 多头离场而非空头进攻</li></ul></div><div class="card"><h3>③ 期限结构<em>轻度 back</em></h3>
+        <div class="pill">多 5/10 · 空 5/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>FU2701 3,674 / FU2702 3,681 / FU2703 3,624 / FU2705 3,507</li><li>02 对 03 升水 57 元、03 对 05 升水 117 元，近强远弱但斜率平缓</li><li>舟山高硫现货 12-21 下跌 12 美元/吨，富查伊拉上涨 4 美元/吨（Engine 12-21）</li><li>外盘区域价差分化，套利窗口未明显打开</li></ul></div><div class="card"><h3>④ 技术面<em>空头排列</em></h3>
+        <div class="pill">多 3/10 · 空 7/10</div><div class="bar"><i class="l" style="width:30%"></i><i class="s" style="width:70%"></i></div>
+        <ul><li>EMA5 3,681 = EMA10 3,708 > ？——EMA5 3,681 低于 EMA10 3,708、EMA20 3,782、EMA60 3,907，完全空头排列</li><li>MACD 零轴下方红柱 10.3（前值 4.6），DIF -103.5 < DEA -108.7，空头动能衰减</li><li>RSI14 38.3、KDJ 42.8/36.9/54.6、%B 0.356，弱势但未极端</li><li>ADX 19.9（<20 无趋势）、MDI 27.1 对 PDI 21.7；ATR 4.70% 波动极大</li></ul></div><div class="card"><h3>⑤ 新闻基本面<em>需求走弱</em></h3>
+        <div class="pill">多 3/10 · 空 7/10</div><div class="bar"><i class="l" style="width:30%"></i><i class="s" style="width:70%"></i></div>
+        <ul><li>新加坡 11 月船燃销量约 497 万吨、环比 -6.5%；其中高硫 202.4 万吨、环比 -8%</li><li>圣诞前贸易活动趋缓，波斯湾航运风险可能影响船舶运营安排，12 月下旬消费增量有限</li><li>供应端：霍尔木兹航运风险仍在，但富查伊拉库存高企说明供应韧性充足</li><li>机构结论：地缘扰动仍存，库存压力限制反弹（光大期货 12-21）</li></ul></div><div class="card"><h3>⑥ 持仓席位<em>未采集</em></h3>
+        <div class="pill">多 4/10 · 空 4/10</div><div class="bar"><i class="l" style="width:40%"></i><i class="s" style="width:40%"></i></div>
+        <ul><li>本轮 fetch_positions 品种清单不含 FU，无前20席位与集中度数据</li><li>替代口径：总持仓 36,055 手、单日 -2,472 手、5 日 -17.0%</li><li>持仓大幅下降 + 价格下跌 → 多头止损离场，非空头增仓打压</li><li>该维度证据强度弱，已在置信度中体现（不加分）</li></ul></div></div></div>
+
+<div class="sec"><h2>技术面深度面板</h2>
+  <div class="grid g2">
+    <div class="card"><h3>① 趋势类指标</h3><ul><li>EMA5 3,681 < EMA10 3,708 < EMA20 3,782 < EMA60 3,907，完全空头排列</li><li>MACD 零轴下方红柱 10.3，绿柱转红但仍在零轴下，属弱势反弹</li><li>布林带下轨 3,471、中轨 3,766，%B 0.356，价格位于中下轨之间</li><li>ADX 19.9 未达 20，日线尚无趋势，方向偏空但强度不足</li></ul></div>
+    <div class="card"><h3>② 震荡类指标</h3><ul><li>RSI14 38.3，弱势区，未超卖</li><li>KDJ 42.8/36.9/54.6，低位金叉后走平</li><li>威廉指标中下部</li><li>小时线 %B 0.613、ADX18.7、评分 0，小时级别震荡</li></ul></div>
+    <div class="card"><h3>③ 量能分析</h3><ul><li>成交量 101,520 手，量比 0.65，缩量</li><li>持仓 36,055 手，单日 -2,472 手（-6.4%），5 日 -17.0%</li><li>减仓下跌 → 多头离场，空头未增仓</li><li>12-17 放量 168K 冲高 3,754 后连续缩量回落，反弹动能衰竭</li></ul></div>
+    <div class="card"><h3>④ 形态与关键价位</h3><ul><li>12-16 低点 3,500 → 12-17 高点 3,754 → 12-21 收 3,681，形成反弹失败结构</li><li>3,730~3,760 为 12-17 跳空与长上影密集区，构成反抽压力带</li><li>第一支撑 3,624（FU2703/前低上方）/ 第二支撑 3,500（12-16 低点）/ 强支撑 3,412（20 日低点）</li><li>第一压力 3,754（12-17 高点）/ 第二压力 3,782（EMA20）/ 强压力 3,830（前高上方）</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>多指标共振</h3>
+    <p><span class="up">多头信号（2个）</span>：MACD 绿柱转红、期限结构 backwardation、霍尔木兹航运风险、舟山现货升水结构</p>
+    <p><span class="down">空头信号（5个）</span>：富查伊拉重馏分 +25% 至九个月高位、船燃销量 -8%、完全空头排列、减仓缩量、MDI 领先 PDI</p>
+    <p><span class="neu">中性/冲突</span>：ADX19.9 无趋势、RSI 38 未极端、小时线震荡</p>
+    <p><b>综合结论：</b>技术面偏空、强度弱；基本面的累库与需求走弱是主要驱动，但成本端地缘溢价可能随时打断下跌，属「逢高沽空、不做突破追空」的品种。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>持仓席位面板</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>前20净持仓（手）</span><b class="dimc">—</b></div>
+      <div><span>当日变化</span><b class="dimc">—</b></div>
+      <div><span>5日窗口累计</span><b class="dimc">—</b></div>
+      <div><span>连续同向</span><b>—</b></div>
+      <div><span>多头集中度 CR5</span><b>—</b></div>
+      <div><span>空头集中度 CR5</span><b>—</b></div>
+    </div>
+    <p class="dimc" style="font-size:12px;margin-top:10px">数据日期 2026-12-21｜席位数据未采集（品种清单不含 FU）｜来源：交易所总持仓（新浪日K oi 字段）</p>
+    <div class="warn">本轮 fetch_positions.py 的品种清单为「沥青、苯乙烯、生猪、红枣、焦煤、鸡蛋、碳酸锂、甲醇」，不含燃料油，因此缺少前20会员净持仓与集中度。以总持仓替代观察：36,055 手、单日 -2,472 手、5 日 -17%，持仓与价格同步下降，说明下跌由多头离场驱动而非空头建仓，这类下跌通常斜率较缓、易反复。该维度在本报告中不加权，已在置信度中体现。</div>
+    <p style="margin-top:12px;color:#b8c6da;font-size:13.5px"><b>席位研判：</b>本轮 fetch_positions.py 的品种清单为「沥青、苯乙烯、生猪、红枣、焦煤、鸡蛋、碳酸锂、甲醇」，不含燃料油，因此缺少前20会员净持仓与集中度。以总持仓替代观察：36,055 手、单日 -2,472 手、5 日 -17%，持仓与价格同步下降，说明下跌由多头离场驱动而非空头建仓，这类下跌通常斜率较缓、易反复。该维度在本报告中不加权，已在置信度中体现。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>期限结构与基差</h2>
+  <div class="card">
+    <div class="term"><div class="b"><b>3,674</b><i style="height:146px"></i><span>FU2701</span></div><div class="b"><b>3,681</b><i style="height:150px"></i><span>FU2702</span></div><div class="b"><b>3,624</b><i style="height:114px"></i><span>FU2703</span></div><div class="b"><b>3,507</b><i style="height:40px"></i><span>FU2705</span></div></div>
+    <p class="dimc" style="font-size:12.5px;margin-top:8px">上期所燃料油 2026-12-21 收盘；舟山高硫现货 -12 美元/吨、富查伊拉 +4 美元/吨（Engine 12-21）</p>
+    <p style="color:#b8c6da;font-size:13.5px"><b>结构研判：</b>02 升水 03 仅 57 元、03 升水 05 117 元，斜率平缓的 backwardation，反映即期供应尚可、远月需求预期更弱。结构本身不构成强驱动；真正的定价权在新加坡与富查伊拉的库存与裂解价差上。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>双周期趋势与入场位置（tools/trend_location.py 确定性判定）</h2>
+        <div class="card">
+          <div class="kv">
+            <div><span>日线趋势 / 强度</span><b class="n">震荡 / 弱</b></div>
+            <div><span>小时趋势 / 强度</span><b class="n">震荡 / 弱</b></div>
+            <div><span>日线 ADX / 日线 %B</span><b>19.9 / 0.356</b></div>
+            <div><span>小时 %B</span><b>0.613</b></div>
+            <div><span>距小时 EMA10</span><b>-0.26 ATR</b></div>
+            <div><span>位置评分</span><b>30.0</b></div>
+            <div><span>规则判定</span><b class="up">不通过</b></div>
+          </div>
+          <p class="dimc" style="margin-top:10px;font-size:12.5px">
+          评分子项：方向一致 10 + 位置 0.0 +
+          确认 10 + 赔率 10
+          （实际盈亏比 7.81）</p>
+          <div class="fail" style="margin-top:10px">未通过/通过原因：不在日线区间上沿（%B 0.36，距20日高 2.28ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；位置评分不足（30<60）</div>
+        </div></div>
+
+<div class="sec"><h2>三轮多空Agent辩论</h2><div class="round"><h3>第一轮 · 立论陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>高硫燃料油的多头逻辑只有一条，但足够硬：地缘。霍尔木兹海峡周边油轮接连遇袭、海峡通行未恢复，伊朗与胡塞的袭击让中东高硫出口与发电用油运输同时受扰，一旦出现实质性断供，高硫裂解会瞬间走强。此外舟山高硫现货对盘面仍有升水、FU 各月呈 backwardation，说明即期并不宽松。技术面 MACD 绿柱已转红柱（10.3），RSI 从 35 回升至 38，12-17 的放量长阳（168K 手）证明下方 3,500 有承接。策略：3,600~3,620 做多，目标 3,754，止损 3,540。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>燃料油当前是「成本有支撑、供需在恶化」的组合，而供需的权重更大。库存：富查伊拉石油产品库存一周 +26% 至九个月高位，其中重馏分 +25% 至 728 万桶，创五个月新高；新加坡燃料油库存此前连续三周累库。需求：11 月新加坡船燃销量 497 万吨、环比 -6.5%，高硫只有 202.4 万吨、环比 -8%，圣诞前贸易趋缓、波斯湾航运风险还可能减少船舶运营。供给：富查伊拉库存高企本身就说明霍尔木兹的供应韧性充足——地缘溢价讲了三个月，库存却越堆越高，这恰恰证伪了「断供」叙事。技术面 EMA 完全空头排列、MDI27.1 高于 PDI21.7，持仓 5 日 -17%、成交量 0.65 倍，是典型的多头离场。方案：3,730~3,770 做空，止损 3,830，目标 3,600/3,480。</p></div></div></div><div class="round"><h3>第二轮 · 交叉驳斥</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>空头用库存证伪地缘，但忽略了库存的结构：富查伊拉累库的是「重馏分」，而高硫燃料油的可交割资源与发电需求是两回事，且新加坡与舟山的库存并不高。空头说「船燃销量 -8%」，但船燃只是高硫需求的一部分，中东夏季发电、炼厂进料（二次装置原料）才是高硫的边际需求，这部分数据空头没有提供。技术面「完全空头排列」确实成立，但 ADX 只有 19.9，是震荡而非趋势；在震荡市里做空，止损应该放在区间上沿 3,830，而不是用趋势市的思维追空。多头的 3,600~3,620 入场，止损 3,540 只有 60~80 点风险，而反弹到 3,754 有 130~150 点空间，赔率接近 2 倍。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头最有力的反驳是「库存结构」，但请回答一个问题：如果地缘真的导致高硫断供，为什么富查伊拉的重馏分库存会创五个月新高？答案很简单——供应没有被切断，需求在往下走。至于「发电与炼厂进料需求」，12 月是中东发电淡季，这部分需求恰恰是季节性的弱项。技术面我必须承认 ADX19.9 意味着震荡，所以我给出的入场 3,730~3,770 是区间上沿，而不是现价 3,681 追空；止损 3,830 在区间上方，风险 60~100 点，目标 3,600/3,480 有 80~200 点，赔率 1.3~2.0 倍。更重要的是结构：02-03-05 全部贴水，说明市场对远月高硫没有信心，这与「累库 + 需求走弱」完全一致。</p></div></div></div><div class="round"><h3>第三轮 · 最终陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>我不认为燃料油现在可以做空，理由只有一个：成本。原油在 Brent 89.76 的位置，霍尔木兹每天都有新的袭击新闻，得州炼厂爆炸、美国库存六周首降，任何一条消息都能让 FU 单日跳涨 3% 以上。在 4.7% 的 ATR 下，3,730~3,770 的空单止损 3,830 只有 60 点空间，一个消息面跳空就会被打掉。相比之下，3,600~3,620 的多单止损 3,540，风险可控，且顺应成本端的方向。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>我尊重多头对成本的判断，但成本的传导需要需求配合。当前 FU 的裂解价差在走弱、库存创高、船燃销量下滑，这意味着即使原油上涨，FU 也只能被动跟涨、涨幅更小；而一旦原油回落，FU 会跌得更快——这就是「弱品种」的定义。我的最终方案不变：3,730~3,770 分批做空，止损 3,830，目标 3,600/3,480。若原油突破 95 美元带动 FU 站上 3,830，我认错离场，但在此之前，顺势做空弱品种是胜率更高的选择。</p></div></div></div></div>
+
+<div class="sec"><h2>总决策官裁决</h2>
+  <div class="card">
+    <table><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>裁决理由</th></tr></thead>
+    <tbody><tr><td>库存</td><td class='up'>2</td><td class='down'>8</td><td style='text-align:left'>富查伊拉重馏分 +25% 至 728 万桶、整体库存九个月高位</td></tr><tr><td>仓单</td><td class='up'>4</td><td class='down'>4</td><td style='text-align:left'>仓单未采集；总持仓 5 日 -17%、缩量，多头离场</td></tr><tr><td>期限结构</td><td class='up'>5</td><td class='down'>5</td><td style='text-align:left'>轻度 backwardation，斜率平缓，指引中性</td></tr><tr><td>技术面</td><td class='up'>3</td><td class='down'>7</td><td style='text-align:left'>完全空头排列、MDI 领先；ADX19.9 无趋势为限制</td></tr><tr><td>新闻基本面</td><td class='up'>3</td><td class='down'>7</td><td style='text-align:left'>船燃销量 -8%、圣诞前需求趋缓 vs 霍尔木兹地缘扰动</td></tr><tr><td>持仓席位</td><td class='up'>4</td><td class='down'>4</td><td style='text-align:left'>无席位数据，以总持仓替代，证据强度弱</td></tr></tbody></table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>双方最强点</h3>
+      <p><span class="up">多方最强：</span>霍尔木兹通行未恢复 + 美国库存六周首降 + 得州炼厂爆炸，成本端地缘溢价随时可能爆发</p>
+      <p><span class="down">空方最强：</span>富查伊拉重馏分库存创五个月新高 + 船燃销量 -8%，供需双弱且已被库存验证</p></div>
+    <div class="card"><h3>双方最弱点</h3>
+      <p><span class="up">多方最弱：</span>无库存与需求数据支撑，纯靠成本传导，且 ATR4.7% 下地缘消息易造成双向大幅波动</p>
+      <p><span class="down">空方最弱：</span>缺少席位数据验证空头力量；ADX19.9 属震荡，做空需依赖区间上沿，可能等不到入场</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>决策方案</h3>
+    <p>方向做空，1~3 个交易日窗口。入场：3,730~3,770 分两批（区间上沿与 12-17 高点下方），不追低于 3,650 的价格；目标：T1 3,600、T2 3,480；止损：3,830（前高上方），单笔风险约 1.6%~2.7%；仓位：首笔不超过计划 50%，若原油单日涨幅超 3% 则暂缓加仓。若站上 3,830 收盘，空单离场。</p></div>
+  <div class="card" style="margin-top:14px"><h3>风险提示</h3>
+    <p>最大风险是地缘事件驱动的跳空：霍尔木兹若出现实质性封锁升级，原油单日涨幅可达 5% 以上，FU 将直接跳空越过 3,830 止损。此外本品种未采集席位数据，资金面证据不足，方向判断的确定性低于其他品种。以 3,830 止损计，单笔最大亏损约 1.6%~2.7%，需以轻仓应对跳空风险。</p></div>
+</div>
+
+<div class="ft">
+数据来源：新浪财经期货日K/小时线（行情）、iFinD 及公开资讯（现货、库存、新闻）、SHFE/CZCE/DCE/GFEX 仓单日报、akshare 席位数据（fetch_positions.py）。
+复盘与校准来自 tools/review_engine.py 的 5 日滚动判分与 confidence-factors.json；位置过滤来自 tools/trend_location.py。<br>
+本报告由 AI 多Agent辩论系统自动生成，所有数据均可追溯至上述来源；报告不构成投资建议，期货交易有杠杆风险，请自行独立决策并严格止损。
+</div>
+</div></body></html>

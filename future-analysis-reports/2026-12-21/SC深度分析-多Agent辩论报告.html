@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原油（SC2702）深度分析 · 多Agent辩论报告 2026-12-21</title>
+<style>
+:root{--bg:#0a0d14;--panel:#111621;--panel2:#151b28;--line:#222c3d;--txt:#dbe4f0;
+--dim:#8b9ab1;--up:#f2555a;--down:#3ecf8e;--neu:#e8b93b;--accent:#4aa3ff;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#162033433,#0a0d14 60%),var(--bg);
+color:var(--txt);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.3px}
+a{color:var(--accent);text-decoration:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+padding:22px 26px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(135deg,#131a27,#0e131d)}
+.hd .nm{font-size:28px}.hd .nm small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.hd .px{font-size:30px;font-weight:800}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.kv div{background:#0d1219;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font-size:16px}
+.banner{margin-top:18px;border-radius:16px;padding:20px 24px;border:1px solid var(--line);
+background:linear-gradient(120deg,#151d2b,#101620)}
+.banner .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.dir{font-size:22px;font-weight:800;padding:6px 18px;border-radius:12px}
+.dir.u{background:rgba(242,85,90,.15);color:var(--up);border:1px solid rgba(242,85,90,.4)}
+.dir.d{background:rgba(62,207,142,.13);color:var(--down);border:1px solid rgba(62,207,142,.4)}
+.dir.n{background:rgba(232,185,59,.13);color:var(--neu);border:1px solid rgba(232,185,59,.4)}
+.big{font-size:26px;font-weight:800}
+.sec{margin-top:26px}
+.sec>h2{font-size:17px;padding-left:12px;border-left:3px solid var(--accent);margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:14px;color:#c9d6e8;margin-bottom:8px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;font-size:11px;color:var(--dim)}
+.card p{margin:6px 0;color:#b8c6da;font-size:13.5px}
+.card ul{margin:6px 0 0;padding-left:18px;color:#b8c6da;font-size:13.5px}
+.card li{margin:3px 0}
+.bar{height:6px;border-radius:99px;background:#1b2330;margin:8px 0 4px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .l{background:linear-gradient(90deg,#f2555a,#ff8a8d)}
+.bar .s{background:linear-gradient(90deg,#3ecf8e,#7ce8b7)}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}.dimc{color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1b2431;text-align:right}
+th{color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+.term{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:10px;padding:0 4px}
+.term .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.term .b i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4aa3ff,#1f4f80)}
+.term .b b{font-size:12px;color:#cddcf0}.term .b span{font-size:11px;color:var(--dim)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.debate>div{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:#0f141d}
+.debate .bull{border-left:3px solid var(--up)}.debate .bear{border-left:3px solid var(--down)}
+.debate h4{font-size:13px;margin-bottom:6px}
+.debate p{font-size:13px;color:#b8c6da;margin:5px 0}
+.round{margin-top:18px}.round>h3{font-size:14px;color:#c9d6e8}
+.sc{display:flex;gap:6px}
+.sc i{width:11px;height:11px;border-radius:3px;background:#1e2836;display:block}
+.sc i.on{background:var(--up)}.sc i.on2{background:var(--down)}
+.warn{border-left:3px solid var(--gold);background:rgba(217,164,65,.08);padding:12px 16px;border-radius:10px;font-size:13px;color:#dcc79a}
+.pass{border-left:3px solid var(--down);background:rgba(62,207,142,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.fail{border-left:3px solid var(--up);background:rgba(242,85,90,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6f7d92;font-size:12px;line-height:1.9}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1 class="nm">原油 <small>SC2702 · 上期能源 INE · 主力合约</small></h1>
+    <div style="margin-top:10px"><span class="chip">报告日期 2026-12-21</span>
+    <span class="chip">数据源 iFinD/新浪日K · 交易所仓单 · akshare席位</span>
+    
+    </div>
+  </div>
+  <div style="text-align:right">
+    <div class="px down">576.7</div>
+    <div class="down">-0.98%</div>
+  </div>
+</div>
+
+<div class="kv">
+  <div><span>持仓量（手）</span><b>32,539</b></div>
+  <div><span>持仓变化</span><b class="up">+313</b></div>
+  <div><span>成交量（手）</span><b>96,131</b></div>
+  <div><span>量比（/MA20）</span><b>1.94×</b></div>
+  <div><span>ATR14</span><b>23.6（4.09%）</b></div>
+  <div><span>近5日涨跌</span><b class="up">+5.55%</b></div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir u">多</div>
+    <div><span class="dimc" style="font-size:12px">方向胜率评估</span><div class="big">多方 54% / 空方 46%</div></div>
+    <div><span class="dimc" style="font-size:12px">校准后置信度</span><div class="big u">55%</div></div>
+    <div><span class="dimc" style="font-size:12px">触发窗口</span><div class="big">1~3 个交易日</div></div>
+    <div><span class="dimc" style="font-size:12px">入场区间</span><div class="big">568~573</div></div>
+    <div><span class="dimc" style="font-size:12px">目标位 T1 / T2</span><div class="big">600 / 615</div></div>
+    <div><span class="dimc" style="font-size:12px">止损</span><div class="big">556</div></div>
+  </div>
+  <p style="margin:14px 0 0;color:#c3d1e4;font-size:14px">霍尔木兹油轮接连遇袭、得州炼厂爆炸、美国商业原油库存六周来首次下降，地缘与库存双重支撑；SC 呈近强远弱 backwardation（01 5 月 596.8 → 05 560.3）。但 Brent 89.76 美元未能站上 90、日线 EMA 仍空头排列，上方 600（EMA60）压力明确，故以回踩 568~573 做多、目标 600/615、跌破 556 离场。</p>
+</div>
+
+<div class="sec"><h2>置信度评估与校准</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>基础置信度</span><b>55%</b></div>
+      <div><span>档位系数</span><b>×1.0</b></div>
+      <div><span>校准后</span><b class="u">55%</b></div>
+      <div><span>预期触发窗口</span><b>1~3 个交易日</b></div>
+    </div>
+    <p class="dimc" style="font-size:12.5px;margin-top:10px">系数来源：confidence-factors.json：按基础置信度所在档位取系数（>=70 → ×0.9；60-69 → ×0.7；50-59 → ×1.0 样本不足不调整；<50 → ×1.0 样本不足不调整），整体口径系数 ×0.91；本档位 n=2 样本不足，系数按 1.0 不调整</p>
+    <p style="font-size:13px;color:#b8c6da">基础置信度 55%：地缘驱动明确、期限结构支持，但日线 EMA 空头排列、Brent 在 90 美元下方承压、供应韧性仍在，方向确定性一般。55×1.0=55%，触发窗口 1~3 个交易日。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>近5日复盘上下文（review-5d.txt · 确定性引擎判分）</h2>
+  <div class="card"><p style="color:#b8c6da">近5日有效样本 2 条、方向命中 1 条（50%），当前连续错误 1 次：12-15 空 71% 止盈成功、12-16 空 66% 止损失败、12-18 多 58% 未决（1/3，12-21 区间 -1.0%）。12-18 的多单正在被轻微证伪，本次维持多头需做反向证据复核，故基础置信度不高。</p></div>
+</div>
+
+<div class="sec"><h2>六维数据全景</h2><div class="grid g6"><div class="card"><h3>① 库存<em>美油去库</em></h3>
+        <div class="pill">多 7/10 · 空 4/10</div><div class="bar"><i class="l" style="width:70%"></i><i class="s" style="width:40%"></i></div>
+        <ul><li>美国商业原油库存六周以来首次下降（海通期货 12-21）</li><li>得克萨斯州炼厂爆炸事件推升成品油裂解与原油采购预期</li><li>全球浮仓与 OECD 库存数据未获取，仅以美国口径代理</li><li>地缘扰动下中东出口韧性仍在，Morningstar 指出供应韧性限制了涨幅</li></ul></div><div class="card"><h3>② 仓单<em>未采集</em></h3>
+        <div class="pill">多 5/10 · 空 5/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>INE 原油仓单本次未采集（品种清单不含 SC）</li><li>总持仓 32,539 手（+313），5 日 +1.7%，资金小幅流入</li><li>成交量 96,131 手（1.94×MA20），放量明显</li><li>量增价跌 → 多空分歧加剧，短线换手</li></ul></div><div class="card"><h3>③ 期限结构<em>backwardation</em></h3>
+        <div class="pill">多 8/10 · 空 3/10</div><div class="bar"><i class="l" style="width:80%"></i><i class="s" style="width:30%"></i></div>
+        <ul><li>SC2701 596.8 / SC2702 576.7 / SC2703 571.2 / SC2704 565.8 / SC2705 560.3</li><li>近月升水远月，01 对 05 升水 36.5 元/桶（6.5%），近端偏紧</li><li>Brent 89.76 美元/桶（-0.3%）、WTI 81.24 美元/桶，外盘在 90 下方承压</li><li>backwardation 结构是地缘溢价与低库存的直接体现</li></ul></div><div class="card"><h3>④ 技术面<em>空头排列</em></h3>
+        <div class="pill">多 4/10 · 空 6/10</div><div class="bar"><i class="l" style="width:40%"></i><i class="s" style="width:60%"></i></div>
+        <ul><li>EMA5 571.1 ≈ EMA10 571.2 < EMA20 579.3 < EMA60 600.0，均线空头排列</li><li>MACD 零轴下方红柱 4.5（前值 2.7），DIF -12.6 > DEA -14.9，空头动能衰减</li><li>RSI14 44.4、KDJ 62.4/45.4/96.5（J 值 96.5 高位）、%B 0.481</li><li>ADX 21.1、MDI 27.0 略高于 PDI 25.6；ATR 23.6（4.09%）</li></ul></div><div class="card"><h3>⑤ 新闻基本面<em>地缘主导</em></h3>
+        <div class="pill">多 7/10 · 空 5/10</div><div class="bar"><i class="l" style="width:70%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>霍尔木兹海峡周边油轮接连遇袭，伊朗与胡塞袭击升级，供应中断担忧升温</li><li>Brent 上周涨约 6%、WTI 涨超 5%，为三周来首次周涨</li><li>但 Morningstar：中东出口韧性使油价在 90 美元下方窄幅波动</li><li>机构观点：地缘风险持续升温，油价强势反弹后面临上方压力（海通期货）</li></ul></div><div class="card"><h3>⑥ 持仓席位<em>未采集</em></h3>
+        <div class="pill">多 5/10 · 空 5/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>本轮品种清单不含 SC，无前20席位与集中度数据</li><li>替代口径：总持仓 32,539 手（+313），处历史偏低水平</li><li>SC 主力合约持仓向来偏小，资金以产业与套利为主</li><li>该维度不加权，已在置信度中体现</li></ul></div></div></div>
+
+<div class="sec"><h2>技术面深度面板</h2>
+  <div class="grid g2">
+    <div class="card"><h3>① 趋势类指标</h3><ul><li>EMA5 571.1、EMA10 571.2 粘合，EMA20 579.3、EMA60 600.0 依次下压，空头排列</li><li>MACD 零轴下方红柱 4.5，动能自底部修复但仍在零轴下</li><li>布林带下轨 538.1、中轨 578.2、上轨 618.4，%B 0.481 位于中轨附近</li><li>ADX 21.1 刚过阈值、MDI 27.0 略高，趋势偏空但强度弱</li></ul></div>
+    <div class="card"><h3>② 震荡类指标</h3><ul><li>RSI14 44.4，中轴下方，无方向</li><li>KDJ 62.4/45.4/96.5，J 值 96.5 高位，短线过热</li><li>威廉指标中位</li><li>小时线 %B 0.581、ADX29.4、评分 4，小时级别偏强</li></ul></div>
+    <div class="card"><h3>③ 量能分析</h3><ul><li>成交量 96,131 手，量比 1.94，放量</li><li>持仓 32,539 手（+313），5 日 +1.7%</li><li>放量下跌 → 高位换手，地缘多头与套保空头交锋</li><li>12-17 放量 129K 大涨 7.6%，随后两日缩量回落，属获利了结</li></ul></div>
+    <div class="card"><h3>④ 形态与关键价位</h3><ul><li>12-16 低点 538 → 12-17 跳涨至 579.3（+7.6%）→ 12-21 冲高 590.4 回落收 576.7</li><li>形态为地缘驱动的一根长阳 + 两日高位盘整，属旗形整理</li><li>第一支撑 571（EMA10）/ 第二支撑 560（12-17 缺口下沿）/ 强支撑 538（12-16 低点）</li><li>第一压力 590.4（12-21 高点）/ 第二压力 600（EMA60）/ 强压力 621.9（20 日高点）</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>多指标共振</h3>
+    <p><span class="up">多头信号（4个）</span>：美国库存六周首降、得州炼厂爆炸、backwardation、霍尔木兹袭击升级、小时线偏强</p>
+    <p><span class="down">空头信号（4个）</span>：EMA 空头排列、Brent 未站上 90、KDJ J 值 96.5 过热、供应韧性、放量滞涨</p>
+    <p><span class="neu">中性/冲突</span>：RSI 44 中轴、%B 0.481、ADX21 弱趋势</p>
+    <p><b>综合结论：</b>技术面中性偏空、强度弱；基本面地缘溢价与库存去化偏多，两者对冲，属「回踩做多、不追高」的区间思路。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>持仓席位面板</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>前20净持仓（手）</span><b class="dimc">—</b></div>
+      <div><span>当日变化</span><b class="dimc">—</b></div>
+      <div><span>5日窗口累计</span><b class="dimc">—</b></div>
+      <div><span>连续同向</span><b>—</b></div>
+      <div><span>多头集中度 CR5</span><b>—</b></div>
+      <div><span>空头集中度 CR5</span><b>—</b></div>
+    </div>
+    <p class="dimc" style="font-size:12px;margin-top:10px">数据日期 2026-12-21｜席位数据未采集（品种清单不含 SC）｜来源：交易所总持仓（新浪日K oi 字段）</p>
+    <div class="warn">本轮 fetch_positions.py 的品种清单不含原油，故无前20会员持仓与集中度数据。以总持仓替代：32,539 手、单日 +313 手，绝对水平偏低，SC 的定价主要由外盘 Brent 与地缘事件驱动，内盘席位对价格的解释力弱于其他品种。该维度不加权。</div>
+    <p style="margin-top:12px;color:#b8c6da;font-size:13.5px"><b>席位研判：</b>本轮 fetch_positions.py 的品种清单不含原油，故无前20会员持仓与集中度数据。以总持仓替代：32,539 手、单日 +313 手，绝对水平偏低，SC 的定价主要由外盘 Brent 与地缘事件驱动，内盘席位对价格的解释力弱于其他品种。该维度不加权。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>期限结构与基差</h2>
+  <div class="card">
+    <div class="term"><div class="b"><b>597</b><i style="height:150px"></i><span>SC2701</span></div><div class="b"><b>577</b><i style="height:89px"></i><span>SC2702</span></div><div class="b"><b>571</b><i style="height:73px"></i><span>SC2703</span></div><div class="b"><b>566</b><i style="height:57px"></i><span>SC2704</span></div><div class="b"><b>560</b><i style="height:40px"></i><span>SC2705</span></div></div>
+    <p class="dimc" style="font-size:12.5px;margin-top:8px">上期能源原油 2026-12-21 收盘；Brent 89.76 美元/桶（-0.3%）、WTI 81.24 美元/桶</p>
+    <p style="color:#b8c6da;font-size:13.5px"><b>结构研判：</b>01 升水 02 达 20.1 元/桶、02 升水 05 达 16.4 元/桶，近端陡峭 backwardation，是地缘扰动下「现货紧、远月松」的典型定价。结构支持近月合约的抗跌性，但也意味着一旦地缘缓和，近月将承担最大的回落压力。</p>
+  </div>
+</div>
+
+
+
+<div class="sec"><h2>三轮多空Agent辩论</h2><div class="round"><h3>第一轮 · 立论陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>原油的多头逻辑由三件事构成。第一，供给中断风险实质化：霍尔木兹周边油轮接连遇袭，伊朗与胡塞的攻击升级，市场对供应中断的担忧重新升温，这不是预期而是正在发生的事件。第二，库存转向：美国商业原油库存六周以来首次下降，叠加得州炼厂爆炸，成品油裂解走强会拉动原油采购。第三，结构与价格：SC 01 对 05 升水 36.5 元/桶的陡峭 backwardation，说明现货比期货更紧；上周 Brent 涨 6%、WTI 涨 5%，为三周来首次周涨。技术面小时线 ADX29.4、评分 4，短线偏强。策略：568~573 回踩做多，目标 600（EMA60）/615，止损 556。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>原油的空头逻辑同样清晰。第一，价格已经证实了「上方压力」：Brent 冲击 90 美元失败，收于 89.76，Morningstar 明确指出中东出口韧性使油价在 90 下方窄幅波动——地缘溢价已经被交易了三周，而供应并没有真正中断。第二，技术面是空头排列：EMA20 579.3、EMA60 600.0 依次下压，价格在 576.7 被压在 EMA20 之下，ADX21.1 且 MDI 27.0 高于 PDI 25.6。第三，动能过热：KDJ 的 J 值 96.5，12-17 单日 +7.6% 后两日缩量回落，属典型的消息脉冲。方案：585~592 做空，止损 600，目标 560/545。</p></div></div></div><div class="round"><h3>第二轮 · 交叉驳斥</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>空头说「地缘溢价交易了三周却没断供」，但请看一下这周的增量信息：美国库存六周首降、得州炼厂爆炸、又一艘油轮在海峡以东触雷起火、伊朗外长明确表示霍尔木兹在诉求满足前不会重开。这四条里没有一条是「旧闻」，都是新增的供给端利多。空头说「EMA 空头排列」，但 EMA 是 20 日与 60 日的结果，而 12-16 到 12-17 的 7.6% 跳涨只过了 2 个交易日，均线还没来得及修复——用滞后指标否定新信息，是技术分析里最常见的错误。何况价格已站上 EMA5 与 EMA10（571），空头排列正在被修复。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头列举的四条「新增利多」，我逐条回应：美国库存单周下降是季节性炼厂开工回升的结果，不代表趋势性去库；得州炼厂爆炸影响的是成品油而非原油需求，甚至可能减少原油采购；油轮触雷是重复事件，市场已经钝化——最直接的证据是 Brent 只跌 0.3%、没有跳涨；伊朗外长的表态属于谈判筹码，历史上多次反复。而空头的证据是硬的：Brent 收在 90 下方、SC 收在 EMA20 之下、J 值 96.5 过热、放量滞涨。多头把「站上 EMA5」当作修复，但 EMA5 与 EMA10 只差 0.1 元，粘合不等于多头排列。</p></div></div></div><div class="round"><h3>第三轮 · 最终陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>我的结论是「低位做多、不追高」。理由：地缘风险是尾部事件，一旦兑现，油价单日可以涨 5%~8%，而这个尾部事件的概率在过去两周明显上升（袭击频率、海峡状态、伊朗表态）；反向看，下跌的驱动只有「供应韧性」一条，且已被定价。568~573 是 EMA10 与 12-17 缺口上沿的共振位，止损 556 只有 2%，目标 600/615 有 5%~8%，赔率 2.5 倍以上。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>我不否认地缘的尾部风险，但交易的是概率不是赔率。当前价格 576.7，上方 600 是 EMA60 与整数关，下方 538 是 12-16 低点，区间中值偏上；在 J 值 96.5 过热、放量滞涨的组合下，短线更可能先回踩 560 再决定方向。我的方案：585~592 做空，止损 600，目标 560/545，若跌破 560 则顺势看 538。如果价格先回踩 560 并缩量止跌，我会平空并考虑反手做多——这也是对多头方案的部分认同。</p></div></div></div></div>
+
+<div class="sec"><h2>总决策官裁决</h2>
+  <div class="card">
+    <table><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>裁决理由</th></tr></thead>
+    <tbody><tr><td>库存</td><td class='up'>7</td><td class='down'>4</td><td style='text-align:left'>美国商业原油库存六周首降、得州炼厂爆炸</td></tr><tr><td>仓单</td><td class='up'>5</td><td class='down'>5</td><td style='text-align:left'>仓单未采集；总持仓偏低、放量换手</td></tr><tr><td>期限结构</td><td class='up'>8</td><td class='down'>3</td><td style='text-align:left'>01 升水 05 达 36.5 元/桶，近端最紧</td></tr><tr><td>技术面</td><td class='up'>4</td><td class='down'>6</td><td style='text-align:left'>EMA 空头排列、Brent 未站上 90；小时线偏强</td></tr><tr><td>新闻基本面</td><td class='up'>7</td><td class='down'>5</td><td style='text-align:left'>霍尔木兹袭击升级 vs 供应韧性与需求淡季</td></tr><tr><td>持仓席位</td><td class='up'>5</td><td class='down'>5</td><td style='text-align:left'>无席位数据，SC 定价由外盘主导</td></tr></tbody></table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>双方最强点</h3>
+      <p><span class="up">多方最强：</span>霍尔木兹通行未恢复 + 美国库存六周首降 + 得州炼厂爆炸，供给端三条新增利多同时出现</p>
+      <p><span class="down">空方最强：</span>Brent 冲 90 失败收 89.76，供应韧性被市场验证；EMA20/60 依次下压，J 值 96.5 过热</p></div>
+    <div class="card"><h3>双方最弱点</h3>
+      <p><span class="up">多方最弱：</span>地缘溢价已交易三周而供应未真正中断，多头依赖尾部事件，胜率不确定</p>
+      <p><span class="down">空方最弱：</span>忽视了 backwardation 与库存转向的结构性支撑，做空 585~592 可能等不到入场</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>决策方案</h3>
+    <p>方向做多，1~3 个交易日窗口。入场：568~573 分批（EMA10 与 12-17 缺口上沿）；目标：T1 600（EMA60/整数关）、T2 615；止损：556（缺口下沿下方），单笔风险约 2.2%；仓位：首笔不超过计划 50%，若 Brent 站上 90 美元可补足。跌破 556 收盘则多单离场。</p></div>
+  <div class="card" style="margin-top:14px"><h3>风险提示</h3>
+    <p>最大风险是地缘缓和：若霍尔木兹复航或伊朗与美方达成协议，油价将回吐全部地缘溢价，SC 可能直接跌向 538。此外全球供应过剩的中期格局未变（机构普遍预期 2027 年累库），反弹高度受限。以 556 止损计，单笔最大亏损约 2.2%。</p></div>
+</div>
+
+<div class="ft">
+数据来源：新浪财经期货日K/小时线（行情）、iFinD 及公开资讯（现货、库存、新闻）、SHFE/CZCE/DCE/GFEX 仓单日报、akshare 席位数据（fetch_positions.py）。
+复盘与校准来自 tools/review_engine.py 的 5 日滚动判分与 confidence-factors.json；位置过滤来自 tools/trend_location.py。<br>
+本报告由 AI 多Agent辩论系统自动生成，所有数据均可追溯至上述来源；报告不构成投资建议，期货交易有杠杆风险，请自行独立决策并严格止损。
+</div>
+</div></body></html>

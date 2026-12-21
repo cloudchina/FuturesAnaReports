@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苯乙烯（EB2702）深度分析 · 多Agent辩论报告 2026-12-21</title>
+<style>
+:root{--bg:#0a0d14;--panel:#111621;--panel2:#151b28;--line:#222c3d;--txt:#dbe4f0;
+--dim:#8b9ab1;--up:#f2555a;--down:#3ecf8e;--neu:#e8b93b;--accent:#4aa3ff;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#162033433,#0a0d14 60%),var(--bg);
+color:var(--txt);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.3px}
+a{color:var(--accent);text-decoration:none}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+padding:22px 26px;border:1px solid var(--line);border-radius:16px;
+background:linear-gradient(135deg,#131a27,#0e131d)}
+.hd .nm{font-size:28px}.hd .nm small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.hd .px{font-size:30px;font-weight:800}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.kv div{background:#0d1219;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font-size:16px}
+.banner{margin-top:18px;border-radius:16px;padding:20px 24px;border:1px solid var(--line);
+background:linear-gradient(120deg,#151d2b,#101620)}
+.banner .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.dir{font-size:22px;font-weight:800;padding:6px 18px;border-radius:12px}
+.dir.u{background:rgba(242,85,90,.15);color:var(--up);border:1px solid rgba(242,85,90,.4)}
+.dir.d{background:rgba(62,207,142,.13);color:var(--down);border:1px solid rgba(62,207,142,.4)}
+.dir.n{background:rgba(232,185,59,.13);color:var(--neu);border:1px solid rgba(232,185,59,.4)}
+.big{font-size:26px;font-weight:800}
+.sec{margin-top:26px}
+.sec>h2{font-size:17px;padding-left:12px;border-left:3px solid var(--accent);margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{font-size:14px;color:#c9d6e8;margin-bottom:8px;display:flex;justify-content:space-between}
+.card h3 em{font-style:normal;font-size:11px;color:var(--dim)}
+.card p{margin:6px 0;color:#b8c6da;font-size:13.5px}
+.card ul{margin:6px 0 0;padding-left:18px;color:#b8c6da;font-size:13.5px}
+.card li{margin:3px 0}
+.bar{height:6px;border-radius:99px;background:#1b2330;margin:8px 0 4px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .l{background:linear-gradient(90deg,#f2555a,#ff8a8d)}
+.bar .s{background:linear-gradient(90deg,#3ecf8e,#7ce8b7)}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}.dimc{color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #1b2431;text-align:right}
+th{color:var(--dim);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:none}
+.term{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:10px;padding:0 4px}
+.term .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.term .b i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4aa3ff,#1f4f80)}
+.term .b b{font-size:12px;color:#cddcf0}.term .b span{font-size:11px;color:var(--dim)}
+.debate{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.debate>div{border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:#0f141d}
+.debate .bull{border-left:3px solid var(--up)}.debate .bear{border-left:3px solid var(--down)}
+.debate h4{font-size:13px;margin-bottom:6px}
+.debate p{font-size:13px;color:#b8c6da;margin:5px 0}
+.round{margin-top:18px}.round>h3{font-size:14px;color:#c9d6e8}
+.sc{display:flex;gap:6px}
+.sc i{width:11px;height:11px;border-radius:3px;background:#1e2836;display:block}
+.sc i.on{background:var(--up)}.sc i.on2{background:var(--down)}
+.warn{border-left:3px solid var(--gold);background:rgba(217,164,65,.08);padding:12px 16px;border-radius:10px;font-size:13px;color:#dcc79a}
+.pass{border-left:3px solid var(--down);background:rgba(62,207,142,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.fail{border-left:3px solid var(--up);background:rgba(242,85,90,.07);padding:12px 16px;border-radius:10px;font-size:13px}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6f7d92;font-size:12px;line-height:1.9}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--dim)}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1 class="nm">苯乙烯 <small>EB2702 · 大商所 DCE · 主力合约</small></h1>
+    <div style="margin-top:10px"><span class="chip">报告日期 2026-12-21</span>
+    <span class="chip">数据源 iFinD/新浪日K · 交易所仓单 · akshare席位</span>
+    
+    <span class="chip">置信度 43% < 60%，已由关联品种 FU 替换呈现</span></div>
+  </div>
+  <div style="text-align:right">
+    <div class="px down">8,840.0</div>
+    <div class="down">-0.58%</div>
+  </div>
+</div>
+
+<div class="kv">
+  <div><span>持仓量（手）</span><b>297,561</b></div>
+  <div><span>持仓变化</span><b class="up">+28,823</b></div>
+  <div><span>成交量（手）</span><b>504,225</b></div>
+  <div><span>量比（/MA20）</span><b>2.26×</b></div>
+  <div><span>ATR14</span><b>257.6（2.91%）</b></div>
+  <div><span>近5日涨跌</span><b class="up">+7.26%</b></div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir u">多</div>
+    <div><span class="dimc" style="font-size:12px">方向胜率评估</span><div class="big">多方 55% / 空方 45%</div></div>
+    <div><span class="dimc" style="font-size:12px">校准后置信度</span><div class="big u">43%</div></div>
+    <div><span class="dimc" style="font-size:12px">触发窗口</span><div class="big">1~3 个交易日</div></div>
+    <div><span class="dimc" style="font-size:12px">入场区间</span><div class="big">8700~8800</div></div>
+    <div><span class="dimc" style="font-size:12px">目标位 T1 / T2</span><div class="big">9006 / 9200</div></div>
+    <div><span class="dimc" style="font-size:12px">止损</span><div class="big">8560</div></div>
+  </div>
+  <p style="margin:14px 0 0;color:#c3d1e4;font-size:14px">江苏港口库存仅 2.51 万吨（12-14，-17.97%）、现货对 01 升水 810~840 元，低库存 + 深 backwardation 是核心多头逻辑；MACD 零轴上方红柱 132、ADX19.1 且 PDI29.4 领先、5 日涨 7.26%。但主力换月至 02、单日增仓 2.88 万手（换月效应），%B 0.88 贴近上轨，12-18 与 12-21 连续两日冲高回落。策略为回踩 8,700~8,800 做多，目标 9,006/9,200，跌破 8,560 离场。</p>
+</div>
+
+<div class="sec"><h2>置信度评估与校准</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>基础置信度</span><b>62%</b></div>
+      <div><span>档位系数</span><b>×0.7</b></div>
+      <div><span>校准后</span><b class="u">43%</b></div>
+      <div><span>预期触发窗口</span><b>1~3 个交易日</b></div>
+    </div>
+    <p class="dimc" style="font-size:12.5px;margin-top:10px">系数来源：confidence-factors.json：按基础置信度所在档位取系数（>=70 → ×0.9；60-69 → ×0.7；50-59 → ×1.0 样本不足不调整；<50 → ×1.0 样本不足不调整），整体口径系数 ×0.91；本报告基础置信度落在 60-69 档，该档近5日实际触发率仅 44.4%，系数 0.7</p>
+    <p style="font-size:13px;color:#b8c6da">基础置信度 62%：低库存与深 backwardation 是强逻辑，但持仓数据受 EB2701→EB2702 换月污染（5 日 +28,735 手主要来自换月），且 1 月检修损失减少、海外装置重启将压制估值。62×0.7=43.4→43%，触发窗口 1~3 个交易日。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>近5日复盘上下文（review-5d.txt · 确定性引擎判分）</h2>
+  <div class="card"><p style="color:#b8c6da">近5日有效样本 2 条、方向命中 1 条（50%），当前连续错误 0 次：12-14 空 68% 止损失败、12-15 多 44% 止盈成功、12-17 多 76% 未决（2/3，区间 -1.4%）。该品种近期波动剧烈，方向切换频繁，故基础置信度不高。</p></div>
+</div>
+
+<div class="sec"><h2>六维数据全景</h2><div class="grid g6"><div class="card"><h3>① 库存<em>极低</em></h3>
+        <div class="pill">多 9/10 · 空 2/10</div><div class="bar"><i class="l" style="width:90%"></i><i class="s" style="width:20%"></i></div>
+        <ul><li>江苏苯乙烯港口样本库存 2.51 万吨（12-14），较上期 -0.55 万吨（-17.97%）</li><li>商品量库存 2.1 万吨，周环比 +0.65 万吨；绝对水平处历史低位</li><li>仓单 200 手（12-21，EM 代理口径），环比 +0</li><li>低库存是 12 月以来上涨的核心驱动</li></ul></div><div class="card"><h3>② 仓单<em>低位</em></h3>
+        <div class="pill">多 7/10 · 空 3/10</div><div class="bar"><i class="l" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+        <ul><li>仓单 200 手（EM 口径，非严格仓单）</li><li>总持仓 297,561 手，单日 +28,823 手；5 日 +79.1%（含换月因素）</li><li>成交量 504,225 手（2.26×MA20），放量</li><li>主力由 EB2701 切换至 EB2702，持仓数据可比性下降</li></ul></div><div class="card"><h3>③ 期限结构<em>深 back</em></h3>
+        <div class="pill">多 8/10 · 空 3/10</div><div class="bar"><i class="l" style="width:80%"></i><i class="s" style="width:30%"></i></div>
+        <ul><li>EB2701 8,919 / EB2702 8,840 / EB2703 8,769 / EB2705 8,589</li><li>近强远弱，01 对 05 升水 330 元</li><li>现货华东 9,160~9,250（12-14），对 01 升水 810~840 元</li><li>期货对现货贴水约 400~500 元，基差保护多头</li></ul></div><div class="card"><h3>④ 技术面<em>上轨滞涨</em></h3>
+        <div class="pill">多 6/10 · 空 5/10</div><div class="bar"><i class="l" style="width:60%"></i><i class="s" style="width:50%"></i></div>
+        <ul><li>EMA5 8,729 > EMA10 8,637 > EMA20 8,598，但 EMA60 8,664 穿插其间，均线交织</li><li>MACD 零轴上方红柱 132.3（前值 121.0），DIF 5.1 > DEA -61.0</li><li>RSI14 57.6（自 62.6 回落）、KDJ 71.5/60.8/92.9、%B 0.88</li><li>ADX 19.1（<20 无趋势）、PDI 29.4 对 MDI 19.6</li></ul></div><div class="card"><h3>⑤ 新闻基本面<em>供给回升</em></h3>
+        <div class="pill">多 5/10 · 空 6/10</div><div class="bar"><i class="l" style="width:50%"></i><i class="s" style="width:60%"></i></div>
+        <ul><li>广东石化 80 万吨装置停车检修、连云港石化 50 万吨装置重启，开工下降</li><li>1 月检修损失量预计环比减少，中长期产量中枢趋于上移（中信期货）</li><li>11 月出口成交 6 万吨（10 月超 9 万吨），海外装置重启可能进一步减少出口</li><li>下游三 S 需求总体偏弱，PS/ABS 开工处底部区域</li></ul></div><div class="card"><h3>⑥ 持仓席位<em>换月失真</em></h3>
+        <div class="pill">多 6/10 · 空 4/10</div><div class="bar"><i class="l" style="width:60%"></i><i class="s" style="width:40%"></i></div>
+        <ul><li>前20净多 +18,953 手，当日 -2,234；5 日 +28,735（换月）</li><li>多头集中度 75.1%、空头 68.7%</li><li>东证多 +5,914、高盛多 +3,856、华泰多 +2,076；国君空 +1,751、申万空 +1,942</li><li>换月标记已由 position_trend 识别，5 日累计不可直接比较</li></ul></div></div></div>
+
+<div class="sec"><h2>技术面深度面板</h2>
+  <div class="grid g2">
+    <div class="card"><h3>① 趋势类指标</h3><ul><li>EMA5 8,729 > EMA10 8,637 > EMA20 8,598，短期多头；EMA60 8,664 位于其间，中期方向不明</li><li>MACD 零轴上方红柱 132.3，多头动能强</li><li>布林带上轨 8,946、中轨 8,505，%B 0.88 贴近上轨</li><li>ADX 19.1 < 20 无趋势，PDI 29.4 领先 MDI 19.6</li></ul></div>
+    <div class="card"><h3>② 震荡类指标</h3><ul><li>RSI14 57.6，自 62.6 回落，中性偏强</li><li>KDJ 71.5/60.8/92.9，J 值 92.9 进入超买</li><li>威廉指标偏强区</li><li>小时线 %B 0.67、ADX34.8、评分 4，小时级别强</li></ul></div>
+    <div class="card"><h3>③ 量能分析</h3><ul><li>成交量 504,225 手，量比 2.26</li><li>持仓 297,561 手，单日 +28,823 手（换月为主）</li><li>增仓上行 → 但需扣除换月因素</li><li>12-17 放量 477K 涨 5.3%，12-18、12-21 连续放量但收盘回落，高位换手</li></ul></div>
+    <div class="card"><h3>④ 形态与关键价位</h3><ul><li>12-14 低点 8,242 → 12-17 高点 8,860 → 12-18 高点 9,006 → 12-21 收 8,840</li><li>形态为上升通道内的高位双针（9,006 与 8,995 两次冲高失败）</li><li>第一支撑 8,637（EMA10）/ 第二支撑 8,598（EMA20）/ 强支撑 8,505（布林中轨）</li><li>第一压力 9,006（12-18 高点）/ 第二压力 9,200（整数关）/ 强压力 9,400（前期密集区）</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>多指标共振</h3>
+    <p><span class="up">多头信号（5个）</span>：港口库存 2.51 万吨极低、深 backwardation、现货升水 810 元、MACD 零轴上红柱 132、小时线强</p>
+    <p><span class="down">空头信号（3个）</span>：1 月检修损失减少、海外装置重启压缩出口、%B 0.88/KDJ J 值 92.9 超买、双针顶部、换月失真</p>
+    <p><span class="neu">中性/冲突</span>：ADX19.1 无趋势、EMA60 交织、仓单口径非严格</p>
+    <p><b>综合结论：</b>技术面偏多、强度中偏弱；低库存是硬支撑，但高位双针与供给回升预期使上方空间受限，属回踩做多而非突破追多。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>持仓席位面板</h2>
+  <div class="card">
+    <div class="kv">
+      <div><span>前20净持仓（手）</span><b class="up">+18,953</b></div>
+      <div><span>当日变化</span><b class="down">-2,234</b></div>
+      <div><span>5日窗口累计</span><b class="up">+28,735</b></div>
+      <div><span>连续同向</span><b>1 日净多减少（换月口径）</b></div>
+      <div><span>多头集中度 CR5</span><b>75.1</b></div>
+      <div><span>空头集中度 CR5</span><b>68.7</b></div>
+    </div>
+    <p class="dimc" style="font-size:12px;margin-top:10px">数据日期 2026-12-21｜净多增仓（换月，5 日累计含移仓因素）｜来源：fetch_positions.py（akshare 会员持仓）</p>
+    <table><thead><tr><th>#</th><th>多头席位</th><th>多单</th><th>增减</th>
+        <th>空头席位</th><th>空单</th><th>增减</th></tr></thead><tbody><tr><td>1</td><td>国泰君安</td><td>31,185</td><td class="up">+572</td><td>国泰君安</td><td>38,021</td><td class="up">+1,751</td></tr><tr><td>2</td><td>中信期货</td><td>30,926</td><td class="down">-215</td><td>申银万国</td><td>20,030</td><td class="up">+1,942</td></tr><tr><td>3</td><td>东证期货</td><td>30,069</td><td class="up">+5,914</td><td>中信期货</td><td>18,405</td><td class="up">+1,560</td></tr><tr><td>4</td><td>高盛期货</td><td>25,991</td><td class="up">+3,856</td><td>华泰期货</td><td>17,147</td><td class="up">+2,752</td></tr><tr><td>5</td><td>华泰期货</td><td>18,024</td><td class="up">+2,076</td><td>中信建投</td><td>15,349</td><td class="up">+1,433</td></tr></tbody></table>
+    <p style="margin-top:12px;color:#b8c6da;font-size:13.5px"><b>席位研判：</b>前20净多 1.90 万手，但 5 日 +28,735 手主要来自 EB2701→EB2702 的换月移仓，不可与真实增仓混同，position-trend 已标记 contract_changed=true。剔除换月后，当日净多实际减少 2,234 手。多头端东证 +5,914、高盛 +3,856、华泰 +2,076 积极，空头端国君 +1,751、申万 +1,942、华泰 +2,752 同样积极——多空双方在同一价位激烈换手，属高位分歧而非一致看多。</p>
+  </div>
+</div>
+
+<div class="sec"><h2>期限结构与基差</h2>
+  <div class="card">
+    <div class="term"><div class="b"><b>8,919</b><i style="height:150px"></i><span>EB2701</span></div><div class="b"><b>8,840</b><i style="height:124px"></i><span>EB2702</span></div><div class="b"><b>8,769</b><i style="height:100px"></i><span>EB2703</span></div><div class="b"><b>8,589</b><i style="height:40px"></i><span>EB2705</span></div></div>
+    <p class="dimc" style="font-size:12.5px;margin-top:8px">大商所苯乙烯 2026-12-21 收盘；华东现货 9,160~9,250 元/吨（12-14，对 01 升水 810~840）</p>
+    <p style="color:#b8c6da;font-size:13.5px"><b>结构研判：</b>01 升水 05 达 330 元的陡峭 backwardation，与港口 2.51 万吨的极低库存互为因果，是 12 月上涨的结构基础。但 1 月检修损失减少、海外装置重启将削弱近端紧张，structure 的持续性取决于港口能否继续维持 3 万吨以下的低位。</p>
+  </div>
+</div>
+
+
+
+<div class="sec"><h2>三轮多空Agent辩论</h2><div class="round"><h3>第一轮 · 立论陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>苯乙烯的多头逻辑是「低库存 + 深基差 + 强动能」。库存：江苏港口仅 2.51 万吨，商品量 2.1 万吨，绝对水平处历史低位，12-14 当周还去库 17.97%。基差：华东现货 9,160~9,250，对 01 升水 810~840 元，期货深度贴水现货，向下有基差保护。结构：01-02-03-05 依次为 8,919/8,840/8,769/8,589，陡峭 backwardation，近端紧张一目了然。技术面：MACD 零轴上方红柱 132、ADX19.1 且 PDI29.4 领先、小时线 ADX34.8 评分 4，5 日涨 7.26%。持仓：多头端东证 +5,914、高盛 +3,856 积极加仓。策略：8,700~8,800 回踩做多，目标 9,006/9,200，止损 8,560。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>苯乙烯的空头逻辑是「供给回归 + 高位滞涨」。供给：广东石化 80 万吨检修是短期扰动，但连云港 50 万吨已重启，中信期货明确指出「1 月检修损失量预计环比减少，中长期产量中枢趋于上移」；海外装置（新加坡）重启、美国乙苯调油结束转产苯乙烯出口，将压缩中国出口——11 月出口已从 9 万吨降至 6 万吨。需求：三 S 整体偏弱，PS/ABS 开工处底部，EPS 在北方天气转冷下走弱。技术面：12-18 冲高 9,006、12-21 冲高 8,995 两次失败，形成双针顶；%B 0.88、KDJ 的 J 值 92.9 处于超买；日线 ADX19.1 意味着没有趋势，高位震荡最容易被证伪。方案：8,950~9,000 做空，止损 9,100，目标 8,600/8,400。</p></div></div></div><div class="round"><h3>第二轮 · 交叉驳斥</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>空头把「供给回归」挂在嘴边，但请看现实：港口库存 2.51 万吨，商品量 2.1 万吨，这种库存水平下任何装置波动都会引发挤仓，12-17 单日涨 5.3% 就是证明。空头说「1 月检修损失减少」，但 1 月也是出口装船的窗口，11 月 6 万吨出口对应的是港口低库存的持续消耗。至于「双针顶」，在上升趋势里两次冲高失败更可能是「关前蓄势」，关键看 8,637（EMA10）是否失守——目前没有。空头方案 8,950~9,000 做空，止损 9,100，风险只有 1.2%，但目标 8,400 需要跌破 EMA20 与布林中轨，在低库存背景下难度不小。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>多头说「低库存下任何波动都会挤仓」，但请注意 12-18 与 12-21 两天都是放量冲高回落（成交 487K、504K），这说明高位有大量卖盘在兑现，而不是蓄势。多头说「出口窗口」，但 11 月出口已经从 9 万吨掉到 6 万吨，海外装置重启只会让这个数字继续下降。至于「EMA10 未失守」，8,840 距 8,637 只有 2.3%，而 ATR 是 257 点（2.9%），一天就能走完——所谓的支撑非常脆弱。最关键的是持仓：当日净多减少 2,234 手，空头端国君 +1,751、申万 +1,942、华泰 +2,752 都在加，多头端东证 +5,914 是唯一的大额加仓。这是典型的高位换手，不是趋势延续。</p></div></div></div><div class="round"><h3>第三轮 · 最终陈词</h3><div class="debate">
+        <div class="bull"><h4>🐂 多头首席 · 金牛</h4><p>我的结论：回踩做多，不追高。8,700~8,800 是 EMA5（8,729）与 12-17 突破平台的重合区，止损 8,560（EMA20 下方）风险 1.6%~2.3%，目标 9,006/9,200 有 2.3%~4.7%，赔率 1.5~2 倍。核心逻辑只有一个：2.51 万吨的港口库存决定了近月合约没有下跌空间，只要这个数字不回到 4 万吨以上，任何回调都是买点。</p></div>
+        <div class="bear"><h4>🐻 空头首席 · 黑熊</h4><p>我的结论：反弹做空，不追空。8,950~9,000 是两次冲高失败的位置，止损 9,100（前高上方）风险仅 1.1%~1.7%，目标 8,600/8,400 有 4%~5.5%，赔率 2.4~3 倍。核心逻辑：1 月检修损失减少 + 出口下滑 + 三 S 需求偏弱，低库存的支撑会被供给回归逐步侵蚀，而盘面已经用两根放量长上影给出了答案。</p></div></div></div></div>
+
+<div class="sec"><h2>总决策官裁决</h2>
+  <div class="card">
+    <table><thead><tr><th>维度</th><th>多方</th><th>空方</th><th>裁决理由</th></tr></thead>
+    <tbody><tr><td>库存</td><td class='up'>9</td><td class='down'>2</td><td style='text-align:left'>江苏港口 2.51 万吨、商品量 2.1 万吨，历史低位</td></tr><tr><td>仓单</td><td class='up'>7</td><td class='down'>3</td><td style='text-align:left'>仓单 200 手低位；持仓含换月因素，可比性下降</td></tr><tr><td>期限结构</td><td class='up'>8</td><td class='down'>3</td><td style='text-align:left'>01 升水 05 达 330 元，现货对 01 升水 810~840 元</td></tr><tr><td>技术面</td><td class='up'>6</td><td class='down'>5</td><td style='text-align:left'>MACD 强但 %B0.88、J 值 92.9 超买，双针顶；ADX19.1 无趋势</td></tr><tr><td>新闻基本面</td><td class='up'>5</td><td class='down'>6</td><td style='text-align:left'>1 月检修损失减少、海外装置重启、出口降至 6 万吨、三 S 偏弱</td></tr><tr><td>持仓席位</td><td class='up'>6</td><td class='down'>4</td><td style='text-align:left'>净多 1.90 万手但 5 日含换月；当日净多减 2,234 手</td></tr></tbody></table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>双方最强点</h3>
+      <p><span class="up">多方最强：</span>港口库存 2.51 万吨 + 现货对 01 升水 810~840 元，低库存与深基差构成近月硬支撑</p>
+      <p><span class="down">空方最强：</span>1 月检修损失减少 + 海外装置重启 + 11 月出口降至 6 万吨，供给回归路径清晰</p></div>
+    <div class="card"><h3>双方最弱点</h3>
+      <p><span class="up">多方最弱：</span>换月导致持仓数据失真，5 日 +28,735 手不能作为多头证据；%B0.88 与双针顶显示位置不佳</p>
+      <p><span class="down">空方最弱：</span>在 2.51 万吨的极低库存下做空近月，挤仓风险高；且 8,950~9,000 的入场位可能等不到</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>决策方案</h3>
+    <p>方向做多，1~3 个交易日窗口。入场：8,700~8,800 分两批（EMA5 与 12-17 平台）；目标：T1 9,006（前高）、T2 9,200；止损：8,560（EMA20 下方），单笔风险约 1.7%；仓位：首笔不超过计划 50%，放量突破 9,006 后补足。跌破 8,560 收盘则离场。</p></div>
+  <div class="card" style="margin-top:14px"><h3>风险提示</h3>
+    <p>最大风险是供给回归快于预期：若 1 月检修装置集中重启、且海外货源回流，港口库存可能从 2.51 万吨快速回升至 4 万吨以上，低库存逻辑瞬间瓦解，价格可能直接跌破 8,505（布林中轨）并测试 8,242（12-14 低点）。此外换月期间的持仓数据失真使资金面判断可靠性下降。以 8,560 止损计，单笔最大亏损约 1.7%。</p></div>
+</div>
+
+<div class="ft">
+数据来源：新浪财经期货日K/小时线（行情）、iFinD 及公开资讯（现货、库存、新闻）、SHFE/CZCE/DCE/GFEX 仓单日报、akshare 席位数据（fetch_positions.py）。
+复盘与校准来自 tools/review_engine.py 的 5 日滚动判分与 confidence-factors.json；位置过滤来自 tools/trend_location.py。<br>
+本报告由 AI 多Agent辩论系统自动生成，所有数据均可追溯至上述来源；报告不构成投资建议，期货交易有杠杆风险，请自行独立决策并严格止损。
+</div>
+</div></body></html>
