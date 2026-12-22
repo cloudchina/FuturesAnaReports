@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>原油（SC2702）深度分析 · 多Agent辩论报告 2026-12-22</title>
+<style>
+:root{--bg:#0a0d14;--panel:#111621;--panel2:#151b28;--line:#222c3d;--txt:#dbe4f0;
+--dim:#8b9ab1;--up:#f2555a;--down:#3ecf8e;--neu:#e8b93b;--accent:#4aa3ff;--gold:#d9a441}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#16203344,#0a0d14 60%),var(--bg);
+color:var(--txt);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 70px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:.3px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#131a27,#0e131d)}
+.hd .nm{font-size:28px}.hd .nm small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
+.px{font-size:30px;font-weight:800}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--dim);margin-right:6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:14px}
+.kv div{background:#0d1219;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.kv span{display:block;font-size:11px;color:var(--dim)}.kv b{font-size:16px}
+.banner{margin-top:18px;border-radius:16px;padding:20px 24px;border:1px solid var(--line);background:linear-gradient(120deg,#151d2b,#101620)}
+.banner .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.dir{font-size:22px;font-weight:800;padding:6px 18px;border-radius:12px}
+.dir.u{background:rgba(242,85,90,.15);color:var(--up);border:1px solid rgba(242,85,90,.4)}
+.dir.d{background:rgba(62,207,142,.13);color:var(--down);border:1px solid rgba(62,207,142,.4)}
+.dir.n{background:rgba(232,185,59,.13);color:var(--neu);border:1px solid rgba(232,185,59,.4)}
+.big{font-size:26px;font-weight:800}
+.sec{margin-top:26px}
+.sec>h2{font-size:17px;padding-left:12px;border-left:3px solid var(--accent);margin-bottom:14px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h4{font-size:14px;color:var(--accent);margin-bottom:8px;display:flex;justify-content:space-between}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--txt);font-size:13.5px}
+.card li{margin:3px 0}
+.muted{color:var(--dim);font-size:12.5px}
+.bar{height:6px;border-radius:6px;background:#1b2331;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3ecf8e,#4aa3ff)}
+.bar.neg i{background:linear-gradient(90deg,#f2555a,#e8b93b)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--dim);font-weight:600;font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.neu{color:var(--neu)}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;border:1px solid var(--line)}
+.tag.b{color:var(--up);border-color:rgba(242,85,90,.35);background:rgba(242,85,90,.1)}
+.tag.s{color:var(--down);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.1)}
+.round{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:760px){.round{grid-template-columns:1fr}}
+.bull{border-top:3px solid var(--up)}.bear{border-top:3px solid var(--down)}
+.bull h4{color:var(--up)}.bear h4{color:var(--down)}
+.speech{font-size:13.5px;line-height:1.85;color:#cbd6e6}
+.term{display:flex;gap:14px;align-items:flex-end;height:150px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.term .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.term .b i{display:block;width:70%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#4aa3ff,#2b5f8f)}
+.term .b span{font-size:11.5px;color:var(--dim)}
+.decision td:first-child{width:110px;color:var(--dim)}
+.foot{margin-top:30px;padding:16px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:12.5px}
+.pill{font-family:ui-monospace,Menlo,monospace}
+</style></head><body><div class="wrap">
+
+<div class="hd">
+<div>
+<div class="nm">原油 <small>SC2702 · 上期能源 INE</small></div>
+<div style="margin-top:8px">
+<span class="chip">报告日期 2026-12-22</span>
+<span class="chip">行情：新浪财经期货日K</span>
+<span class="chip">持仓：akshare 前20会员</span>
+<span class="chip">基本面：iFinD 资讯</span>
+</div>
+<div class="kv">
+<div><span>收盘价</span><b>582.80</b></div>
+<div><span>日涨跌</span><b class="up">+1.06%</b></div>
+<div><span>持仓量</span><b>30,825</b></div>
+<div><span>持仓变化</span><b class="down">-1,714</b></div>
+<div><span>成交量</span><b>76,674</b></div>
+<div><span>量比(20日)</span><b>1.4×</b></div>
+</div>
+</div>
+<div style="text-align:right">
+<div class="muted">裁决方向</div>
+<div class="dir n" style="margin-top:6px">中性</div>
+<div class="muted" style="margin-top:8px">校准后置信度 50%</div>
+</div>
+</div>
+
+<div class="banner">
+<div class="row">
+<div class="dir n">中性</div>
+<div><div class="muted">胜率评估</div><div class="big">多方 50% / 空方 50%</div></div>
+<div><div class="muted">校准后置信度</div><div class="big">50%</div></div>
+<div><div class="muted">触发窗口</div><div class="big">1~3 个交易日</div></div>
+<div><div class="muted">入场区间</div><div class="big">观望（无入场区间）</div></div>
+<div><div class="muted">目标 / 止损</div><div class="big">— · — / —</div></div>
+</div>
+<p class="muted" style="margin:12px 0 0">置信度构成：基础 50% × 档位系数 ×1.0（基础置信度落在 50-59 档，样本不足，系数 1.0）= 50%
+（tools/review_engine.py → confidence-factors.json，裁剪区间 10%~95%）</p>
+</div>
+
+<div class="sec"><h2>一、六维数据全景</h2><div class="grid g3"><div class="card"><h4><span>① 库存</span><span class="up">+1</span></h4><div class="bar"><i style="width:10.0%"></i></div><ul><li>全球可观测石油库存累计去化 4.4 亿桶（同花顺财经，12-21），去库提供底部支撑。</li><li>EIA 测算 2027 上半年全球库存累积压力可达 350 万桶/日，远端过剩压力显著。</li><li>近端去库与远端累库并存，库存维度对短期方向无明确指向。</li></ul></div><div class="card"><h4><span>② 仓单</span><span class="neu">0</span></h4><div class="bar"><i style="width:0.0%"></i></div><ul><li>上期能源原油仓单未纳入本次采集清单，未取得当日数据（标注为未采集）。</li><li>总持仓 30,825 手（-1,714），5 日 -8.42%，成交 76,674 手（量比 1.40×）。</li><li>持仓规模持续下降，资金参与度降低，波动更多由事件驱动。</li></ul></div><div class="card"><h4><span>③ 期限结构</span><span class="up">+1</span></h4><div class="bar"><i style="width:10.0%"></i></div><ul><li>SC2702 收 582.8 元/桶，FU-SC 价差 -615.37 元/吨（南华期货，12-22）。</li><li>近端供应风险与远端宽松并存的结构，月差方向不明。</li><li>无可靠近远月 SC 合约数据用于构建完整曲线，本维度权重下调。</li></ul></div><div class="card"><h4><span>④ 技术面</span><span class="neu">0</span></h4><div class="bar"><i style="width:0.0%"></i></div><ul><li>EMA5 575.01 / EMA10 573.28 / EMA20 579.66 / EMA60 598.51，混合排列、无趋势。</li><li>MACD 零轴下金叉红柱 6.41；ADX 19.9，MDI 26.6 略高；RSI 49.1、J 值 105.2。</li><li>%B 0.545 位于中轨，20 日区间 525.7~621.9，价格在中枢。</li></ul></div><div class="card"><h4><span>⑤ 新闻基本面</span><span class="neu">0</span></h4><div class="bar"><i style="width:0.0%"></i></div><ul><li>OPEC、EIA、IEA 一致预期 2027 年全球原油需求增量约 200~220 万桶/日（同花顺财经，12-16）。</li><li>美伊冲突带来历史级别波动，年底地缘溢价大幅回吐；2027 上半年呈供需两弱（同花顺财经，12-21）。</li><li>12-22 早评：近端供应风险与远端宽松并存，油价宽幅震荡（新浪财经）。</li></ul></div><div class="card"><h4><span>⑥ 持仓席位</span><span class="down">-1</span></h4><div class="bar neg"><i style="width:10.0%"></i></div><ul><li>前20席位数据未采集（SC 不在 fetch_positions 品种清单），以总持仓替代：30,825 手，当日 -1,714 手。</li><li>5 日持仓 -8.42%，资金持续流出，缺乏趋势性仓位。</li><li>席位明细缺失，本维度不参与方向判断。</li></ul></div></div></div>
+
+<div class="sec"><h2>二、技术面深度面板</h2><div class="grid g2"><div class="card"><h4>趋势指标</h4><ul><li>EMA5 575.01 / EMA10 573.28 / EMA20 579.66 / EMA60 598.51，均线混合，方向不明。</li><li>MACD：DIF -10.86、DEA -14.07，零轴下金叉，红柱 6.41。</li><li>布林带：上轨 618.77 / 中轨 579.21 / 下轨 539.66，%B 0.545。</li></ul></div><div class="card"><h4>震荡指标</h4><ul><li>RSI14 49.1（5 日前 35.0），回到中轴，多空均衡。</li><li>KDJ：K 71.0 / D 54.0 / J 105.2，J 值超买，短线有回抽。</li><li>20 日区间 525.7~621.9，振幅 18.3%。</li></ul></div><div class="card"><h4>量能指标</h4><ul><li>成交量 76,674 手，量比 1.40×；持仓 30,825 手（-1,714）。</li><li>减仓反弹，多头缺乏增量资金；12-17 单日 +7.52% 的地缘脉冲未能延续。</li><li>5 日持仓 -8.42%，资金持续撤离。</li></ul></div><div class="card"><h4>形态分析</h4><ul><li>12-17 跳涨 7.52% 至 579.3，此后三日在 576.7~582.8 高位窄幅整理，形成旗形。</li><li>上方 621.9 为 20 日高，下方 525.7 为 20 日低，形态未选择方向。</li><li>关键：突破 600 则看 622；跌破 566 则回补 12-17 缺口至 538。</li></ul></div></div>
+<div class="card" style="margin-top:14px"><h4>技术面综合研判</h4><div class="speech">价格 582.8 位于 EMA5 575.01 与 EMA10 573.28 上方，但 EMA20 579.66、EMA60 598.51 仍在上方，均线系统为混合状态，无明确趋势。MACD 零轴下方金叉（DIF -10.86 / DEA -14.07），红柱 6.41 温和放大。ADX 19.9、MDI 26.6 略高于 PDI 24.7，空头残存但强度不足。RSI 49.1 正好在中轴，J 值 105.2 已超买。%B 0.545 位于中轨，20 日区间 525.7~621.9，今日 +1.06% 伴随持仓 -1,714 手、量比 1.40×，属减仓反弹。研判：宽幅震荡，多空均无优势，区间上沿 618~622 是压力、下沿 526~540 是支撑，当前位于中枢，不具备入场价值。</div></div></div>
+
+<div class="sec"><h2>三、期限结构</h2>
+<div class="card"><div class="term"><div class="b"><span class="pill">582.80</span><i style="height:28px"></i><span>SC2702</span></div></div>
+<p class="muted" style="margin-top:10px">单一合约展示：SC2702 收 582.8 元/桶。本次未取得可靠远月 SC 合约收盘价，故不构建完整期限曲线；参考 FU-SC 价差 -615.37 元/吨（南华期货 12-22）作为能源链相对强弱参照。</p></div></div>
+
+<div class="sec"><h2>四、持仓席位面板</h2>
+<div class="grid g2">
+<div class="card"><h4>前20会员净持仓</h4>
+<table><tr><th>项目</th><th class="num">数值</th><th class="num">变化</th></tr>
+<tr><td>净持仓（多−空）</td><td class="num">+0</td><td class="num">-1,714</td></tr>
+<tr><td>5日窗口净持仓变化</td><td class="num">—</td><td class="num">-2,600</td></tr>
+<tr><td>多头集中度</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>空头集中度</td><td class="num">—</td><td class="num">—</td></tr>
+</table>
+<p class="muted" style="margin-top:10px">SC 不在 fetch_positions 采集清单，前20会员净持仓未取得；“净持仓”沿用总持仓变化替代，仅作资金流向参考。</p></div>
+<div class="card"><h4>多头前5席位</h4><table><thead><tr><th>#</th><th>席位（多单前5）</th><th class="num">持仓</th><th class="num">增减</th></tr></thead><tbody><tr><td>1</td><td>未采集</td><td class="num">0</td><td class="num neu">+0</td></tr></tbody></table>
+<div style="height:12px"></div><h4>空头前5席位</h4><table><thead><tr><th>#</th><th>席位（空单前5）</th><th class="num">持仓</th><th class="num">增减</th></tr></thead><tbody><tr><td>1</td><td>未采集</td><td class="num">0</td><td class="num neu">+0</td></tr></tbody></table></div>
+</div>
+<div class="grid g2" style="margin-top:14px"></div></div>
+
+<div class="sec"><h2>五、三轮多空辩论</h2><div class="round"><div class="card bull"><h4>🐂 多头首席 · 第一轮 · 立论陈词</h4><div class="speech">原油的多头逻辑在地缘与去库：美伊冲突带来的供应风险尚未消除，霍尔木兹通航缓慢直接影响伊朗出口；全球可观测石油库存累计去化 4.4 亿桶，近端并不宽松。技术面 12-17 单日 +7.52% 的跳涨是典型的事件驱动，此后三日价格在 576.7~582.8 高位横盘不回落，说明买盘承接良好；MACD 零轴下金叉、红柱连续放大，%B 0.545 位于中轨上方，距 20 日高 621.9 还有 6.7% 空间。建议 570~576 做多，目标 600/620，止损 556。</div></div><div class="card bear"><h4>🐻 空头首席 · 第一轮 · 立论陈词</h4><div class="speech">原油的远端过剩是三大机构的一致预期：OPEC、EIA、IEA 均预计 2027 年需求增量仅 200~220 万桶/日，而 EIA 测算 2027 上半年累库压力达 350 万桶/日，页岩油完全成本对应布伦特 71 美元，价格中枢将下移至 65~80 美元。地缘溢价正在回吐，这是 12-21 报告的核心判断。技术面 ADX 19.9 且 MDI 26.6 高于 PDI 24.7，均线混合无趋势，J 值 105.2 超买，今日 +1.06% 却是减仓 1,714 手，属事件脉冲后的衰竭。建议 590~596 试空，目标 560/540，止损 606。</div></div></div><div class="round"><div class="card bull"><h4>🐂 多头首席 · 第二轮 · 交叉驳斥</h4><div class="speech">空头把 2027 年的年度平衡表拿来指导 1~3 个交易日的交易，时间尺度完全不匹配。近端的现实是：霍尔木兹通航缓慢、伊朗出口受限、全球库存去化 4.4 亿桶，这些是本周就在发生的事。技术面 12-17 跳涨后三日不回落，在高位横盘本身就是强势特征，J 值超买可以用横盘消化而不是下跌。我的 570~576 入场距现价仅 7~13 点，止损 556 风险可控。</div></div><div class="card bear"><h4>🐻 空头首席 · 第二轮 · 交叉驳斥</h4><div class="speech">多头的“高位横盘”换个说法就是滞涨：三日振幅只有 1%，量能从 12.9 万手降到 7.7 万手，持仓减 1,714 手，买盘在 583 上方明显不足。而 621.9 的 20 日高点是 12 月初地缘最紧张时打出的，如今溢价已回吐，同一位置的压力只会更重。至于库存去化 4.4 亿桶，那是过去一年的累计数字，不是本周的边际变化。空头在 590~596 入场的赔率优于多头在 570~576 追高。</div></div></div><div class="round"><div class="card bull"><h4>🐂 多头首席 · 第三轮 · 最终陈词</h4><div class="speech">我的核心是近端供应风险不可控：霍尔木兹通航缓慢不是价格能解决的地缘问题，一旦出现新的袭击事件，油价可以在一天内跳涨 5% 以上，12-17 的 +7.52% 就是先例。做多原油本质是在买一个尾部期权，而 570~576 的入场与 556 的止损给出了明确的赔率边界。目标先看 600，再看 620。</div></div><div class="card bear"><h4>🐻 空头首席 · 第三轮 · 最终陈词</h4><div class="speech">我的核心是溢价回吐未完：地缘最紧张时的高点是 621.9，如今事件未升级而价格已回到 583，说明市场在给风险打折。三大机构对 2027 年的过剩判断一致，页岩油 71 美元的成本线意味着 80 美元以上不可持续。技术面 J 值 105.2 与量能萎缩同时出现，我选择 590~596 做空，目标 560/540，止损 606。</div></div></div></div>
+
+<div class="sec"><h2>六、总决策官裁决</h2>
+<div class="grid g2">
+<div class="card"><h4>六维多空评分表</h4>
+<table><thead><tr><th>维度</th><th class="num">评分</th><th>依据</th></tr></thead><tbody><tr><td>库存</td><td class="num up">+1</td><td>近端去化 4.4 亿桶 vs 2027H1 累库 350 万桶/日</td></tr><tr><td>仓单</td><td class="num neu">+0</td><td>仓单未采集，持仓 5 日 -8.42%</td></tr><tr><td>期限结构</td><td class="num up">+1</td><td>FU-SC -615 元，月差方向不明</td></tr><tr><td>技术面</td><td class="num neu">+0</td><td>均线混合、ADX 19.9，%B 0.545 位于中枢</td></tr><tr><td>新闻基本面</td><td class="num neu">+0</td><td>地缘溢价回吐与远端过剩并存，机构判断宽幅震荡</td></tr><tr><td>持仓席位</td><td class="num down">-1</td><td>席位未采集，总持仓持续下降</td></tr></tbody></table>
+<p class="muted" style="margin-top:10px">综合结论：<b>中性</b></p></div>
+<div class="card"><h4>决策方案</h4>
+<table class="decision">
+<tr><td>方向</td><td><b>中性</b>（宽幅震荡，观望）</td></tr>
+<tr><td>入场</td><td>观望（无入场区间）</td></tr>
+<tr><td>目标1 / 目标2</td><td>— / —</td></tr>
+<tr><td>止损</td><td>—</td></tr>
+<tr><td>窗口</td><td>1~3 个交易日</td></tr>
+<tr><td>置信度</td><td>50%（基础 50% × ×1.0）</td></tr>
+<tr><td>仓位建议</td><td>不建仓；若必须参与，以 560~620 区间高抛低吸、单边仓位 ≤5%</td></tr>
+</table>
+<p class="muted" style="margin-top:10px">最强论点：近端地缘供应风险不可控，12-17 +7.52% 的跳涨证明尾部风险真实存在。<br>
+最弱环节：三大机构一致预期 2027 年过剩，且价格已在 583 位置滞涨、量能萎缩，缺乏趋势驱动。<br>风险提示：中东局势突变可在单日造成 5% 以上跳空，任何方向的重仓都可能被瞬间击穿止损。</p></div>
+</div>
+<div style="margin-top:14px"><div class="card"><h4>双周期趋势与入场位置</h4><p class="muted">该品种方向为中性，未纳入 predictions.csv，故不参与 trend_location 位置评分（规则只对可执行方向评分）。</p></div></div></div>
+
+<div class="sec"><h2>七、复盘校准与反向复核</h2><div class="card"><div class="speech">本品种为关联品种分析（由沥青 BU 56%、苯乙烯 EB 57% 低于 60% 触发）。5 日滚动复盘：SC 有效样本 2 条、命中 1 条（50%），12-16“空、66%”止损失败，12-18“多、58%”未决（2/3），当前连续错误 1 次。反向证据复核：12-16 的空头判断被 12-17 的 +7.52% 跳涨证伪，说明地缘事件面前方向判断极易失效；故本次给出“中性”结论与 50% 置信度，不做方向性推荐；按规则，50% 低于 BU 的 56% 与 EB 的 57%，不触发替换。</div></div></div>
+
+<div class="foot">
+数据来源：新浪财经期货日K与小时线（行情）、iFinD 资讯检索（现货/库存/新闻）、
+SHFE / CZCE / DCE / GFEX 仓单日报、akshare 前20会员持仓（fetch_positions.py）、
+tools/position_trend.py（5日持仓趋势）、tools/review_engine.py（5日滚动复盘）、
+tools/trend_location.py（双周期趋势与位置过滤）。<br>
+免责声明：本报告由 AI 多 Agent 辩论系统自动生成，所有数据均可追溯至上述来源，可能存在数据延迟或口径差异，
+不构成任何投资建议，据此操作风险自负。
+</div>
+</div></body></html>
