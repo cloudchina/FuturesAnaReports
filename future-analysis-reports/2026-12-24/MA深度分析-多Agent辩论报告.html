@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>甲醇MA2703 深度分析 · 多Agent辩论报告 2026-12-24</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#111827; --panel2:#0d1420; --line:#1f2a3a;
+  --txt:#e6edf7; --sub:#8b9bb4; --bull:#ff5c5c; --bear:#12c48b; --neu:#f0a929;
+  --acc:#4d9dff; --gold:#ffd166;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#12203a 0%,#080b12 55%,#05070c 100%);
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.hd h1{font-size:30px;letter-spacing:1px}
+.hd .tag{color:var(--sub);font-size:13px;margin-top:6px}
+.quote{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.quote .px{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.quote .chg{font-size:17px;font-weight:600}
+.up{color:var(--bull)} .down{color:var(--bear)} .flat{color:var(--neu)}
+.mini{color:var(--sub);font-size:12.5px}
+.banner{margin:0 0 26px;border-radius:16px;padding:22px 24px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(77,157,255,.10),rgba(255,209,102,.05))}
+.banner .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.banner .dir{font-size:38px;font-weight:800;letter-spacing:2px}
+.banner .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:13px}
+.banner .sum{margin-top:12px;color:#cfe0f5;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px}
+.card h3{font-size:15px;color:#dbe7f7;letter-spacing:.5px;margin-bottom:12px;display:flex;
+  justify-content:space-between;align-items:center}
+.card h3 span.n{color:var(--sub);font-size:12px;font-weight:400}
+.sec{margin:34px 0 14px;font-size:19px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.sec:before{content:"";width:4px;height:19px;background:var(--acc);border-radius:2px;display:inline-block}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--sub)}
+.kv .v{color:#e6edf7;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:6px;background:#1b2536;overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%}
+.bar .b{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
+.bar .s{background:linear-gradient(90deg,#12c48b,#0e9e74)}
+.note{color:var(--sub);font-size:12.5px;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.termbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.termbar .c{width:78px;color:var(--sub)}
+.termbar .track{flex:1;background:#141d2c;border-radius:5px;height:20px;position:relative}
+.termbar .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#1d4d7a,#4d9dff)}
+.termbar .p{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.round{margin:14px 0 10px;color:var(--gold);font-size:13px;letter-spacing:1px}
+p{font-size:13.8px;color:#d5e2f2;margin-bottom:9px}
+p b{color:#fff}
+ul{margin:6px 0 10px 18px}
+li{font-size:13.4px;color:#cfdcec;margin:4px 0}
+.decision td:first-child{color:var(--sub);width:110px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6b7a91;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.pass{color:var(--bear);border-color:rgba(18,196,139,.5);background:rgba(18,196,139,.08)}
+.fail{color:#ff8a8a;border-color:rgba(255,92,92,.45);background:rgba(255,92,92,.08)}
+</style></head>
+<body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1>甲醇 MA2703 深度分析</h1>
+    <div class="tag">6 大维度数据 + 3 轮多空辩论 + 总决策官裁决　|　报告日期 2026-12-24　|　郑州商品交易所（CZCE）</div>
+  </div>
+  <div class="quote">
+    <div class="px down">3,206.0</div>
+    <div class="chg down">-0.87%</div>
+    <div class="mini">持仓 1,174,752 手（-9,288）<br>成交 2,208,866 手　ATR14 95.8（2.99%）</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir up">多</div>
+    <div class="pill">胜率 多方 68% / 空方 32%</div>
+    <div class="pill">置信度 78%（1~3 个交易日）</div>
+    <div class="pill">入场 3160~3200（回踩接多）</div>
+    <div class="pill">目标 3,300 / 3,360</div>
+    <div class="pill">止损 3105（跌破 BOLL 中轨 3103 即离场）</div>
+  </div>
+  <div class="sum">完整多头排列（仅 MA 与 JM）+ ADX 22.1 趋势成立；港口库存降至 50.18 万吨（周 -5.76 万吨）、伊朗装置冬检全停、太仓基差 +524 元，回踩 3180-3200 接多，目标 3300/3360，跌破 3105 离场。</div>
+</div>
+
+<div class="sec">六维数据全景</div>
+<div class="grid">
+  
+    <div class="card">
+      <h3>📦 ① 库存<span class="n">多空倾向 8/10</span></h3>
+      <div class="kv"><span class="k">隆众港口总库存</span><span class="v">50.18 万吨（周 -5.76 万吨）</span></div><div class="kv"><span class="k">分区域</span><span class="v">江苏 27.69（-1.41）/ 浙江 11.17（-3.30）/ 广东 7.20（-1.30）</span></div><div class="kv"><span class="k">企业库存</span><span class="v">36.19 万吨（小幅去化）</span></div><div class="kv"><span class="k">可流通货源</span><span class="v">偏紧，太仓低价货源难寻</span></div>
+      <div class="bar"><i class="b" style="width:80%"></i><i class="s" style="width:20%"></i></div>
+      <div class="note">12 月进口到港量级偏低叠加出口提货，港口连续去库；但 12 月中—1 月初预计到港约 29 万吨，1—2 月面临累库拐点。</div>
+    </div>
+    <div class="card">
+      <h3>🧾 ② 仓单<span class="n">多空倾向 5/10</span></h3>
+      <div class="kv"><span class="k">郑商所仓单</span><span class="v">4,510 张（+0）</span></div><div class="kv"><span class="k">总持仓</span><span class="v">1,174,752 手</span></div><div class="kv"><span class="k">仓单 / 持仓</span><span class="v">0.38%</span></div><div class="kv"><span class="k">今日成交</span><span class="v">2,208,866 手</span></div>
+      <div class="bar"><i class="b" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+      <div class="note">仓单绝对量低，近月无挤仓压力，交割因素对盘面影响有限，属中性维度。</div>
+    </div>
+    <div class="card">
+      <h3>📈 ③ 期限结构<span class="n">多空倾向 8/10</span></h3>
+      <div class="kv"><span class="k">MA2703 / 2705 / 2709</span><span class="v">3206 / 2972 / 2724</span></div><div class="kv"><span class="k">03 对 05 升水</span><span class="v">234 元（7.9%）</span></div><div class="kv"><span class="k">太仓现货 → 基差</span><span class="v">3730 → +524 元</span></div><div class="kv"><span class="k">结构</span><span class="v">backwardation（近强远弱）</span></div>
+      <div class="bar"><i class="b" style="width:80%"></i><i class="s" style="width:20%"></i></div>
+      <div class="note">伊朗断供 + 进口低到港造就陡峭近月升水与高基差，现货紧张结构未改。</div>
+    </div>
+    <div class="card">
+      <h3>📊 ④ 技术面<span class="n">多空倾向 8/10</span></h3>
+      <div class="kv"><span class="k">均线</span><span class="v">EMA5>10>20>60 完整多头排列</span></div><div class="kv"><span class="k">ADX / PDI / MDI</span><span class="v">22.1 / 35.1 / 20.4</span></div><div class="kv"><span class="k">MACD 红柱</span><span class="v">29.0（前值 52.3，收窄）</span></div><div class="kv"><span class="k">RSI / KDJ-J / %B</span><span class="v">58.6 / 83.8 / 0.77</span></div>
+      <div class="bar"><i class="b" style="width:80%"></i><i class="s" style="width:20%"></i></div>
+      <div class="note">趋势强度中上；唯 J 值 83.8 超买、今日 3264 冲高回落留 58 点上影，短线过热。</div>
+    </div>
+    <div class="card">
+      <h3>📰 ⑤ 新闻基本面<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">海外供给</span><span class="v">伊朗装置冬检全停，伊朗天然气紧张</span></div><div class="kv"><span class="k">MTO 开工</span><span class="v">79.50%（+3.03pct），天津渤化重启</span></div><div class="kv"><span class="k">装置变动</span><span class="v">联泓格润 12-21 停车、恒通未复产</span></div><div class="kv"><span class="k">到港预估</span><span class="v">12 月中—1 月初约 29 万吨（偏低）</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">海外断供是主线利多；需求端 MTO 仍亏损、传统需求淡季，构成对冲，整体偏多但不极端。</div>
+    </div>
+    <div class="card">
+      <h3>🏛️ ⑥ 持仓席位<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">前20净多</span><span class="v">+145,185（当日 -2,709）</span></div><div class="kv"><span class="k">5 日累计</span><span class="v">+6,851，连续 2 日净多减仓</span></div><div class="kv"><span class="k">多/空集中度</span><span class="v">75.7% / 63.4%</span></div><div class="kv"><span class="k">头部席位</span><span class="v">国泰君安多 121,627（-3,425）、中信多 119,796（-6,830）</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">净多 14.5 万手为七品种最高，占持仓 12.4% 未见极端拥挤；连续减多为高位兑现，东证逆势加多 3,429 手显示分歧。</div>
+    </div>
+</div>
+
+<div class="sec">技术面深度研判</div>
+
+<div class="card">
+  <h3>④ 技术面深度面板<span class="n">MA2703 收 3206（-0.87%）　EMA5 3203 / 10 3167 / 20 3114 / 60 3006　ADX 22.1</span></h3>
+  <div class="two">
+    <div>
+      <p><b>【趋势指标】</b>EMA5 3202.6 > EMA10 3166.6 > EMA20 3113.5 > EMA60 3005.5，七品种中仅 MA 与 JM 为完整多头排列，EMA10 较 5 日前抬升约 2.0%；ADX 22.1、PDI 35.1 对 MDI 20.4（Wilder 口径），趋势成立、强度中上。</p>
+      <p><b>【震荡指标】</b>MACD 零轴上方 DIF 89.0 / DEA 74.5，红柱 29.0（5 日前 25.5、前一日 52.3，红柱收窄）；RSI14 58.6；KDJ 75.5/71.4/83.8，J 值进超买区；BOLL 上轨 3293 / 中轨 3103，%B 0.77。</p>
+      <p><b>【量能】</b>成交 220.9 万手、量比 1.02；持仓 117.5 万手（-9,288）增仓放缓。今日冲高 3264 后回落收 3206，留 58 点上影，属放量滞涨的短线警示。</p>
+      <p><b>【形态】</b>12-15 以来上升通道完整，3180-3200 为 12-21 与 12-24 两次回踩确认的平台；上方 3307（12-23 高点）构成双顶雏形，需放量突破才成立；失守 3180 则转入 3100-3180 震荡。</p>
+    </div>
+    <div>
+      <p><b>【关键价位】</b></p>
+      <ul><li>第一压力 3264（12-24 高点）</li><li>第二压力 3307（12-23 高点）</li><li>强压力 3360（11 月密集成交区）</li></ul>
+      <ul><li>第一支撑 3189（12-24 低点）</li><li>第二支撑 3167（EMA10）</li><li>强支撑 3103（BOLL 中轨）/ 3105 止损</li></ul>
+      <p><b>【多指标共振】</b>多头信号：EMA 多头排列、ADX 22.1 趋势成立、MACD 零轴上方红柱、BOLL 中轨上行、港口五连降、基差 +524（6 个）；空头信号：J 值 83.8 超买、今日长上影、净多 2 日减仓（3 个）；中性：RSI 58.6、量比 1.02</p>
+      <p><b>【综合结论】</b>技术面偏多、强度中上，但短线过热；只做回踩不做追高，3180-3200 是风险收益比最优区间。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">持仓席位与期限结构</div>
+<div class="grid">
+  
+<div class="card">
+  <h3>⑥ 持仓席位面板<span class="n">数据日期 2026-12-24　来源：AKShare 前20会员持仓（新浪口径）</span></h3>
+  <div class="kv"><span class="k">前20名净持仓</span><span class="v up">+145,185 手（当日 -2,709）</span></div>
+  <div class="kv"><span class="k">多/空集中度（CR5）</span><span class="v">75.7% / 63.4%</span></div>
+  <div class="kv"><span class="k">5日窗口累计变化 / 连续同向</span><span class="v">+6,851 手 / 2 日 ↓（净多减仓）</span></div>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <table><tr><th>多头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>国泰君安</td><td class='num'>121,627</td><td class='num down'>-3,425</td></tr><tr><td>中信期货</td><td class='num'>119,796</td><td class='num down'>-6,830</td></tr><tr><td>东证期货</td><td class='num'>70,737</td><td class='num up'>+3,429</td></tr><tr><td>高盛期货</td><td class='num'>68,787</td><td class='num down'>-1,894</td></tr><tr><td>海通期货</td><td class='num'>50,452</td><td class='num down'>-573</td></tr></table>
+    </div>
+    <div>
+      <table><tr><th>空头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>中信期货</td><td class='num'>70,554</td><td class='num up'>+850</td></tr><tr><td>国泰君安</td><td class='num'>69,295</td><td class='num up'>+1,674</td></tr><tr><td>东证期货</td><td class='num'>55,834</td><td class='num down'>-496</td></tr><tr><td>广发期货</td><td class='num'>53,131</td><td class='num down'>-2,936</td></tr><tr><td>中信建投</td><td class='num'>50,136</td><td class='num down'>-2,892</td></tr></table>
+    </div>
+  </div>
+  <div class="note">12-18 净多 138,334 → 12-24 净多 145,185 手，5 日窗口累计 +6,851 手；最新两日连续净多减仓。</div>
+  <p style="margin-top:10px"><b>【持仓研判】</b>资金面偏多、强度中。净多规模全场第一但仅占持仓 12.4%，未到拥挤区；今日多头减仓集中在国泰君安与中信（合计 -10,255），东证、高盛多空双向调整，属高位换手。</p>
+</div>
+  
+<div class="card">
+  <h3>③ 期限结构<span class="n">backwardation（近强远弱）</span></h3>
+  <div class="termbar"><span class="c">MA2703</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="p">3,206.0</span><span class="mini">主力</span></div><div class="termbar"><span class="c">MA2705</span><span class="track"><span class="fill" style="width:67.0%"></span></span><span class="p">2,972.0</span><span class="mini">次主力</span></div><div class="termbar"><span class="c">MA2709</span><span class="track"><span class="fill" style="width:32.0%"></span></span><span class="p">2,724.0</span><span class="mini">远月</span></div>
+  <div class="note">03 对 05 升水 234 元、对 09 升水 482 元，曲线陡峭反映伊朗断供下的现货紧张；一旦伊朗复产或到港恢复，月差收敛会先于单边价格反应，这是本单最大的结构性风险。</div>
+</div>
+</div>
+
+<div class="sec">三轮多空辩论</div>
+
+<div class="round">第一轮 · 立论陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 68% / 空方 32%</span></h3><p>三个核心逻辑：<b>其一，库存与到港双紧。</b>隆众港口库存 50.18 万吨、周降 5.76 万吨，江苏 -1.41、浙江 -3.30、广东 -1.30，是可流通货源的真实收缩；12 月进口到港量级本就偏低，短线无累库压力。</p><p><b>其二，海外供给硬断。</b>伊朗装置冬检全停且天然气紧张，出冬时点大概率后延；MTO 开工回升至 79.50%（+3.03pct），天津渤化重启带来边际需求增量。</p><p><b>其三，结构给出方向。</b>03 对 05 升水 234 元、太仓基差 +524 元，期货贴水现货 14%，backwardation 下空头持仓成本高、交割无货可交。技术面 EMA5>10>20>60 完整多头排列、ADX 22.1、PDI 35.1，与焦煤并列，是七品种里仅有的两个完整多头排列品种。策略：3180-3200 接多，目标 3300/3360，3105 离场。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>三个核心逻辑：<b>其一，成本与情绪双杀。</b>今日布伦特 -3.58%、SC 主力 -3.24%，地缘溢价正在挤出，能化板块整体承压，甲醇难以独善。</p><p><b>其二，需求端无法承接。</b>MTO 开工虽回升至 79.5%，但外采 MTO 仍全线亏损，烯烃厂以刚需采购为主，主动补库动力不足；传统需求进入季节性淡季，联泓格润 12-21 再度停车。</p><p><b>其三，价量已经背离。</b>今日冲高 3264 后收 3206，留 58 点上影，J 值 83.8 进超买，前20净多连续两日减仓（-2,709），说明主力在 3300 附近兑现。1—2 月到港 29 万吨将转为累库，05 合约贴水 03 达 234 元已提前定价。策略：3300-3320 试空，目标 3160/3100，3350 止损。</p></div>
+</div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 68% / 空方 32%</span></h3><p><b>驳“需求无法承接”：</b>MTO 开工 79.5% 是环比 +3.03pct 的事实，天津渤化投料重启，说明亏损并未阻止提负——装置一旦停车损失更大，这是化工的刚性。需求端不是增量逻辑，而是“不更差”的逻辑，配合供给断供已经足够。</p><p><b>驳“价量背离”：</b>今日上影是 3307 双顶压力下的正常回踩，收盘仍站在 EMA5（3203）与 EMA10（3167）之上，且 12-21 同样出现冲高回落（3264→3183）后两日即收复。净多减仓 2,709 手仅占净多 1.9%，5 日仍净增 6,851 手，是换手不是离场。</p><p><b>驳“成本双杀”：</b>甲醇是煤化工定价，原油通过烯烃替代与情绪传导，传导系数远低于燃料油；今日原油 -3.24%，甲醇仅 -0.87%，抗跌性已经证明成本逻辑不成立。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p><b>驳“库存与到港双紧”：</b>港口去库的核心原因是外轮少到港，而不是需求好——这是“被动去库”。12 月中至 1 月初 29 万吨到港在路上，1—2 月季节性累库是十年规律，05 合约贴水 234 元正是市场对累库的定价，不是错误定价。</p><p><b>驳“海外断供”：</b>伊朗停车已被交易三周，03 合约从 2980 涨到 3307 涨幅 11%，利多已充分反映；一旦出现任何复产或谈判消息，回吐速度会远快于上涨。</p><p><b>驳“完整多头排列”：</b>多头排列是滞后指标。价格距 EMA10 已 +0.41 ATR，20 日涨幅 12%，此时“回踩 3180”与“追高”之间只有 26 元空间，风险收益比并不优。</p></div>
+</div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 68% / 空方 32%</span></h3><p>终局判断：<b>只要伊朗不出冬，甲醇的现货紧张就无法证伪。</b>50 万吨港口库存对应 117 万手持仓，03 合约贴水现货 524 元，空头向下打的是“预期”，多头拿的是“现货”。我的方案：3160-3200 分批接多，第一目标 3300（12-23 高点附近），第二目标 3360，跌破 3105（BOLL 中轨下方）无条件离场，Risk/Reward 约 1.6。我不会在 3260 以上追多，也不会因为一根上影线放弃趋势。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>终局判断：<b>这不是趋势反转的问题，而是赔率问题。</b>在 3206 做多，向上 100 元到 3300 就是双顶压力，向下 100 元到 3103 是中轨破位，赔率 1:1；而空头在 3300 附近做空，向下到 3100 有 200 元空间，止损只需 3350（50 元）。真正的高胜率交易是等 3300-3320 的反弹衰竭，而不是现在接刀。我的方案：3300-3320 试空，目标 3160/3100，3350 止损；若放量突破 3320 则反手做多。</p></div>
+</div>
+
+<div class="sec">最终裁决</div>
+
+<div class="two">
+  <div class="card">
+    <h3>⚖️ 六维多空评分</h3>
+    <table>
+      <tr><th>维度</th><th class="num">多空分</th><th>理由</th></tr>
+      <tr><td>库存</td><td class='num up'>8/10</td><td>港口 50.18 万吨周降 5.76 万吨，可流通货源偏紧</td></tr><tr><td>仓单</td><td class='num flat'>5/10</td><td>4,510 张低位，无挤仓也无抢货</td></tr><tr><td>期限结构</td><td class='num up'>8/10</td><td>03 升水 234 元、基差 +524 元，近强远弱</td></tr><tr><td>技术面</td><td class='num up'>8/10</td><td>完整多头排列（仅 MA/JM），ADX 22.1</td></tr><tr><td>新闻基本面</td><td class='num up'>7/10</td><td>伊朗全停 + MTO 提负，需求淡季对冲</td></tr><tr><td>持仓席位</td><td class='num up'>7/10</td><td>净多 14.5 万手，连续 2 日小幅减仓</td></tr>
+    </table>
+    <div class="note">评分口径：>5 偏多、<5 偏空、=5 中性；最终裁决为六维加权后与辩论胜负手交叉验证的结果。</div>
+  </div>
+  <div class="card">
+    <h3>🏆 双方最强 / 最弱</h3>
+    <p><b>多头最强：</b>供给硬断 + 高基差 + 完整多头排列三者共振，且 50 万吨低库存无法被证伪。</p>
+    <p><b>多头最弱：</b>在 3300 压力位附近接多，短线赔率一般，容易被打上影线。</p>
+    <p><b>空头最强：</b>1—2 月累库拐点确定，且伊朗利得多已交易三周，边际增量衰减。</p>
+    <p><b>空头最弱：</b>低库存 + 深贴水下做空，一旦伊朗出冬延后或地缘再起，容易被逼空。</p>
+    <p><b>裁决：</b>判多头。六维中五维偏多，唯一瑕疵是短线超买与净多小幅减仓；因而不追高，只做 3180-3200 回踩，风险收益比在回踩后才成立。</p>
+  </div>
+</div>
+<div class="card" style="margin-top:18px">
+  <h3>📋 决策方案</h3>
+  <table class="decision">
+    <tr><td>方向</td><td><b class="up">多</b>　胜率评估：多方 68% / 空方 32%</td></tr>
+    <tr><td>入场区间</td><td>3160~3200（回踩接多）</td></tr>
+    <tr><td>目标位</td><td>第一目标 3,300　第二目标 3,360</td></tr>
+    <tr><td>止损位</td><td>3105（跌破 BOLL 中轨 3103 即离场）</td></tr>
+    <tr><td>仓位建议</td><td>趋势仓位 0.8 倍，回踩分批（3180 / 3165 两档）</td></tr>
+    <tr><td>核心逻辑</td><td>港口连续去库（50.18 万吨）+ 伊朗装置冬检全停 + 03 对 05 升水 234 元、基差 +524 元，叠加 EMA 完整多头排列与 ADX 22.1；回踩 3180-3200 接多，目标 3300/3360。</td></tr>
+    <tr><td>风险提示</td><td>① 原油继续下挫拖累能化情绪；② 伊朗提前复产或到港集中到港，1—2 月转累库；③ 若失守 3103（BOLL 中轨），多头结构破坏，最大风险为回补 3000 缺口（约 -3.3%）。</td></tr>
+  </table>
+</div>
+
+<div class="card" style="margin-top:18px;border-color:rgba(255,209,102,.35)">
+  <h3>🎯 置信度评估<span class="n">结论在下一交易日或未来数日内触发的概率</span></h3>
+  <div class="kv"><span class="k">基础置信度</span><span class="v">62%</span></div>
+  <div class="kv"><span class="k">复盘校准系数（60-69 档）</span><span class="v">×1.26</span></div>
+  <div class="kv"><span class="k">校准后置信度</span><span class="v" style="color:var(--gold);font-weight:700">78%</span></div>
+  <div class="kv"><span class="k">预期触发窗口</span><span class="v">1~3 个交易日</span></div>
+  <div class="note">基础 62%：六维五维偏多、趋势成熟（ADX 22.1、多头排列），扣分项为 J 值超买与今日长上影；按复盘 60-69 档系数 1.26（该档近 5 日 5 笔实际触发 80%）校准为 78%，未达裁剪上限 95%。该档样本仅 5 笔，系数偏高，故仓位建议不超过 0.8 倍。</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h3>📐 双周期趋势与入场位置（tools/trend_location.py）<span class="badge fail">未通过</span></h3>
+  <div class="two">
+    <div>
+      <div class="kv"><span class="k">日线趋势 / 强度</span><span class="v">多 / 中</span></div>
+      <div class="kv"><span class="k">日线布林 %B</span><span class="v">0.77</span></div>
+      <div class="kv"><span class="k">距EMA10（日线）</span><span class="v">0.41 ATR</span></div>
+      <div class="kv"><span class="k">日线 ADX / 斜率</span><span class="v">22.1 / 2.227%</span></div>
+    </div>
+    <div>
+      <div class="kv"><span class="k">小时趋势</span><span class="v">震荡</span></div>
+      <div class="kv"><span class="k">小时布林 %B</span><span class="v">0.296</span></div>
+      <div class="kv"><span class="k">距EMA10（小时）</span><span class="v">-0.52 ATR</span></div>
+      <div class="kv"><span class="k">位置评分</span><span class="v" style="color:var(--gold)">43.0</span></div>
+    </div>
+  </div>
+  <div class="note">规则判定：位置评分不足（43<60）；允许方向：多；建议止损（引擎测算）：3179.78</div>
+</div>
+
+<div class="foot">
+  数据来源：新浪财经期货日K/小时线（行情，2026-12-24 收盘）、AKShare 前20会员持仓与交易所仓单日报（fetch_positions.py）、
+  iFinD 财经资讯与行业数据（现货/库存/开工/研报观点）、tools/review_engine.py 5 日滚动复盘、tools/position_trend.py 持仓趋势、tools/trend_location.py 位置过滤。<br>
+  本报告由 AI 多 Agent 辩论框架生成，所有数据均标注来源，缺失项已明确标注；仅供研究参考，不构成任何投资建议。期货交易有杠杆风险，请独立判断并严格止损。
+</div>
+</div></body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红枣CJ2705 深度分析 · 多Agent辩论报告 2026-12-24</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#111827; --panel2:#0d1420; --line:#1f2a3a;
+  --txt:#e6edf7; --sub:#8b9bb4; --bull:#ff5c5c; --bear:#12c48b; --neu:#f0a929;
+  --acc:#4d9dff; --gold:#ffd166;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#12203a 0%,#080b12 55%,#05070c 100%);
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.hd h1{font-size:30px;letter-spacing:1px}
+.hd .tag{color:var(--sub);font-size:13px;margin-top:6px}
+.quote{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.quote .px{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.quote .chg{font-size:17px;font-weight:600}
+.up{color:var(--bull)} .down{color:var(--bear)} .flat{color:var(--neu)}
+.mini{color:var(--sub);font-size:12.5px}
+.banner{margin:0 0 26px;border-radius:16px;padding:22px 24px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(77,157,255,.10),rgba(255,209,102,.05))}
+.banner .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.banner .dir{font-size:38px;font-weight:800;letter-spacing:2px}
+.banner .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:13px}
+.banner .sum{margin-top:12px;color:#cfe0f5;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px}
+.card h3{font-size:15px;color:#dbe7f7;letter-spacing:.5px;margin-bottom:12px;display:flex;
+  justify-content:space-between;align-items:center}
+.card h3 span.n{color:var(--sub);font-size:12px;font-weight:400}
+.sec{margin:34px 0 14px;font-size:19px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.sec:before{content:"";width:4px;height:19px;background:var(--acc);border-radius:2px;display:inline-block}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--sub)}
+.kv .v{color:#e6edf7;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:6px;background:#1b2536;overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%}
+.bar .b{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
+.bar .s{background:linear-gradient(90deg,#12c48b,#0e9e74)}
+.note{color:var(--sub);font-size:12.5px;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.termbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.termbar .c{width:78px;color:var(--sub)}
+.termbar .track{flex:1;background:#141d2c;border-radius:5px;height:20px;position:relative}
+.termbar .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#1d4d7a,#4d9dff)}
+.termbar .p{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.round{margin:14px 0 10px;color:var(--gold);font-size:13px;letter-spacing:1px}
+p{font-size:13.8px;color:#d5e2f2;margin-bottom:9px}
+p b{color:#fff}
+ul{margin:6px 0 10px 18px}
+li{font-size:13.4px;color:#cfdcec;margin:4px 0}
+.decision td:first-child{color:var(--sub);width:110px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6b7a91;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.pass{color:var(--bear);border-color:rgba(18,196,139,.5);background:rgba(18,196,139,.08)}
+.fail{color:#ff8a8a;border-color:rgba(255,92,92,.45);background:rgba(255,92,92,.08)}
+</style></head>
+<body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1>红枣 CJ2705 深度分析</h1>
+    <div class="tag">6 大维度数据 + 3 轮多空辩论 + 总决策官裁决　|　报告日期 2026-12-24　|　郑州商品交易所（CZCE）</div>
+  </div>
+  <div class="quote">
+    <div class="px down">5,080.0</div>
+    <div class="chg down">-2.78%</div>
+    <div class="mini">持仓 352,972 手（+11,398）<br>成交 564,042 手　ATR14 166.8（3.28%）</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir down">空</div>
+    <div class="pill">胜率 空方 60% / 多方 40%</div>
+    <div class="pill">置信度 51%（1~3 个交易日）</div>
+    <div class="pill">入场 5150~5220（反抽做空）</div>
+    <div class="pill">目标 4,980 / 4,900</div>
+    <div class="pill">止损 5320（12-23 高点 5345 下方）</div>
+  </div>
+  <div class="sum">ADX 50.4 为全场最强空头趋势；新季灰枣产量 60 万吨以上 + 结转库存近八季高位 + 36 家样本库存周增 18.39%，期货升水现货 580 元；今日 -2.78% 增仓 11,398 手跌破 5200 箱体，反抽 5150-5220 做空，目标 4980/4900，站上 5320 离场。</div>
+</div>
+
+<div class="sec">六维数据全景</div>
+<div class="grid">
+  
+    <div class="card">
+      <h3>📦 ① 库存<span class="n">多空倾向 2/10</span></h3>
+      <div class="kv"><span class="k">36 家样本库存</span><span class="v">周环比 +18.39%</span></div><div class="kv"><span class="k">2025/26 结转库存</span><span class="v">近八个产季高位（期末约 37 万吨）</span></div><div class="kv"><span class="k">销区到货结构</span><span class="v">以陈货为主，一般货承压、好货坚挺</span></div><div class="kv"><span class="k">旺季特征</span><span class="v">缺失，下游按需小单补货</span></div>
+      <div class="bar"><i class="b" style="width:20%"></i><i class="s" style="width:80%"></i></div>
+      <div class="note">新旧两季叠加，社会库存是核心压力源；仓单低不代表货源少，销区陈货才是真实供给。</div>
+    </div>
+    <div class="card">
+      <h3>🧾 ② 仓单<span class="n">多空倾向 4/10</span></h3>
+      <div class="kv"><span class="k">郑商所仓单</span><span class="v">298 张（+0），有效预报 93 张</span></div><div class="kv"><span class="k">总持仓</span><span class="v">352,972 手（+11,398）</span></div><div class="kv"><span class="k">仓单 / 持仓</span><span class="v">0.08%</span></div><div class="kv"><span class="k">今日成交</span><span class="v">564,042 手</span></div>
+      <div class="bar"><i class="b" style="width:40%"></i><i class="s" style="width:60%"></i></div>
+      <div class="note">仓单极低意味着无挤仓风险，但也说明现货无人愿意注册交割——缺乏买盘承接的另一种体现。</div>
+    </div>
+    <div class="card">
+      <h3>📈 ③ 期限结构<span class="n">多空倾向 3/10</span></h3>
+      <div class="kv"><span class="k">CJ2705 / 2707 / 2709</span><span class="v">5080 / 5180 / 5370</span></div><div class="kv"><span class="k">05 对 07 贴水</span><span class="v">-100 元（远月升水）</span></div><div class="kv"><span class="k">河北一级现货</span><span class="v">4.50 元/公斤（4,500 元/吨）</span></div><div class="kv"><span class="k">05 升水现货</span><span class="v">+580 元（12.9%）</span></div>
+      <div class="bar"><i class="b" style="width:30%"></i><i class="s" style="width:70%"></i></div>
+      <div class="note">contango 结构反映丰产预期；期货升水现货 580 元，估值端对空头有利。</div>
+    </div>
+    <div class="card">
+      <h3>📊 ④ 技术面<span class="n">多空倾向 3/10</span></h3>
+      <div class="kv"><span class="k">均线</span><span class="v">EMA5<10<20<60 完整空头排列</span></div><div class="kv"><span class="k">ADX / PDI / MDI</span><span class="v">50.4 / 11.8 / 33.3（全场最强）</span></div><div class="kv"><span class="k">MACD 红柱（零轴下）</span><span class="v">67.5（前值 109.2，收窄）</span></div><div class="kv"><span class="k">RSI / KDJ-J / %B</span><span class="v">28.6 / 36.6 / 0.16</span></div>
+      <div class="bar"><i class="b" style="width:30%"></i><i class="s" style="width:70%"></i></div>
+      <div class="note">趋势极强但已进超卖区；今日跌破 5200 箱体，量价配合向下，趋势延续概率仍高。</div>
+    </div>
+    <div class="card">
+      <h3>📰 ⑤ 新闻基本面<span class="n">多空倾向 3/10</span></h3>
+      <div class="kv"><span class="k">新季产量</span><span class="v">2026/27 新疆灰枣 60 万吨以上</span></div><div class="kv"><span class="k">产区收购价</span><span class="v">阿拉尔 2.3 / 阿克苏 1.1 / 喀什 1.7 元/公斤</span></div><div class="kv"><span class="k">机构观点</span><span class="v">中泰/南华/长安：供强需弱，反弹以超跌对待</span></div><div class="kv"><span class="k">成本锚</span><span class="v">下移，收购期产区价格持续走低</span></div>
+      <div class="bar"><i class="b" style="width:30%"></i><i class="s" style="width:70%"></i></div>
+      <div class="note">供给端丰产 + 结转高库存，需求端旺季不旺，产销区价格共振下行，基本面明确偏空。</div>
+    </div>
+    <div class="card">
+      <h3>🏛️ ⑥ 持仓席位<span class="n">多空倾向 4/10</span></h3>
+      <div class="kv"><span class="k">前20净空</span><span class="v">-27,938（当日 +7,271 净空减仓）</span></div><div class="kv"><span class="k">5 日累计</span><span class="v">+2,729（净空小幅减仓）</span></div><div class="kv"><span class="k">多/空集中度</span><span class="v">47.1% / 55.1%</span></div><div class="kv"><span class="k">头部席位</span><span class="v">国泰君安空 29,993（+849）、东证空 14,974（-546）</span></div>
+      <div class="bar"><i class="b" style="width:40%"></i><i class="s" style="width:60%"></i></div>
+      <div class="note">空头集中度 55.1% 不算极端；今日空头减仓 7,271 手，属下跌中的部分兑现，趋势资金尚未离场。</div>
+    </div>
+</div>
+
+<div class="sec">技术面深度研判</div>
+
+<div class="card">
+  <h3>④ 技术面深度面板<span class="n">CJ2705 收 5080（-2.78%）　EMA5 5184 / 10 5262 / 20 5456 / 60 6149　ADX 50.4</span></h3>
+  <div class="two">
+    <div>
+      <p><b>【趋势指标】</b>EMA5 5184 < EMA10 5262 < EMA20 5456 < EMA60 6149，完整空头排列，EMA20 较 5 日前下移 4.5%；ADX 50.4（PDI 11.8 / MDI 33.3）为七品种最强空头趋势。</p>
+      <p><b>【震荡指标】</b>MACD 零轴下方 DIF -272.1 / DEA -305.9，红柱 67.5（前值 109.2，5 日前 -136.9，红柱连续收窄）；RSI14 28.6 进超卖；KDJ 30.0/26.7/36.6；BOLL 下轨 4894 / 中轨 5463，%B 0.16。</p>
+      <p><b>【量能】</b>成交 56.4 万手（量比 0.91）；持仓 35.3 万手（+11,398）增仓下跌。今日开 5230、高 5260、低 5065、收 5080，收在日内低位，空头掌控节奏。</p>
+      <p><b>【形态】</b>12-18 至 12-21 的 4,980/4,995 双底反弹在 5,345 受阻，形成下降三角；今日跌破 5,200 箱体下沿，量度目标指向 4,900。若重新站上 5,260 则形态失败。</p>
+    </div>
+    <div>
+      <p><b>【关键价位】</b></p>
+      <ul><li>第一压力 5,180（EMA5）</li><li>第二压力 5,260（12-24 高点）</li><li>强压力 5,345（12-23 高点）/ 5,320 止损</li></ul>
+      <ul><li>第一支撑 5,065（12-24 低点）</li><li>第二支撑 4,980（12-18 低点，双底颈线）</li><li>强支撑 4,900（量度目标 / 2025 年低点区）</li></ul>
+      <p><b>【多指标共振】</b>多头信号：RSI 28.6 超卖、仓单仅 298 张、12-18/12-21 双底 4,980 未破（3 个）；空头信号：ADX 50.4 极强空头、EMA 空头排列、今日跌破箱体、增仓 11,398、升水现货 580（5 个）；中性：MACD 红柱收窄、量比 0.91</p>
+      <p><b>【综合结论】</b>技术面强空、但已进超卖区并逼近 4,980 双底；顺势做空但必须在 5,150 之上反抽入场，不追空破位。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">持仓席位与期限结构</div>
+<div class="grid">
+  
+<div class="card">
+  <h3>⑥ 持仓席位面板<span class="n">数据日期 2026-12-24　来源：AKShare 前20会员持仓（新浪口径）</span></h3>
+  <div class="kv"><span class="k">前20名净持仓</span><span class="v down">-27,938 手（当日 +7,271）</span></div>
+  <div class="kv"><span class="k">多/空集中度（CR5）</span><span class="v">47.1% / 55.1%</span></div>
+  <div class="kv"><span class="k">5日窗口累计变化 / 连续同向</span><span class="v">+2,729 手 / 1 日 ↑（净空减仓）</span></div>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <table><tr><th>多头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>中信期货</td><td class='num'>17,724</td><td class='num up'>+1,099</td></tr><tr><td>国泰君安</td><td class='num'>13,841</td><td class='num up'>+529</td></tr><tr><td>徽商期货</td><td class='num'>12,061</td><td class='num up'>+279</td></tr><tr><td>银河期货</td><td class='num'>11,705</td><td class='num up'>+529</td></tr><tr><td>方正中期</td><td class='num'>11,309</td><td class='num up'>+442</td></tr></table>
+    </div>
+    <div>
+      <table><tr><th>空头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>国泰君安</td><td class='num'>29,993</td><td class='num up'>+849</td></tr><tr><td>东证期货</td><td class='num'>14,974</td><td class='num down'>-546</td></tr><tr><td>一德期货</td><td class='num'>13,910</td><td class='num down'>-590</td></tr><tr><td>中信期货</td><td class='num'>13,530</td><td class='num up'>+260</td></tr><tr><td>大地期货</td><td class='num'>13,039</td><td class='num down'>-375</td></tr></table>
+    </div>
+  </div>
+  <div class="note">12-18 净空 30,667 → 12-24 净空 27,938 手，5 日窗口累计减空 2,729 手；今日空头减仓 7,271 手。</div>
+  <p style="margin-top:10px"><b>【持仓研判】</b>资金面偏空但边际转弱。国泰君安空单 29,993 手（+849）仍牢牢占据主导，东证/一德/大地合计减空 1,511 手属获利兑现；多头前 5 全部加仓（合计 +2,878），说明低位有承接盘，短线下跌不会一蹴而就。</p>
+</div>
+  
+<div class="card">
+  <h3>③ 期限结构<span class="n">contango（远月升水）</span></h3>
+  <div class="termbar"><span class="c">CJ2705</span><span class="track"><span class="fill" style="width:32.0%"></span></span><span class="p">5,080.0</span><span class="mini">主力</span></div><div class="termbar"><span class="c">CJ2707</span><span class="track"><span class="fill" style="width:55.4%"></span></span><span class="p">5,180.0</span><span class="mini">次主力</span></div><div class="termbar"><span class="c">CJ2709</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="p">5,370.0</span><span class="mini">远月</span></div>
+  <div class="note">05 对 07 贴水 100 元、对 09 贴水 290 元，远月升水反映新季丰产与陈货压制的双重预期；期货较河北一级现货升水 580 元，意味着盘面已给出“品质升水 + 时间价值”，估值偏贵。</div>
+</div>
+</div>
+
+<div class="sec">三轮多空辩论</div>
+
+<div class="round">第一轮 · 立论陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">空方 60% / 多方 40%</span></h3><p>三个核心逻辑：<b>其一，双底支撑有效。</b>12-17 盘中跌破 5,000 后 12-18 收 5,155、12-21 冲 5,310，4,980/4,995 双底两次被买回；今日最低 5,065 仍未破前低，说明低位有实盘承接。</p><p><b>其二，超卖 + 低仓单。</b>RSI 28.6 进超卖区，KDJ 30/26.7；仓单仅 298 张、有效预报 93 张，1 月合约面临交割时无货可交，空头继续打压需要真金白银。</p><p><b>其三，节前备货与空头减仓。</b>元旦—春节备货窗口开启，销区现货已止跌企稳；今日空头减仓 7,271 手、多头前 5 席位全部加仓（+2,878），资金正在做低位博弈。策略：5,000-5,050 轻仓试多，目标 5,260/5,345，跌破 4,960 离场。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>三个核心逻辑：<b>其一，趋势强度压倒一切。</b>ADX 50.4、MDI 33.3 对 PDI 11.8，是七品种里最极端的单边空头；EMA5<10<20<60 完整空头排列，EMA20 五日下移 4.5%，趋势没有任何转向迹象。</p><p><b>其二，供需双宽松。</b>2026/27 新疆灰枣产量 60 万吨以上，叠加 2025/26 结转库存近八季高位，36 家样本库存周增 18.39%；产区收购价阿克苏仅 1.1 元/公斤，成本锚持续下移。旺季不旺，销区按需小单。</p><p><b>其三，估值与结构均不利多头。</b>期货对河北一级现货升水 580 元（12.9%），contango 结构远月更高；今日 -2.78% 增仓 11,398 手跌破 5,200 箱体，量价配合向下。策略：5,150-5,220 反抽做空，目标 4,980/4,900，5,320 止损。</p></div>
+</div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">空方 60% / 多方 40%</span></h3><p><b>驳“趋势强度压倒一切”：</b>ADX 50.4 衡量的是“过去”的趋势强度，不是未来。历史上 ADX>50 且 RSI<30 的组合，往往对应趋势末段的加速赶底；此时顺势做空的赔率最差——向下 100 元到 4,980 双底，向上 265 元到 5,345。</p><p><b>驳“供需双宽松”：</b>丰产已被交易两个月，05 合约从 6,400 跌到 5,080、跌幅 21%；结转库存高是“陈货”，而交割标准要求 2026 年 11 月 1 日之后生产的新货，陈货无法交割，这是仓单只有 298 张的根本原因。</p><p><b>驳“升水 580 元”：</b>升水已从 725 元收敛到 580 元，压缩了 20%，估值压力正在释放；且红枣期货长期对现货升水（品质与运费），580 元并不极端。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p><b>驳“双底支撑”：</b>今日收 5,080、最低 5,065，已经贴近双底颈线；所谓“两次买回”是 12-18/12-21 的空头回补，不是趋势买盘。真正的双底需要放量突破颈线 5,345，现在连 5,260 都站不上。</p><p><b>驳“超卖 + 低仓单”：</b>超卖在 ADX 50 的趋势里可以持续数周；仓单低是因为新枣刚下树、注册需要时间，1 月合约并非主力交割月，挤仓逻辑不成立。</p><p><b>驳“节前备货”：</b>今年旺季特征缺失是机构共识——销区走货慢于往年同期，贸易商主动备货意愿低，部分持货商小幅让价仍难放量。备货预期已被证伪一次，不能再用第二次。</p></div>
+</div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">空方 60% / 多方 40%</span></h3><p>终局：<b>这是“空头趋势末端”与“现货升水收敛”的对赌，我选择站在趋势一边，但只做反抽。</b>5,150-5,220 建空，均价 5,185，止损 5,320（风险 135 元），目标 4,980（+205）、4,900（+285），赔率 1.5-2.1。关键触发：明日若反弹不过 5,220 且缩量，则空单持有；若放量站上 5,260，我认错离场。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>终局：<b>我承认趋势向下，但不认为现在是好的做空点。</b>理由很简单：价格距 4,980 只有 100 元，而距 5,320 止损有 240 元，赔率 1:2.4 对空头不利；且 ADX 50.4 + RSI 28.6 是典型的“强趋势 + 超卖”，随时可能出现 150-200 元的空头回补反弹。真正的机会是等反弹到 5,260-5,300 再空，或者等 4,980 放量跌破后追。现在做空，赢面小、赔率差。</p></div>
+</div>
+
+<div class="sec">最终裁决</div>
+
+<div class="two">
+  <div class="card">
+    <h3>⚖️ 六维多空评分</h3>
+    <table>
+      <tr><th>维度</th><th class="num">多空分</th><th>理由</th></tr>
+      <tr><td>库存</td><td class='num down'>2/10</td><td>36 家样本库存周增 18.39%，结转近八季高位</td></tr><tr><td>仓单</td><td class='num down'>4/10</td><td>仓单 298 张极低，无挤仓也无买盘</td></tr><tr><td>期限结构</td><td class='num down'>3/10</td><td>contango，期货升水现货 580 元</td></tr><tr><td>技术面</td><td class='num down'>3/10</td><td>ADX 50.4 极强空头，但 RSI 28.6 超卖</td></tr><tr><td>新闻基本面</td><td class='num down'>3/10</td><td>新季 60 万吨 + 需求旺季不旺</td></tr><tr><td>持仓席位</td><td class='num down'>4/10</td><td>净空 27,938，今日减空 7,271</td></tr>
+    </table>
+    <div class="note">评分口径：>5 偏多、<5 偏空、=5 中性；最终裁决为六维加权后与辩论胜负手交叉验证的结果。</div>
+  </div>
+  <div class="card">
+    <h3>🏆 双方最强 / 最弱</h3>
+    <p><b>多头最强：</b>4,980 双底两次被买回，仓单 298 张 + 节前备货窗口，短线存在空头回补空间。</p>
+    <p><b>多头最弱：</b>升水 580 元、库存周增 18.39%，任何反弹都缺乏现货配合。</p>
+    <p><b>空头最强：</b>ADX 50.4 的极端趋势 + 供需双宽松，今日增仓破位确认方向。</p>
+    <p><b>空头最弱：</b>已逼近双底与超卖区，追空赔率差，且空头开始减仓 7,271 手。</p>
+    <p><b>裁决：</b>判空头，但只做反抽不做破位追空。趋势与基本面都指向下，赔率要求入场点必须在 5,150 之上；若明日放量站上 5,260 则本判断失效。</p>
+  </div>
+</div>
+<div class="card" style="margin-top:18px">
+  <h3>📋 决策方案</h3>
+  <table class="decision">
+    <tr><td>方向</td><td><b class="down">空</b>　胜率评估：空方 60% / 多方 40%</td></tr>
+    <tr><td>入场区间</td><td>5150~5220（反抽做空）</td></tr>
+    <tr><td>目标位</td><td>第一目标 4,980　第二目标 4,900</td></tr>
+    <tr><td>止损位</td><td>5320（12-23 高点 5345 下方）</td></tr>
+    <tr><td>仓位建议</td><td>趋势仓位 0.6 倍，反抽分批（5160 / 5210）</td></tr>
+    <tr><td>核心逻辑</td><td>新季新疆灰枣 60 万吨以上 + 结转库存近八季高位 + 36 家样本周增 18.39%，期货升水现货 580 元；ADX 50.4 强空头、今日增仓 11,398 手跌破 5,200 箱体，反抽 5,150-5,220 做空。</td></tr>
+    <tr><td>风险提示</td><td>① RSI 28.6 超卖 + 双底 4,980 未破，空头回补可能带来 150-200 元反弹；② 节前备货超预期或新疆风雪阻滞货权转移；③ 仓单仅 298 张，若 1 月合约出现交割博弈，近月可能脉冲上行。最大风险为反弹至 5,345（约 +5.2%）。</td></tr>
+  </table>
+</div>
+
+<div class="card" style="margin-top:18px;border-color:rgba(255,209,102,.35)">
+  <h3>🎯 置信度评估<span class="n">结论在下一交易日或未来数日内触发的概率</span></h3>
+  <div class="kv"><span class="k">基础置信度</span><span class="v">57%</span></div>
+  <div class="kv"><span class="k">复盘校准系数（50-59 档）</span><span class="v">×0.9</span></div>
+  <div class="kv"><span class="k">校准后置信度</span><span class="v" style="color:var(--gold);font-weight:700">51%</span></div>
+  <div class="kv"><span class="k">预期触发窗口</span><span class="v">1~3 个交易日</span></div>
+  <div class="note">基础 57%：趋势（ADX 50.4）与基本面明确偏空，但超卖 + 双底 + 空头减仓三项抵扣，故不给 60 以上；按复盘 50-59 档系数 0.90（该档近 5 日 10 笔实际触发 50%）校准为 51%。该品种近 3 次方向仅命中 1 次（33.3%），已按规则在第二轮辩论中补充反向证据复核，故不额外上调。</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h3>📐 双周期趋势与入场位置（tools/trend_location.py）<span class="badge fail">未通过</span></h3>
+  <div class="two">
+    <div>
+      <div class="kv"><span class="k">日线趋势 / 强度</span><span class="v">空 / 强</span></div>
+      <div class="kv"><span class="k">日线布林 %B</span><span class="v">0.163</span></div>
+      <div class="kv"><span class="k">距EMA10（日线）</span><span class="v">-1.12 ATR</span></div>
+      <div class="kv"><span class="k">日线 ADX / 斜率</span><span class="v">50.4 / -2.962%</span></div>
+    </div>
+    <div>
+      <div class="kv"><span class="k">小时趋势</span><span class="v">空</span></div>
+      <div class="kv"><span class="k">小时布林 %B</span><span class="v">-0.053</span></div>
+      <div class="kv"><span class="k">距EMA10（小时）</span><span class="v">-1.61 ATR</span></div>
+      <div class="kv"><span class="k">位置评分</span><span class="v" style="color:var(--gold)">50.0</span></div>
+    </div>
+  </div>
+  <div class="note">规则判定：追空（距小时EMA10 -1.61ATR<-1）；盈亏比不足（1.13<1.5）；位置评分不足（50<60）；允许方向：空；建议止损（引擎测算）：5366.95</div>
+</div>
+
+<div class="foot">
+  数据来源：新浪财经期货日K/小时线（行情，2026-12-24 收盘）、AKShare 前20会员持仓与交易所仓单日报（fetch_positions.py）、
+  iFinD 财经资讯与行业数据（现货/库存/开工/研报观点）、tools/review_engine.py 5 日滚动复盘、tools/position_trend.py 持仓趋势、tools/trend_location.py 位置过滤。<br>
+  本报告由 AI 多 Agent 辩论框架生成，所有数据均标注来源，缺失项已明确标注；仅供研究参考，不构成任何投资建议。期货交易有杠杆风险，请独立判断并严格止损。
+</div>
+</div></body></html>

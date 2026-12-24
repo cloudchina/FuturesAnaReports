@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对二甲苯PX2703 深度分析 · 多Agent辩论报告 2026-12-24</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#111827; --panel2:#0d1420; --line:#1f2a3a;
+  --txt:#e6edf7; --sub:#8b9bb4; --bull:#ff5c5c; --bear:#12c48b; --neu:#f0a929;
+  --acc:#4d9dff; --gold:#ffd166;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#12203a 0%,#080b12 55%,#05070c 100%);
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.hd h1{font-size:30px;letter-spacing:1px}
+.hd .tag{color:var(--sub);font-size:13px;margin-top:6px}
+.quote{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.quote .px{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.quote .chg{font-size:17px;font-weight:600}
+.up{color:var(--bull)} .down{color:var(--bear)} .flat{color:var(--neu)}
+.mini{color:var(--sub);font-size:12.5px}
+.banner{margin:0 0 26px;border-radius:16px;padding:22px 24px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(77,157,255,.10),rgba(255,209,102,.05))}
+.banner .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.banner .dir{font-size:38px;font-weight:800;letter-spacing:2px}
+.banner .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:13px}
+.banner .sum{margin-top:12px;color:#cfe0f5;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px}
+.card h3{font-size:15px;color:#dbe7f7;letter-spacing:.5px;margin-bottom:12px;display:flex;
+  justify-content:space-between;align-items:center}
+.card h3 span.n{color:var(--sub);font-size:12px;font-weight:400}
+.sec{margin:34px 0 14px;font-size:19px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.sec:before{content:"";width:4px;height:19px;background:var(--acc);border-radius:2px;display:inline-block}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--sub)}
+.kv .v{color:#e6edf7;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:6px;background:#1b2536;overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%}
+.bar .b{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
+.bar .s{background:linear-gradient(90deg,#12c48b,#0e9e74)}
+.note{color:var(--sub);font-size:12.5px;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.termbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.termbar .c{width:78px;color:var(--sub)}
+.termbar .track{flex:1;background:#141d2c;border-radius:5px;height:20px;position:relative}
+.termbar .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#1d4d7a,#4d9dff)}
+.termbar .p{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.round{margin:14px 0 10px;color:var(--gold);font-size:13px;letter-spacing:1px}
+p{font-size:13.8px;color:#d5e2f2;margin-bottom:9px}
+p b{color:#fff}
+ul{margin:6px 0 10px 18px}
+li{font-size:13.4px;color:#cfdcec;margin:4px 0}
+.decision td:first-child{color:var(--sub);width:110px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6b7a91;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.pass{color:var(--bear);border-color:rgba(18,196,139,.5);background:rgba(18,196,139,.08)}
+.fail{color:#ff8a8a;border-color:rgba(255,92,92,.45);background:rgba(255,92,92,.08)}
+</style></head>
+<body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1>对二甲苯 PX2703 深度分析</h1>
+    <div class="tag">6 大维度数据 + 3 轮多空辩论 + 总决策官裁决　|　报告日期 2026-12-24　|　郑州商品交易所（CZCE）</div>
+  </div>
+  <div class="quote">
+    <div class="px up">8,226.0</div>
+    <div class="chg up">+0.19%</div>
+    <div class="mini">持仓 154,368 手（+1,713）<br>成交 198,468 手　ATR14 228.9（2.78%）</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir flat">中性</div>
+    <div class="pill">胜率 多方 50% / 空方 50%</div>
+    <div class="pill">置信度 34%（1~3 个交易日）</div>
+    <div class="pill">入场 区间 8000~8400（不设单边入场）</div>
+    <div class="pill">目标 8,400 / 8,000</div>
+    <div class="pill">止损 区间外止损（跌破 7900 或站上 8480）</div>
+  </div>
+  <div class="sum">PX 供应偏紧、PXN 260 美元处中性偏低、PTA 加工费高且库存低带动高开工意愿，今日 +0.19% 逆势收红显抗跌；但 ADX 14.1 完全无趋势、原油 -3.24% 压制成本端，多空僵持，判中性区间 8,000-8,400。</div>
+</div>
+
+<div class="sec">六维数据全景</div>
+<div class="grid">
+  
+    <div class="card">
+      <h3>📦 ① 库存<span class="n">多空倾向 6/10</span></h3>
+      <div class="kv"><span class="k">PX 开工率</span><span class="v">75.16%</span></div><div class="kv"><span class="k">PX 周加工费</span><span class="v">277.8 美元/吨（环比下滑）</span></div><div class="kv"><span class="k">PXN</span><span class="v">约 260 美元/吨（中性偏低）</span></div><div class="kv"><span class="k">库存状态</span><span class="v">供应偏紧，国内原料难以满足下游需求</span></div>
+      <div class="bar"><i class="b" style="width:60%"></i><i class="s" style="width:40%"></i></div>
+      <div class="note">供应偏紧 + 加工费中性偏低，是 PX 相对抗跌的核心；但进口预期回升将缓解紧张。</div>
+    </div>
+    <div class="card">
+      <h3>🧾 ② 仓单<span class="n">多空倾向 5/10</span></h3>
+      <div class="kv"><span class="k">郑商所仓单</span><span class="v">未采集（本报告未覆盖）</span></div><div class="kv"><span class="k">PX2703 持仓</span><span class="v">154,368 手（+1,713）</span></div><div class="kv"><span class="k">今日成交</span><span class="v">198,468 手（量比 0.91）</span></div><div class="kv"><span class="k">主力合约</span><span class="v">PX2703</span></div>
+      <div class="bar"><i class="b" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+      <div class="note">仓单数据缺失已标注；持仓小幅增加、成交缩量，多空均无强驱动。</div>
+    </div>
+    <div class="card">
+      <h3>📈 ③ 期限结构<span class="n">多空倾向 5/10</span></h3>
+      <div class="kv"><span class="k">PX2703 / 2705 / 2709</span><span class="v">8226 / 8058 / 7782</span></div><div class="kv"><span class="k">03 对 05 / 03 对 09 升水</span><span class="v">168 / 444 元</span></div><div class="kv"><span class="k">PX 现货（12-17）</span><span class="v">1,039.67 美元/吨（-1.66）</span></div><div class="kv"><span class="k">结构</span><span class="v">backwardation（近强远弱）</span></div>
+      <div class="bar"><i class="b" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+      <div class="note">backwardation 反映近端供应偏紧；但 09 合约深贴水已把远月投产预期定价，月差交易优于单边。</div>
+    </div>
+    <div class="card">
+      <h3>📊 ④ 技术面<span class="n">多空倾向 5/10</span></h3>
+      <div class="kv"><span class="k">均线</span><span class="v">EMA5 8207 > EMA10 8164 > EMA20 8152，EMA60 8260 在上</span></div><div class="kv"><span class="k">ADX / PDI / MDI</span><span class="v">14.1 / 25.5 / 23.4</span></div><div class="kv"><span class="k">MACD 红柱</span><span class="v">119.1（前值 145.6，收窄）</span></div><div class="kv"><span class="k">RSI / %B</span><span class="v">51.8 / 0.65</span></div>
+      <div class="bar"><i class="b" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+      <div class="note">短期均线多头、长期均线压制，ADX 14.1 无趋势；%B 0.65 处区间中上部，上下空间对称。</div>
+    </div>
+    <div class="card">
+      <h3>📰 ⑤ 新闻基本面<span class="n">多空倾向 5/10</span></h3>
+      <div class="kv"><span class="k">下游开工</span><span class="v">PTA 70.7%、聚酯 73.66%</span></div><div class="kv"><span class="k">PTA 状态</span><span class="v">加工费极高、库存偏低，开工意愿强</span></div><div class="kv"><span class="k">进口</span><span class="v">亚洲其他装置重启，进口预期逐渐恢复</span></div><div class="kv"><span class="k">成本</span><span class="v">原油 -3.24%，石脑油/PX 成本支撑转弱</span></div>
+      <div class="bar"><i class="b" style="width:50%"></i><i class="s" style="width:50%"></i></div>
+      <div class="note">下游高开工意愿支撑 PX 需求，供应偏紧未解；但成本端回落与进口回升形成对冲，方向不明。</div>
+    </div>
+    <div class="card">
+      <h3>🏛️ ⑥ 持仓席位<span class="n">多空倾向 4/10</span></h3>
+      <div class="kv"><span class="k">席位数据</span><span class="v">未采集（fetch_positions.py 覆盖 8 品种，不含 PX）</span></div><div class="kv"><span class="k">替代口径</span><span class="v">PX2703 持仓 154,368 手（+1,713），成交 19.8 万手</span></div><div class="kv"><span class="k">拥挤度</span><span class="v">无法评估，标注为数据缺失</span></div><div class="kv"><span class="k">影响</span><span class="v">持仓维度评分下调至中性偏低</span></div>
+      <div class="bar"><i class="b" style="width:40%"></i><i class="s" style="width:60%"></i></div>
+      <div class="note">数据缺失已标注；PX 上市时间较短、席位集中度信息有限，本报告以供需与成本为主。</div>
+    </div>
+</div>
+
+<div class="sec">技术面深度研判</div>
+
+<div class="card">
+  <h3>④ 技术面深度面板<span class="n">PX2703 收 8226（+0.19%）　EMA5 8207 / 10 8164 / 20 8152 / 60 8260　ADX 14.1</span></h3>
+  <div class="two">
+    <div>
+      <p><b>【趋势指标】</b>EMA5 8207.2 > EMA10 8164.3 > EMA20 8152.0，短期均线多头，但 EMA60 8260.3 在上方压制；ADX 14.1、PDI 25.5 对 MDI 23.4，完全无趋势。</p>
+      <p><b>【震荡指标】</b>MACD 零轴上方 DIF 99.0 附近、红柱 119.1（前值 145.6，收窄）；RSI14 51.8 居中；KDJ 69.1/64.1/79.2，J 值偏高；BOLL 7808/8129/8450，%B 0.65。</p>
+      <p><b>【量能】</b>成交 19.8 万手（量比 0.91）；持仓 15.4 万手（+1,713）。今日开 8,222、高 8,300 附近、收 8,226，逆势收红，在能化普跌中显抗跌。</p>
+      <p><b>【形态】</b>11 月以来在 7,692-8,456 大箱体震荡，12-17 冲 8,456 未破后回落至 8,150-8,260 中枢；今日 +0.19% 收在 8,226，仍处箱体中部，无方向。</p>
+    </div>
+    <div>
+      <p><b>【关键价位】</b></p>
+      <ul><li>第一压力 8,260（EMA60）</li><li>第二压力 8,400 / 8,456（12-17 高点）</li><li>强压力 8,500（2026 年高位区）</li></ul>
+      <ul><li>第一支撑 8,152（EMA20）/ 8,100 整数关口</li><li>第二支撑 7,808（BOLL 下轨）</li><li>强支撑 7,692（20 日低点）</li></ul>
+      <p><b>【多指标共振】</b>多头信号：供应偏紧、PXN 260 美元偏低、PTA 高开工意愿、短期均线多头（4 个）；空头信号：EMA60 压制、原油 -3.24%、进口预期回升、MACD 红柱收窄（4 个）；中性：ADX 14.1、RSI 51.8、%B 0.65</p>
+      <p><b>【综合结论】</b>技术面完全中性、箱体中部；单边无优势，8,000-8,400 区间内高抛低吸或观望，月差（03-09）优于单边。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">持仓席位与期限结构</div>
+<div class="grid">
+  
+<div class="card">
+  <h3>⑥ 持仓席位面板<span class="n">数据日期 2026-12-24　来源：未采集（fetch_positions.py 未覆盖 PX）</span></h3>
+  <div class="kv"><span class="k">前20名净持仓</span><span class="v">未采集</span></div>
+  <div class="kv"><span class="k">多/空集中度（CR5）</span><span class="v">未采集</span></div>
+  <div class="kv"><span class="k">5日窗口累计变化 / 连续同向</span><span class="v">未采集</span></div>
+  <div class="note">持仓席位数据未采集，无法给出前 20 名净持仓与 5 日趋势；仅以 PX2703 持仓 154,368 手（+1,713）、成交 19.8 万手作参考。</div>
+  <p style="margin-top:10px"><b>【持仓研判】</b>持仓维度数据缺失已标注；PX 上市时间较短，席位数据代表性有限，本报告以供需、成本与月差为主。</p>
+</div>
+  
+<div class="card">
+  <h3>③ 期限结构<span class="n">backwardation（近强远弱）</span></h3>
+  <div class="termbar"><span class="c">PX2703</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="p">8,226.0</span><span class="mini">主力</span></div><div class="termbar"><span class="c">PX2705</span><span class="track"><span class="fill" style="width:74.3%"></span></span><span class="p">8,058.0</span><span class="mini">次主力</span></div><div class="termbar"><span class="c">PX2709</span><span class="track"><span class="fill" style="width:32.0%"></span></span><span class="p">7,782.0</span><span class="mini">远月</span></div>
+  <div class="note">03 对 05 升水 168 元、对 09 升水 444 元，近端偏紧、远端定价投产；03-09 正套（多 03 空 09）是比单边更清晰的结构性机会。</div>
+</div>
+</div>
+
+<div class="sec">三轮多空辩论</div>
+
+<div class="round">第一轮 · 立论陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 50% / 空方 50%</span></h3><p>三个核心逻辑：<b>其一，供应偏紧未解。</b>PX 开工 75.16%、国内原料难以满足下游需求，PXN 约 260 美元处中性偏低；PTA 加工费极高、库存低，开工意愿强（70.7%），对 PX 形成刚性需求。</p><p><b>其二，抗跌性已验证。</b>今日能化普跌（SC -3.24%、FU -2.18%、BU -2.13%），PX 逆势 +0.19% 收红，说明产业买盘与低库存支撑真实存在。</p><p><b>其三，月差结构偏紧。</b>03 对 09 升水 444 元，近端紧张；仓单与库存低位下，03 合约存在挤仓可能。策略：8,100-8,160 轻仓试多，目标 8,400/8,456，跌破 7,950 离场。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>三个核心逻辑：<b>其一，成本端转弱。</b>原油 -3.24%、石脑油回落，PX 成本支撑下移；PX 周加工费 277.8 美元已在下滑，估值修复空间被压缩。</p><p><b>其二，进口将恢复。</b>亚洲其他地区装置重启、东北亚负荷回升至高位，进口预期逐渐恢复，国内供应偏紧格局或在明年初缓解。</p><p><b>其三，技术无趋势且长期均线压制。</b>ADX 14.1，EMA60 8,260 压制，今日高点未破 8,300；%B 0.65 处区间中上部，向下空间大于向上。策略：8,300-8,360 试空，目标 8,100/7,950，8,450 止损。</p></div>
+</div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 50% / 空方 50%</span></h3><p><b>驳“成本端转弱”：</b>PX 的定价核心是 PXN 加工费而非绝对油价，PXN 260 美元处中性偏低，成本下跌反而会修复 PXN，PX 抗跌性今日已验证（原油 -3.24%，PX +0.19%）。</p><p><b>驳“进口将恢复”：</b>进口恢复是“预期”，当前港口库存与流通货源仍紧；且 PTA 高开工会把进口增量迅速消化，紧张格局可延续至明年初。</p><p><b>驳“技术无趋势”：</b>无趋势意味着不能做空——ADX 14.1 的箱体里，靠近下沿做多、靠近上沿做空才有胜率；现在 8,226 处中部，双方都不该动手。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p><b>驳“供应偏紧未解”：</b>开工 75.16% 并不低，且亚洲装置重启后进口将补充；PTA 高开工意愿来自高加工费，一旦加工费回落，PX 需求会快速下台阶。</p><p><b>驳“抗跌性已验证”：</b>单日 +0.19% 不能证明抗跌，过去 10 个交易日 PX 从 8,456 跌到 8,226（-2.7%），与原油跌幅基本同步，抗跌只是今日的偶然。</p><p><b>驳“月差偏紧”：</b>03 对 09 升水 444 元已被充分交易，正套的年化收益不足 12%，且要承担仓单与交割风险，不构成单边做多理由。</p></div>
+</div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 50% / 空方 50%</span></h3><p>终局：<b>这是典型的“供需偏紧 vs 成本回落”僵持。</b>8,000-8,400 箱体内，8,100 附近做多、8,400 附近做空是唯一有赔率的方式；8,226 的中枢不值得动手。我更倾向 03-09 正套做结构，而不是赌单边。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>终局：<b>我同意观望，但若必须选方向，我选偏空。</b>理由是成本端在跌、进口在恢复、EMA60 压制，8,260 之上是空头更好的位置。8,300-8,360 试空，止损 8,450，目标 8,100，赔率约 1.8。</p></div>
+</div>
+
+<div class="sec">最终裁决</div>
+
+<div class="two">
+  <div class="card">
+    <h3>⚖️ 六维多空评分</h3>
+    <table>
+      <tr><th>维度</th><th class="num">多空分</th><th>理由</th></tr>
+      <tr><td>库存</td><td class='num up'>6/10</td><td>PX 供应偏紧，PXN 260 美元中性偏低</td></tr><tr><td>仓单</td><td class='num flat'>5/10</td><td>数据未采集，持仓 +1,713</td></tr><tr><td>期限结构</td><td class='num flat'>5/10</td><td>03 升水 09 达 444 元，近端偏紧</td></tr><tr><td>技术面</td><td class='num flat'>5/10</td><td>短期均线多头、EMA60 压制，ADX 14.1</td></tr><tr><td>新闻基本面</td><td class='num flat'>5/10</td><td>PTA 高开工 vs 进口恢复、成本回落</td></tr><tr><td>持仓席位</td><td class='num down'>4/10</td><td>数据未采集，权重下调</td></tr>
+    </table>
+    <div class="note">评分口径：>5 偏多、<5 偏空、=5 中性；最终裁决为六维加权后与辩论胜负手交叉验证的结果。</div>
+  </div>
+  <div class="card">
+    <h3>🏆 双方最强 / 最弱</h3>
+    <p><b>多头最强：</b>供应偏紧 + PXN 中性偏低 + 今日逆势收红，箱体下沿有实盘支撑。</p>
+    <p><b>多头最弱：</b>缺乏趋势与增量资金，向上到 8,400 需要原油配合，而原油在跌。</p>
+    <p><b>空头最强：</b>成本回落 + 进口恢复 + EMA60 压制，8,300 以上是较好的空点。</p>
+    <p><b>空头最弱：</b>ADX 14.1 箱体中部，做空缺乏空间；供应偏紧随时可能因装置意外而收紧。</p>
+    <p><b>裁决：</b>判中性。多空逻辑对等且都缺乏催化，8,000-8,400 箱体震荡概率最高；单边不参与，结构性机会在 03-09 正套。</p>
+  </div>
+</div>
+<div class="card" style="margin-top:18px">
+  <h3>📋 决策方案</h3>
+  <table class="decision">
+    <tr><td>方向</td><td><b class="flat">中性</b>　胜率评估：多方 50% / 空方 50%</td></tr>
+    <tr><td>入场区间</td><td>区间 8000~8400（不设单边入场）</td></tr>
+    <tr><td>目标位</td><td>第一目标 8,400　第二目标 8,000</td></tr>
+    <tr><td>止损位</td><td>区间外止损（跌破 7900 或站上 8480）</td></tr>
+    <tr><td>仓位建议</td><td>观望，不建仓</td></tr>
+    <tr><td>核心逻辑</td><td>PX 开工 75.16%、PXN 260 美元中性偏低、PTA 高开工意愿支撑需求，今日逆势 +0.19%；但原油 -3.24% 压制成本、亚洲装置重启后进口恢复、EMA60 8,260 压制，ADX 14.1 无趋势，判 8,000-8,400 区间。</td></tr>
+    <tr><td>风险提示</td><td>① 原油若继续下跌，PX 成本支撑失效；② 亚洲进口集中到港使供应转松；③ 若 PTA 加工费快速回落，PX 需求下台阶。最大风险为跌破 7,808（BOLL 下轨，约 -5.1%）。</td></tr>
+  </table>
+</div>
+
+<div class="card" style="margin-top:18px;border-color:rgba(255,209,102,.35)">
+  <h3>🎯 置信度评估<span class="n">结论在下一交易日或未来数日内触发的概率</span></h3>
+  <div class="kv"><span class="k">基础置信度</span><span class="v">48%</span></div>
+  <div class="kv"><span class="k">复盘校准系数（<50 档）</span><span class="v">×0.7</span></div>
+  <div class="kv"><span class="k">校准后置信度</span><span class="v" style="color:var(--gold);font-weight:700">34%</span></div>
+  <div class="kv"><span class="k">预期触发窗口</span><span class="v">1~3 个交易日</span></div>
+  <div class="note">基础 48%：多空逻辑对等、ADX 14.1 完全无趋势，置信度天然偏低；按 <50 档系数 0.70 校准为 33.6%，取整 34%，未做裁剪（区间 10%~95%）。该品种为关联比较用途，ADX 14.1 无趋势，不参与最终推送排序。</div>
+</div>
+
+
+<div class="foot">
+  数据来源：新浪财经期货日K/小时线（行情，2026-12-24 收盘）、AKShare 前20会员持仓与交易所仓单日报（fetch_positions.py）、
+  iFinD 财经资讯与行业数据（现货/库存/开工/研报观点）、tools/review_engine.py 5 日滚动复盘、tools/position_trend.py 持仓趋势、tools/trend_location.py 位置过滤。<br>
+  本报告由 AI 多 Agent 辩论框架生成，所有数据均标注来源，缺失项已明确标注；仅供研究参考，不构成任何投资建议。期货交易有杠杆风险，请独立判断并严格止损。
+</div>
+</div></body></html>

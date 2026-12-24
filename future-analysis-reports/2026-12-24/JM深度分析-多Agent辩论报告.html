@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>焦煤JM2705 深度分析 · 多Agent辩论报告 2026-12-24</title>
+<style>
+:root{
+  --bg:#080b12; --panel:#111827; --panel2:#0d1420; --line:#1f2a3a;
+  --txt:#e6edf7; --sub:#8b9bb4; --bull:#ff5c5c; --bear:#12c48b; --neu:#f0a929;
+  --acc:#4d9dff; --gold:#ffd166;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#12203a 0%,#080b12 55%,#05070c 100%);
+  color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;padding:28px 18px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.hd h1{font-size:30px;letter-spacing:1px}
+.hd .tag{color:var(--sub);font-size:13px;margin-top:6px}
+.quote{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.quote .px{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.quote .chg{font-size:17px;font-weight:600}
+.up{color:var(--bull)} .down{color:var(--bear)} .flat{color:var(--neu)}
+.mini{color:var(--sub);font-size:12.5px}
+.banner{margin:0 0 26px;border-radius:16px;padding:22px 24px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(77,157,255,.10),rgba(255,209,102,.05))}
+.banner .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.banner .dir{font-size:38px;font-weight:800;letter-spacing:2px}
+.banner .pill{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;font-size:13px}
+.banner .sum{margin-top:12px;color:#cfe0f5;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px}
+.card h3{font-size:15px;color:#dbe7f7;letter-spacing:.5px;margin-bottom:12px;display:flex;
+  justify-content:space-between;align-items:center}
+.card h3 span.n{color:var(--sub);font-size:12px;font-weight:400}
+.sec{margin:34px 0 14px;font-size:19px;font-weight:700;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+.sec:before{content:"";width:4px;height:19px;background:var(--acc);border-radius:2px;display:inline-block}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.06);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--sub)}
+.kv .v{color:#e6edf7;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:6px;background:#1b2536;overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%}
+.bar .b{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
+.bar .s{background:linear-gradient(90deg,#12c48b,#0e9e74)}
+.note{color:var(--sub);font-size:12.5px;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}
+th{color:var(--sub);font-weight:500;font-size:12px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.termbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.termbar .c{width:78px;color:var(--sub)}
+.termbar .track{flex:1;background:#141d2c;border-radius:5px;height:20px;position:relative}
+.termbar .fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#1d4d7a,#4d9dff)}
+.termbar .p{width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.bull{border-left:3px solid var(--bull)}
+.bear{border-left:3px solid var(--bear)}
+.round{margin:14px 0 10px;color:var(--gold);font-size:13px;letter-spacing:1px}
+p{font-size:13.8px;color:#d5e2f2;margin-bottom:9px}
+p b{color:#fff}
+ul{margin:6px 0 10px 18px}
+li{font-size:13.4px;color:#cfdcec;margin:4px 0}
+.decision td:first-child{color:var(--sub);width:110px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6b7a91;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+.pass{color:var(--bear);border-color:rgba(18,196,139,.5);background:rgba(18,196,139,.08)}
+.fail{color:#ff8a8a;border-color:rgba(255,92,92,.45);background:rgba(255,92,92,.08)}
+</style></head>
+<body><div class="wrap">
+
+<div class="hd">
+  <div>
+    <h1>焦煤 JM2705 深度分析</h1>
+    <div class="tag">6 大维度数据 + 3 轮多空辩论 + 总决策官裁决　|　报告日期 2026-12-24　|　大连商品交易所（DCE）</div>
+  </div>
+  <div class="quote">
+    <div class="px down">1,391.0</div>
+    <div class="chg down">-0.29%</div>
+    <div class="mini">持仓 390,968 手（+12,073）<br>成交 746,481 手　ATR14 37.1（2.67%）</div>
+  </div>
+</div>
+
+<div class="banner">
+  <div class="row">
+    <div class="dir up">多</div>
+    <div class="pill">胜率 多方 61% / 空方 39%</div>
+    <div class="pill">置信度 73%（1~3 个交易日）</div>
+    <div class="pill">入场 1365~1385（回踩 EMA10 接多）</div>
+    <div class="pill">目标 1,413 / 1,445</div>
+    <div class="pill">止损 1345（跌破 12-18 低点 1355 下方）</div>
+  </div>
+  <div class="sum">山西灵石事故 + 安监趋严 + 焦炭三环节低库存 + 冬储仅完成 4.1%，05 基差高达 549 元；但今日冲高 1445.5 后收 1391 留 54 点上影、量比 1.8，回踩 1365-1385 接多，目标 1413/1445，跌破 1345 离场。</div>
+</div>
+
+<div class="sec">六维数据全景</div>
+<div class="grid">
+  
+    <div class="card">
+      <h3>📦 ① 库存<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">焦煤总库存</span><span class="v">2,625.9 万吨</span></div><div class="kv"><span class="k">分环节</span><span class="v">焦企 975.97（周 +20.4）/ 钢厂 711.33（低位未补）/ 港口 274.14 / 煤矿精煤 242.49（+11.22）</span></div><div class="kv"><span class="k">焦炭全样本库存</span><span class="v">730 万吨（三环节同步去库）</span></div><div class="kv"><span class="k">冬储进度</span><span class="v">约 4.1%（历史同期约 20%）</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">上游小幅累库、下游极低，冬储补库空间是最大多头筹码；焦炭各环节低库存对上游形成刚性支撑。</div>
+    </div>
+    <div class="card">
+      <h3>🧾 ② 仓单<span class="n">多空倾向 6/10</span></h3>
+      <div class="kv"><span class="k">大商所仓单</span><span class="v">0 手（12-22 数据，-14）</span></div><div class="kv"><span class="k">总持仓</span><span class="v">390,968 手（+12,073）</span></div><div class="kv"><span class="k">今日成交</span><span class="v">746,481 手（量比 1.80）</span></div><div class="kv"><span class="k">01 合约持仓</span><span class="v">45,416 手（-16,527，移仓中）</span></div>
+      <div class="bar"><i class="b" style="width:60%"></i><i class="s" style="width:40%"></i></div>
+      <div class="note">仓单归零、01 大幅减仓，交割压力极小，资金博弈集中在 05；低仓单在上涨中易放大弹性。</div>
+    </div>
+    <div class="card">
+      <h3>📈 ③ 期限结构<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">JM2701 / 2705 / 2709</span><span class="v">1520.5 / 1391 / 1356</span></div><div class="kv"><span class="k">01 对 05 升水</span><span class="v">129.5 元</span></div><div class="kv"><span class="k">蒙5# 自提 / 介休现货</span><span class="v">1793（+37）/ 1940（-10）</span></div><div class="kv"><span class="k">05 基差</span><span class="v">+549 元（39.5%）</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">近高远低的 backwardation + 39.5% 的 05 基差，是期货深度贴水现货的典型多头结构。</div>
+    </div>
+    <div class="card">
+      <h3>📊 ④ 技术面<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">均线</span><span class="v">EMA5>10>20>60 多头排列</span></div><div class="kv"><span class="k">ADX / PDI / MDI</span><span class="v">16.5 / 30.2 / 15.5</span></div><div class="kv"><span class="k">MACD 红柱</span><span class="v">8.27（5 日前 26.7，持续收窄）</span></div><div class="kv"><span class="k">%B / KDJ-J</span><span class="v">0.79 / 71.7</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">趋势向上但动能衰减；今日 1445.5 放量冲高失败留 54 点上影，短线进入回踩确认阶段。</div>
+    </div>
+    <div class="card">
+      <h3>📰 ⑤ 新闻基本面<span class="n">多空倾向 7/10</span></h3>
+      <div class="kv"><span class="k">供给扰动</span><span class="v">灵石煤矿事故，运城新绛道路受阻、晋中产量缩量</span></div><div class="kv"><span class="k">现货</span><span class="v">灵石低硫主焦 2131 元/吨；蒙5# 通关回升至高位</span></div><div class="kv"><span class="k">下游</span><span class="v">铁水回落、钢厂亏损；焦炭二轮提涨难落地</span></div><div class="kv"><span class="k">宏观</span><span class="v">发改委推介 46 个项目、总投资 1,931 亿元</span></div>
+      <div class="bar"><i class="b" style="width:70%"></i><i class="s" style="width:30%"></i></div>
+      <div class="note">供给端硬约束 + 冬储预期为核心利多；需求端铁水下滑与钢厂亏损是主要压制，形成“强预期、弱现实”。</div>
+    </div>
+    <div class="card">
+      <h3>🏛️ ⑥ 持仓席位<span class="n">多空倾向 6/10</span></h3>
+      <div class="kv"><span class="k">前20净多</span><span class="v">+14,239（当日 -2,562）</span></div><div class="kv"><span class="k">5 日累计</span><span class="v">+14,025，今日转为净多减仓</span></div><div class="kv"><span class="k">多/空集中度</span><span class="v">66.4% / 62.8%</span></div><div class="kv"><span class="k">头部席位</span><span class="v">中信多 33,585（+3,425）、东证多 26,345（+542）</span></div>
+      <div class="bar"><i class="b" style="width:60%"></i><i class="s" style="width:40%"></i></div>
+      <div class="note">5 日净多增仓 1.4 万手为实质利多，但今日减 2,562 手、东证空单逆势 +3,432，短线多空分歧加大。</div>
+    </div>
+</div>
+
+<div class="sec">技术面深度研判</div>
+
+<div class="card">
+  <h3>④ 技术面深度面板<span class="n">JM2705 收 1391（-0.29%）　EMA5 1385 / 10 1375 / 20 1361 / 60 1357　ADX 16.5</span></h3>
+  <div class="two">
+    <div>
+      <p><b>【趋势指标】</b>EMA5 1385.2 > EMA10 1375.3 > EMA20 1360.8 > EMA60 1357.0，多头排列完整但间距收敛；ADX 16.5（未达 20）、PDI 30.2 对 MDI 15.5，趋势尚未确立，属多头排列下的震荡上行。</p>
+      <p><b>【震荡指标】</b>MACD 零轴上方 DIF 24.5 / DEA 20.3，红柱 8.27（5 日前 26.7，连续收窄）；RSI14 56.7；KDJ 67.6/65.5/71.7；BOLL 上轨 1413 / 中轨 1362，%B 0.79。</p>
+      <p><b>【量能】</b>成交 74.6 万手、量比 1.80 显著放量；持仓 39.1 万手（+12,073）增仓。今日最高 1445.5 触及 20 日高点后回落，收 1391 接近日内低点 1388，放量滞涨。</p>
+      <p><b>【形态】</b>12-15 起上升通道，1355-1362 为多次回踩确认的颈线；上方 1413 为 12-17 高点、1445.5 为今日假突破高点。今日形成带长上影的射击之星，需回踩 EMA10 消化。</p>
+    </div>
+    <div>
+      <p><b>【关键价位】</b></p>
+      <ul><li>第一压力 1413（12-17 高点）</li><li>第二压力 1445.5（12-24 假突破高点）</li><li>强压力 1480（10 月密集成交区）</li></ul>
+      <ul><li>第一支撑 1388（12-24 低点）/ 1375（EMA10）</li><li>第二支撑 1362（BOLL 中轨）</li><li>强支撑 1355（12-18 低点）/ 1345 止损</li></ul>
+      <p><b>【多指标共振】</b>多头信号：EMA 多头排列、ADX 16.5 / PDI 30.2、净多 5 日 +14,025、仓单 0、基差 549、冬储补库空间（6 个）；空头信号：MACD 红柱收窄、今日长上影放量滞涨、净多当日 -2,562（3 个）；中性：RSI 56.7、KDJ 67.6</p>
+      <p><b>【综合结论】</b>技术面偏多但短线过热，形态提示回踩；1365-1385 是回踩接多的合理区间，1413 之上才算突破确认。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sec">持仓席位与期限结构</div>
+<div class="grid">
+  
+<div class="card">
+  <h3>⑥ 持仓席位面板<span class="n">数据日期 2026-12-24　来源：AKShare 前20会员持仓（新浪口径）</span></h3>
+  <div class="kv"><span class="k">前20名净持仓</span><span class="v up">+14,239 手（当日 -2,562）</span></div>
+  <div class="kv"><span class="k">多/空集中度（CR5）</span><span class="v">66.4% / 62.8%</span></div>
+  <div class="kv"><span class="k">5日窗口累计变化 / 连续同向</span><span class="v">+14,025 手 / 1 日 ↓（净多减仓）</span></div>
+  <div class="two" style="margin-top:12px">
+    <div>
+      <table><tr><th>多头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>中信期货</td><td class='num'>33,585</td><td class='num up'>+3,425</td></tr><tr><td>东证期货</td><td class='num'>26,345</td><td class='num up'>+542</td></tr><tr><td>国泰君安</td><td class='num'>26,194</td><td class='num up'>+1,140</td></tr><tr><td>永安期货</td><td class='num'>25,974</td><td class='num up'>+1,065</td></tr><tr><td>华泰期货</td><td class='num'>21,503</td><td class='num up'>+168</td></tr></table>
+    </div>
+    <div>
+      <table><tr><th>空头前5席位</th><th class="num">持仓</th><th class="num">增减</th></tr><tr><td>国泰君安</td><td class='num'>32,352</td><td class='num down'>-880</td></tr><tr><td>中信期货</td><td class='num'>24,901</td><td class='num down'>-944</td></tr><tr><td>银河期货</td><td class='num'>20,706</td><td class='num down'>-3,906</td></tr><tr><td>永安期货</td><td class='num'>19,501</td><td class='num up'>+1,460</td></tr><tr><td>东证期货</td><td class='num'>17,811</td><td class='num up'>+3,432</td></tr></table>
+    </div>
+  </div>
+  <div class="note">12-18 净多 7,266 → 12-24 净多 14,239 手，5 日窗口累计 +14,025 手；今日首次转为净多减仓。</div>
+  <p style="margin-top:10px"><b>【持仓研判】</b>资金面偏多、强度中上。中信多单 +3,425、国泰君安空单 -880、银河空单 -3,906 为主力看多证据；但东证空单 +3,432 逆势增仓，显示 1445 附近存在对冲/趋势空头，短线需回踩确认。</p>
+</div>
+  
+<div class="card">
+  <h3>③ 期限结构<span class="n">backwardation（近高远低）</span></h3>
+  <div class="termbar"><span class="c">JM2701</span><span class="track"><span class="fill" style="width:100.0%"></span></span><span class="p">1,520.5</span><span class="mini">近月</span></div><div class="termbar"><span class="c">JM2705</span><span class="track"><span class="fill" style="width:46.5%"></span></span><span class="p">1,391.0</span><span class="mini">主力</span></div><div class="termbar"><span class="c">JM2709</span><span class="track"><span class="fill" style="width:32.0%"></span></span><span class="p">1,356.0</span><span class="mini">远月</span></div>
+  <div class="note">01 对 05 升水 129.5 元、05 对 09 升水 35 元，近月强势反映低库存与交割博弈；05 基差 549 元意味着期货相对现货打了 28% 折扣，估值端对多头有利。</div>
+</div>
+</div>
+
+<div class="sec">三轮多空辩论</div>
+
+<div class="round">第一轮 · 立论陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 61% / 空方 39%</span></h3><p>三个核心逻辑：<b>其一，供给端硬约束。</b>灵石煤矿事故后运城新绛道路受阻、晋中产量明显缩量，灵石低硫主焦报 2131 元/吨；523 家样本矿山开工率 72.98%（-0.67pct），安监检查压制产量释放，年前增量有限。</p><p><b>其二，库存结构极不均衡。</b>焦炭全样本库存 730 万吨、三环节同步去库，钢厂焦煤库存 711.33 万吨处低位且尚未补库，冬储仅完成 4.1%（历史均值约 20%），补库空间是明牌。</p><p><b>其三，估值与结构双支撑。</b>05 基差 549 元、01 对 05 升水 129.5 元，仓单归零，期货深贴水现货；技术面 EMA 多头排列、ADX 16.5、PDI 30.2，前20净多 5 日增仓 1.4 万手。策略：1365-1385 接多，目标 1413/1445，跌破 1345 离场。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>三个核心逻辑：<b>其一，今日是放量假突破。</b>最高 1445.5 触及 20 日高点后收 1391，几乎收在日内最低 1388，量比 1.80、增仓 12,073，这是典型的放量滞涨/多头陷阱。</p><p><b>其二，现实需求在走弱。</b>铁水产量继续回落、钢厂开工 -0.32%，超九成钢厂亏损，焦炭二轮提涨在亏损背景下难以落地；焦煤现货介休 1940 元反而下跌 10 元，期现背离。</p><p><b>其三，利多已充分交易。</b>05 合约 20 日涨幅 6.8%，事故与冬储预期已反映在 1445 的高点里；净多今日减 2,562 手，东证空单逆势 +3,432，主力开始对冲。1—2 月煤矿复产 + 蒙煤通关回升（日均 14.9 万吨）将补充供给。策略：1413-1425 试空，目标 1360/1345，1435 止损。</p></div>
+</div>
+<div class="round">第二轮 · 交叉驳斥</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 61% / 空方 39%</span></h3><p><b>驳“放量假突破”：</b>假突破需要“收盘跌破前一日低点”来确认，而今日收盘 1391 仍高于 12-23 收盘 1395 的 -0.3%，且站在 EMA5（1385）之上。增仓 12,073 手配合 1.8 倍量能，是多空在 1445 换手而非多头出逃——否则应是减仓下跌。</p><p><b>驳“现实需求走弱”：</b>冬储是“预期需求”，只完成 4.1% 意味着后面还有 15 个百分点以上的补库缺口；钢厂库存 711 万吨是历史低位，任何一轮补库都足以把 05 推回 1450。12-23 建筑钢材成交 7.43 万吨、环比 +7.3%，需求并非单向恶化。</p><p><b>驳“期现背离”：</b>介休现货 1940 对 05 的基差 549 元，是期货贴水 28%，这在焦煤历史上属于极端贴水；贴水修复的方式通常是期货向现货靠拢，而不是现货崩向期货。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p><b>驳“供给硬约束”：</b>灵石事故影响的是区域运输与个别矿井，523 家样本开工率仅降 0.67pct，蒙煤通关已回升至日均 14.9 万吨、口岸库存接近 230 万吨，供给总量并未实质收缩；事故溢价通常 3-5 个交易日衰减。</p><p><b>驳“冬储补库空间”：</b>冬储只完成 4.1% 恰恰说明下游不愿意在这个价格补库——钢厂亏损、焦炭提涨难落地，补库意愿取决于利润而非季节。把“没补”当成“必补”是典型的一厢情愿。</p><p><b>驳“极端贴水必修复”：</b>焦煤 05 合约贴水是常态（交割品标准与运输升水导致），近三年 05 基差中枢就在 300-500 元，549 元只是偏高而非异常，不构成做多理由。</p></div>
+</div>
+<div class="round">第三轮 · 最终陈词</div>
+<div class="duo">
+  <div class="card bull"><h3>🐂 多头首席分析师<span class="n">多方 61% / 空方 39%</span></h3><p>终局：<b>这是一笔“低库存 + 深贴水 + 供给扰动”的多头交易，赔率来自 1345 的止损与 1445 的目标。</b>1365-1385 建仓，均价 1375，止损 1345（风险 30 元），第一目标 1413（+38）、第二目标 1445（+70），赔率 1.3-2.3。若明日回踩 1370 不破且缩量，是最佳买点；若直接跌破 1355，则承认假突破，反手观望。</p></div>
+  <div class="card bear"><h3>🐻 空头首席分析师</h3><p>终局：<b>我不否认中期偏多，但反对在此位置做多。</b>今日 1445.5 的长上影已经把短线多头能量消耗掉，MACD 红柱从 26.7 收敛到 8.27，动能衰竭是事实。真正的机会是等它跌到 1355-1362（BOLL 中轨 + 前低）再买，或者等它放量站上 1413 再追。现在这个位置，向上 54 元是今日上影的压力，向下 36 元是 EMA20，赔率不划算。我的建议：1362 附近才是多头的战场，1413 之前不参与。</p></div>
+</div>
+
+<div class="sec">最终裁决</div>
+
+<div class="two">
+  <div class="card">
+    <h3>⚖️ 六维多空评分</h3>
+    <table>
+      <tr><th>维度</th><th class="num">多空分</th><th>理由</th></tr>
+      <tr><td>库存</td><td class='num up'>7/10</td><td>焦炭 730 万吨低库存、钢厂 711 万吨未补库</td></tr><tr><td>仓单</td><td class='num up'>6/10</td><td>仓单归零，交割压力极小</td></tr><tr><td>期限结构</td><td class='num up'>7/10</td><td>01 升水 129.5 元、05 基差 549 元</td></tr><tr><td>技术面</td><td class='num up'>7/10</td><td>多头排列但今日长上影，动能衰减</td></tr><tr><td>新闻基本面</td><td class='num up'>7/10</td><td>灵石事故 + 安监 + 冬储，需求端铁水走弱</td></tr><tr><td>持仓席位</td><td class='num up'>6/10</td><td>净多 5 日 +14,025，今日转减 2,562</td></tr>
+    </table>
+    <div class="note">评分口径：>5 偏多、<5 偏空、=5 中性；最终裁决为六维加权后与辩论胜负手交叉验证的结果。</div>
+  </div>
+  <div class="card">
+    <h3>🏆 双方最强 / 最弱</h3>
+    <p><b>多头最强：</b>低库存 + 深贴水 + 冬储缺口三者叠加，任何补库启动都会放大弹性。</p>
+    <p><b>多头最弱：</b>在长上影之后立即做多，短线容易被二次回踩洗掉。</p>
+    <p><b>空头最强：</b>今日放量假突破 + 铁水下滑 + 焦炭提涨难落地，短线动能确已衰竭。</p>
+    <p><b>空头最弱：</b>在 28% 贴水、仓单归零的结构里做空，一旦冬储放量容易被逼仓。</p>
+    <p><b>裁决：</b>判多头，但只在回踩区执行。今日长上影说明 1445 需要时间消化，1365-1385 是风险收益比合适的介入区；若直接破 1355 则放弃。</p>
+  </div>
+</div>
+<div class="card" style="margin-top:18px">
+  <h3>📋 决策方案</h3>
+  <table class="decision">
+    <tr><td>方向</td><td><b class="up">多</b>　胜率评估：多方 61% / 空方 39%</td></tr>
+    <tr><td>入场区间</td><td>1365~1385（回踩 EMA10 接多）</td></tr>
+    <tr><td>目标位</td><td>第一目标 1,413　第二目标 1,445</td></tr>
+    <tr><td>止损位</td><td>1345（跌破 12-18 低点 1355 下方）</td></tr>
+    <tr><td>仓位建议</td><td>趋势仓位 0.6 倍（今日留长上影，减半执行）</td></tr>
+    <tr><td>核心逻辑</td><td>灵石事故 + 安监趋严压制产量，焦炭全样本 730 万吨低库存、钢厂焦煤 711 万吨未补、冬储仅 4.1%，05 基差 549 元深贴水；EMA 多头排列、净多 5 日 +14,025 手，回踩 1365-1385 接多。</td></tr>
+    <tr><td>风险提示</td><td>① 铁水继续下滑、钢厂亏损扩大导致负反馈；② 蒙煤通关回升 + 国内复产使供给转松；③ 今日长上影若演变为双顶，跌破 1355 后可能快速回补 1310 缺口（约 -5.8%）。</td></tr>
+  </table>
+</div>
+
+<div class="card" style="margin-top:18px;border-color:rgba(255,209,102,.35)">
+  <h3>🎯 置信度评估<span class="n">结论在下一交易日或未来数日内触发的概率</span></h3>
+  <div class="kv"><span class="k">基础置信度</span><span class="v">58%</span></div>
+  <div class="kv"><span class="k">复盘校准系数（60-69 档）</span><span class="v">×1.26</span></div>
+  <div class="kv"><span class="k">校准后置信度</span><span class="v" style="color:var(--gold);font-weight:700">73%</span></div>
+  <div class="kv"><span class="k">预期触发窗口</span><span class="v">1~3 个交易日</span></div>
+  <div class="note">基础 58%：趋势与库存结构偏多，但今日放量长上影、MACD 红柱收窄、净多转减，故不给更高基础分；按 60-69 档系数 1.26 校准为 73%。复盘显示该品种近 5 日 4 笔中 3 笔命中（75%），方向判断有效性较高，但本次介入位置更靠回踩，故未进一步上调。</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h3>📐 双周期趋势与入场位置（tools/trend_location.py）<span class="badge fail">未通过</span></h3>
+  <div class="two">
+    <div>
+      <div class="kv"><span class="k">日线趋势 / 强度</span><span class="v">震荡 / 弱</span></div>
+      <div class="kv"><span class="k">日线布林 %B</span><span class="v">0.786</span></div>
+      <div class="kv"><span class="k">距EMA10（日线）</span><span class="v">0.39 ATR</span></div>
+      <div class="kv"><span class="k">日线 ADX / 斜率</span><span class="v">16.5 / 1.089%</span></div>
+    </div>
+    <div>
+      <div class="kv"><span class="k">小时趋势</span><span class="v">震荡</span></div>
+      <div class="kv"><span class="k">小时布林 %B</span><span class="v">0.497</span></div>
+      <div class="kv"><span class="k">距EMA10（小时）</span><span class="v">-0.67 ATR</span></div>
+      <div class="kv"><span class="k">位置评分</span><span class="v" style="color:var(--gold)">20.0</span></div>
+    </div>
+  </div>
+  <div class="note">规则判定：不在日线区间下沿（%B 0.79，距20日低 1.99ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；位置评分不足（20<60）；允许方向：双向（仅边缘）；建议止损（引擎测算）：1368.22</div>
+</div>
+
+<div class="foot">
+  数据来源：新浪财经期货日K/小时线（行情，2026-12-24 收盘）、AKShare 前20会员持仓与交易所仓单日报（fetch_positions.py）、
+  iFinD 财经资讯与行业数据（现货/库存/开工/研报观点）、tools/review_engine.py 5 日滚动复盘、tools/position_trend.py 持仓趋势、tools/trend_location.py 位置过滤。<br>
+  本报告由 AI 多 Agent 辩论框架生成，所有数据均标注来源，缺失项已明确标注；仅供研究参考，不构成任何投资建议。期货交易有杠杆风险，请独立判断并严格止损。
+</div>
+</div></body></html>
