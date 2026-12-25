@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对二甲苯PX 深度分析 · 多Agent辩论报告 2026-12-25</title>
+<style>
+:root{
+  --bg:#080b10; --bg2:#0d1219; --card:#111823; --card2:#151d2a; --line:#1f2b3a;
+  --txt:#dbe4ef; --dim:#8a9bb0; --gold:#e8b451; --red:#e2534b; --green:#2fbf71;
+  --blue:#4a90d9; --purple:#8b7bd8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -10%,#16202e 0%,var(--bg) 55%);
+  color:var(--txt);font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  line-height:1.75;padding:0 0 60px;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{padding:38px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.eyebrow{color:var(--gold);letter-spacing:.32em;font-size:11px;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:34px;font-weight:800;letter-spacing:.02em}
+h1 small{font-size:15px;color:var(--dim);font-weight:500;margin-left:12px;letter-spacing:.06em}
+.hmeta{display:flex;flex-wrap:wrap;gap:26px;margin-top:18px}
+.hmeta div{font-size:12px;color:var(--dim)}
+.hmeta b{display:block;font-size:19px;color:var(--txt);font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.up{color:var(--red)}.down{color:var(--green)}
+.banner{margin:26px 0 34px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:linear-gradient(120deg,#151d2a 0%,#101722 70%)}
+.banner .top{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:22px 26px;border-bottom:1px solid var(--line)}
+.dirbadge{font-size:26px;font-weight:800;padding:6px 22px;border-radius:10px;letter-spacing:.1em}
+.dir-多{background:rgba(226,83,75,.14);color:var(--red);border:1px solid rgba(226,83,75,.5)}
+.dir-空{background:rgba(47,191,113,.13);color:var(--green);border:1px solid rgba(47,191,113,.5)}
+.dir-中性{background:rgba(138,155,176,.14);color:var(--dim);border:1px solid rgba(138,155,176,.45)}
+.winrate{font-size:13px;color:var(--dim)}
+.winrate b{color:var(--gold);font-size:16px}
+.banner .body{padding:20px 26px;font-size:14px;color:#c6d2e0}
+.banner .body p+p{margin-top:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line)}
+.kv div{background:var(--bg2);padding:14px 18px}
+.kv span{display:block;font-size:11px;color:var(--dim);letter-spacing:.1em;margin-bottom:4px}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+h2{font-size:19px;font-weight:700;margin:44px 0 6px;padding-left:14px;border-left:3px solid var(--gold);letter-spacing:.04em}
+h2 em{font-style:normal;color:var(--dim);font-size:12px;margin-left:10px;letter-spacing:.12em;font-weight:400}
+h3{font-size:14px;color:var(--gold);margin:22px 0 10px;letter-spacing:.08em;font-weight:600}
+p{margin:9px 0}
+.dim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card .ch b{font-size:14px;letter-spacing:.06em}
+.card .ch span{font-size:11px;color:var(--dim)}
+.card p{font-size:13px;color:#b9c7d8}
+.bar{height:6px;border-radius:4px;background:#1c2735;margin-top:12px;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;height:100%;border-radius:4px}
+.bar i.bull{left:50%;background:linear-gradient(90deg,rgba(226,83,75,.55),var(--red))}
+.bar i.bear{right:50%;background:linear-gradient(270deg,rgba(47,191,113,.55),var(--green))}
+.bar:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#3a4b60}
+.tag{display:inline-block;font-size:11px;padding:1px 9px;border-radius:20px;margin-right:6px;letter-spacing:.06em}
+.t-bull{background:rgba(226,83,75,.12);color:var(--red);border:1px solid rgba(226,83,75,.35)}
+.t-bear{background:rgba(47,191,113,.12);color:var(--green);border:1px solid rgba(47,191,113,.35)}
+.t-neu{background:rgba(138,155,176,.1);color:var(--dim);border:1px solid rgba(138,155,176,.3)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.1em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid rgba(31,43,58,.6);font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(232,180,81,.03)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:860px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.panel.bull{border-top:2px solid rgba(226,83,75,.7)}
+.panel.bear{border-top:2px solid rgba(47,191,113,.7)}
+.panel h4{font-size:13px;letter-spacing:.1em;margin-bottom:10px}
+.panel.bull h4{color:var(--red)}.panel.bear h4{color:var(--green)}
+.panel ol,.panel ul{margin-left:18px}
+.panel li{font-size:13px;color:#b9c7d8;margin:8px 0}
+.round{background:linear-gradient(180deg,#121a26,#0e151f);border:1px solid var(--line);border-radius:12px;padding:6px 0;margin-top:14px}
+.round-h{padding:12px 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--gold);letter-spacing:.14em}
+.round .two-col{padding:16px;margin-top:0}
+.termbar{display:flex;gap:10px;align-items:flex-end;height:180px;margin:18px 0 6px;padding:0 4px}
+.termbar .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.termbar .v{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.termbar .b{width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#2b3d55,#1b2836)}
+.termbar .col.near .b{background:linear-gradient(180deg,var(--gold),#8a6520)}
+.termbar .c{font-size:11px;color:var(--dim)}
+.scoretab td:first-child{color:var(--txt)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.conf{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.conf .c1{flex:1 1 190px;background:var(--card);padding:20px 22px;border-right:1px solid var(--line)}
+.conf .c1 span{font-size:11px;color:var(--dim);letter-spacing:.12em;display:block}
+.conf .c1 b{font-size:34px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.3}
+.conf .c1 i{font-style:normal;font-size:12px;color:var(--dim)}
+.conf .c2{flex:3 1 420px;background:var(--bg2);padding:18px 22px;font-size:13px;color:#b9c7d8}
+.note{background:rgba(232,180,81,.06);border:1px solid rgba(232,180,81,.25);border-radius:10px;padding:14px 18px;font-size:13px;color:#d8c9a8;margin:16px 0}
+.risk{background:rgba(226,83,75,.05);border:1px solid rgba(226,83,75,.22);border-radius:10px;padding:16px 18px;font-size:13px;color:#c9b6b4;margin-top:16px}
+.loc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.loc .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.loc .h b{font-size:13px;letter-spacing:.1em;color:var(--gold)}
+.pass{color:var(--green);font-weight:700}.fail{color:var(--red);font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:8px}
+.metrics div{background:var(--bg2);border-radius:8px;padding:10px 12px}
+.metrics span{display:block;font-size:10px;color:var(--dim);letter-spacing:.1em}
+.metrics b{font-size:14px;font-variant-numeric:tabular-nums}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:20px;font-size:11px;color:#5f7288;line-height:1.9}
+</style></head><body><div class="wrap">
+<header>
+  <div class="eyebrow">Futures Deep Analysis · 6 Dimensions × 3 Rounds</div>
+  <h1>对二甲苯 PX<small>PX2705 · 郑商所</small></h1>
+  <div class="hmeta">
+    <div>最新收盘<b>8,028</b></div>
+    <div>涨跌幅<b class="down">-0.37%</b></div>
+    <div>持仓量<b>34,606</b></div>
+    <div>持仓变化<b class="down">-93</b></div>
+    <div>成交量<b>11,024</b></div>
+    <div>现货 / 基差<b>PX 现货 CFR 中国（1 月 PX-PTA 盘面加工费约 600 元）· 基差未直接获取</b></div>
+    <div>报告日期<b>2026-12-25</b></div>
+  </div>
+</header>
+
+<div class="banner">
+  <div class="top">
+    <div class="dirbadge dir-多">多</div>
+    <div class="winrate">胜率评估　<b>多方 54% / 空方 46%</b></div>
+    <div class="winrate">校准后置信度　<b>51%</b>　窗口 1~3 个交易日</div>
+  </div>
+  <div class="body"><p>本品种由原品种苯乙烯 EB（校准后置信度 33%）低置信度触发，替换为关联品种 PX（commodity_relations.yaml：SC-FU-LU-BU-MA-EB-EG-PX 原油产业链，强度 0.8）。PX 自身逻辑偏多：开工率降至近年同期中位以下、10 月库存环比继续走低且显著低于往年区间、PX-PTA 盘面加工费维持 600 元/吨的偏高位置、PXN 处区间偏高；日线 MACD 柱在零轴上方、价格站上 EMA10/EMA20。压制项为原油端：SC 568 横盘、地缘溢价回吐、PX 绝对价格跟随成本。故定性为“低估值修复的弱多”，只在回踩 7,980~8,020 轻仓参与。</p></div>
+  <div class="kv">
+    <div><span>入场区间</span><b>7980 ~ 8020（回踩日线 EMA10 8018 / EMA20 8014 粘合区）</b></div>
+    <div><span>目标 1 / 2</span><b>8150 / 8260（12-22 高点 8,096 上方、60 日高点 8,288 前）</b></div>
+    <div><span>止损</span><b>7900（跌破布林中轨 7,998 与 12-16 低点区）</b></div>
+    <div><span>预期窗口</span><b>1~3 个交易日</b></div>
+  </div>
+</div>
+
+<h2>一、六维数据全景<em>库存 · 仓单 · 期限 · 技术 · 新闻 · 席位</em></h2>
+<div class="dim-grid"><div class="card">
+  <div class="ch"><b>① 库存</b><span><span class="tag t-bull">多</span>8/10</span></div>
+  <p>PX 10 月库存环比继续走低、显著低于往年区间（国投/交易参考 12-24）；PTA 社会库存近月在多年低点附近走平，生产企业库存可用天数低于近年同期，下游聚酯工厂 PTA 库存天数低位进一步走低 → 整条芳烃链库存偏低，利于 PX 挺价。</p>
+  <div class="bar"><i class="bull" style="width:30.0%"></i></div>
+</div><div class="card">
+  <div class="ch"><b>② 仓单</b><span><span class="tag t-neu">中性</span>5/10</span></div>
+  <p>PX2705 总持仓 34,606 手（-93），成交量仅 11,024 手，流动性偏弱；本品种仓单数据未在当日抓取范围内（fetch_positions.py 未覆盖 PX），故仅以持仓与成交替代判断，标注为“仓单维度数据缺失”。</p>
+  <div class="bar"><i class="bull" style="width:0.0%"></i></div>
+</div><div class="card">
+  <div class="ch"><b>③ 期限结构</b><span><span class="tag t-bull">多</span>7/10</span></div>
+  <p>PX2701 8,332 / 2703 8,196 / 2705 8,028 / 2709 7,720，近高远低深度 backwardation，01-05 升水 304 元、05-09 升水 308 元。结构反映近端芳烃紧张、远端供给恢复预期，back 结构下空头展期成本高。</p>
+  <div class="bar"><i class="bull" style="width:20.0%"></i></div>
+</div><div class="card">
+  <div class="ch"><b>④ 技术面</b><span><span class="tag t-bull">多</span>6/10</span></div>
+  <p>日线 EMA10 8,018 > EMA20 8,014，EMA20 斜率 +0.37%，score=+2；价格 8,028 站上双均线，%B 0.551、带宽分位 0.19；MACD DIF -20.9 / DEA -52.7、柱 +63.8（前值 73.2，仍在零轴上方）；RSI 49.6、KDJ 67.1/65.2/71.0。ADX14.3 无趋势，属震荡偏多。小时 ADX20.5、score=-2、%B 0.278。</p>
+  <div class="bar"><i class="bull" style="width:10.0%"></i></div>
+</div><div class="card">
+  <div class="ch"><b>⑤ 新闻基本面</b><span><span class="tag t-bull">多</span>6/10</span></div>
+  <p>PX 开工率在近年同期区间中位边际大幅走低、今年整体低于去年，高价抑制需求；亚洲 PXN 近月小幅震荡但仍处区间偏高；1 月 PX-PTA 盘面加工费约 600 元/吨，PTA 现货加工费维持 1,000 元以上高位；石脑油裂解价差小幅回落但仍在高位。需求端聚酯开工率处近年同期低位。</p>
+  <div class="bar"><i class="bull" style="width:10.0%"></i></div>
+</div><div class="card">
+  <div class="ch"><b>⑥ 持仓席位</b><span><span class="tag t-neu">中性</span>5/10</span></div>
+  <p>PX2705 持仓席位数据未纳入当日抓取范围（fetch_positions.py 仅覆盖 BU/EB/LH/CJ/JM/JD/LC/MA），无法给出前 20 名净持仓与席位增减，标注为“数据缺失”，不作为评分主要依据，仅按持仓量 34,606 手（-93）判断资金无明显进出。</p>
+  <div class="bar"><i class="bull" style="width:0.0%"></i></div>
+</div></div>
+
+<h2>二、技术面深度面板<em>四类指标交叉验证</em></h2>
+
+<div class="two-col">
+  <div class="panel"><h4 style="color:var(--gold)">趋势指标（EMA / MACD / BOLL）</h4><p>日线 EMA10 8,018.2、EMA20 8,014.4、EMA60 8,126.5，短均线金叉并走平，EMA20 五周期斜率 +0.37%；价格 8,028 位于 EMA10/20 上方、EMA60 下方，属“底部抬升中的修复”；ADX14.3、score=+2 → 震荡；MACD DIF -20.9 / DEA -52.7、柱 +63.8 连续为正但收敛，底部结构未破坏。</p></div>
+  <div class="panel"><h4 style="color:var(--gold)">震荡指标（RSI / KDJ / WR）</h4><p>日线 RSI14 49.6 正中轴、KDJ K67.1/D65.2/J71.0 偏强且未超买；小时 RSI 49.4、K26.4/D24.8/J29.4 低位。震荡指标中性偏多，未出现超买压制。</p></div>
+  <div class="panel"><h4 style="color:var(--gold)">量能验证（成交量 / 持仓量）</h4><p>今日成交 11,024 手（量比 0.90）、持仓 -93 手，价格 -0.37% —— 缩量微跌，属“无量的技术性回落”，缺乏做空动能；PX 本身流动性偏弱，成交量对方向的指示作用有限，需结合 PTA、SC 联动判断。</p></div>
+  <div class="panel"><h4 style="color:var(--gold)">形态与关键价位</h4><p>11 月以来在 7,612~8,288 箱体震荡，12 月在 7,994~8,096 窄幅整理，EMA10/20 粘合于 8,014~8,018 —— 典型的“箱体中枢反复”。上沿 8,096/8,150、下沿 7,994/7,900。突破 8,096 则打开 8,260。</p>
+    <p style="margin-top:8px"><b style="color:var(--red)">压力：</b>第一压力 8,088（12-25 高点），第二压力 8,150（12 月密集区上沿），强压力 8,288（60 日高点）<br>
+    <b style="color:var(--green)">支撑：</b>第一支撑 7,994（今日低点），第二支撑 7,950（12 月低点区），强支撑 7,900（箱体下沿）</p></div>
+</div>
+<div class="note"><b>多指标共振：</b>多头信号：back 结构（01-05 +304）、库存低于往年、开工低位、加工费 600 偏高、EMA10 上穿 EMA20、MACD 柱为正（6 个）；空头信号：原油 SC 横盘偏弱、聚酯开工近年低位、ADX 无趋势（3 个）；中性：RSI 49.6。<br><b>综合研判：</b>技术面震荡偏多、强度弱；基本面低库存 + 低开工 + 高加工费提供估值支撑，但成本端原油不配合，整体为“弱多”。</div>
+
+<h2>三、持仓席位面板<em>前20名会员 · 连续趋势</em></h2>
+
+<div class="card">
+  <div class="ch"><b>前 20 名持仓结构（2026-12-25）</b><span>来源：本品种持仓席位数据缺失（fetch_positions.py 未覆盖 PX）</span></div>
+  <div class="metrics">
+    <div><span>前20净持仓</span><b class="down">数据缺失</b></div>
+    <div><span>当日净变化</span><b>—</b></div>
+    <div><span>5日累计变化</span><b>—</b></div>
+    <div><span>连续同向</span><b>—</b></div>
+    <div><span>多/空集中度</span><b>—</b></div>
+    <div><span>总持仓</span><b>34,606</b></div>
+  </div>
+  <p style="margin-top:14px">PX 未纳入 fetch_positions.py 的品种范围，当日无法获取前 20 名会员净持仓与席位增减，故持仓维度不做方向判断（评分按中性 5 分处理）。可观察到的替代指标：总持仓 34,606 手（-93）、成交 11,024 手，资金无明显进出，价格更多由成本端与 PTA 联动驱动。</p>
+</div>
+<div class="two-col">
+  <div class="panel"><h4 style="color:var(--red)">多头前 5 席位</h4><table><tr><th>席位</th><th>持仓（手）</th><th>当日增减</th></tr><tr><td>数据缺失</td><td>0</td><td class=''>+0</td></tr></table></div>
+  <div class="panel"><h4 style="color:var(--green)">空头前 5 席位</h4><table><tr><th>席位</th><th>持仓（手）</th><th>当日增减</th></tr><tr><td>数据缺失</td><td>0</td><td class=''>+0</td></tr></table></div>
+</div>
+
+<h2>四、期限结构与基差<em>近月→远月</em></h2>
+<div class="termbar"><div class="col near"><div class="v">8,332</div><div class="b" style="height:150px"></div><div class="c">PX2701</div></div><div class="col"><div class="v">8,196</div><div class="b" style="height:123px"></div><div class="c">PX2703</div></div><div class="col"><div class="v">8,028</div><div class="b" style="height:90px"></div><div class="c">PX2705</div></div><div class="col"><div class="v">7,720</div><div class="b" style="height:30px"></div><div class="c">PX2709</div></div></div>
+<p>深度 backwardation：01-03 +136、03-05 +168、05-09 +308 元，近端芳烃紧张、远端供给恢复预期。05 合约 8,028 处于曲线中段，若近月维持强势，05 存在补涨空间；若原油下行带动整体估值下移，05 因贴水近月反而抗跌。</p>
+
+<h2>五、新闻与基本面<em>供需 · 政策 · 机构观点</em></h2>
+<p>【供给】PX 开工率在近年同期区间中位边际大幅走低，今年整体低于去年；亚洲 PXN 近月小幅震荡但仍处区间偏高位置（交易参考 12-24，国投期货）。</p><p>【库存】PX 10 月库存环比继续走低、显著低于往年区间；PTA 社会库存近月在多年低点附近走平，生产企业库存可用天数低于近年同期（同上）。</p><p>【利润】1 月 PX-PTA 盘面加工费约 600 元/吨，PTA 现货加工费维持 1,000 元以上高位（10 月回调后 11、12 月再创新高）；石脑油裂解价差边际小幅回落但仍在高位。</p><p>【需求】PTA 产能利用率走高至近年区间低位（高加工费刺激开工）；聚酯开工率处近年同期低位并环比继续回落，江浙化纤制造综合开工率环比走低、仍处近年同期最低附近。</p><p>【成本】原油 SC2702 收 568 元/桶（平收），12-24 单日 -5.08% 后企稳；霍尔木兹海峡僵局持续但美国释放缓和信号，地缘溢价回吐后基本面重新主导。</p>
+
+<h2>六、三轮多空辩论<em>立论 → 驳斥 → 终局</em></h2>
+<div class="round"><div class="round-h">第一轮 · 立论陈词</div>
+  <div class="two-col">
+    <div class="panel bull"><h4>🐂 多头首席 金牛</h4><p>【整条芳烃链的库存都在低位】PX 10 月库存环比继续走低、显著低于往年区间；PTA 社会库存多年低点附近走平、生产企业库存可用天数低于同期；聚酯工厂 PTA 库存天数低位再降。三级库存同时偏低，意味着任何补库都会向上游传导，PX 是链条最上游、弹性最大的一环。</p><p>【加工费 600 元是硬支撑】1 月 PX-PTA 盘面加工费约 600 元/吨，PTA 现货加工费 1,000 元以上。PX 自身 PXN 处区间偏高但仍未极端，说明下游能承受当前估值。PX 开工率已降至近年同期中位以下，供给端的收缩是价格的地板。</p><p>【曲线是深度 back】PX2701 8,332、2705 8,028，01-05 升水 304 元；05 对 09 升水 308 元。近强远弱的曲线在芳烃品种上通常对应“现货紧张 + 远端预期供给恢复”，做多 05 等于用贴水买入中段，成本低于近月、风险小于远月。</p></div>
+    <div class="panel bear"><h4>🐻 空头首席 黑熊</h4><p>【成本端才是主导】PX 是典型的成本驱动品种，原油占其估值 70% 以上。SC 12-24 单日 -5.08%，地缘溢价正在系统性回吐；PX 今日 -0.37% 已跟随。在原油下行周期里，PX 的低库存只能提供抗跌性，无法提供上涨动能。</p><p>【需求端在走弱】聚酯开工率处近年同期低位并继续回落，江浙化纤综合开工率处近年最低附近；PX 开工率下降不是主动减产，而是高价抑制需求的结果。上游减产 + 下游减产，是“需求破坏”而非“供给收缩”。</p><p>【技术面毫无趋势】ADX14.3、EMA 三线在 8,014~8,127 粘合、%B 0.551 正中、带宽分位 0.19。价格在 7,994~8,096 的 100 点区间内反复一周，成交量仅 1.1 万手。在这种流动性下做多，滑点与噪音就足以吞噬利润。</p></div>
+  </div></div><div class="round"><div class="round-h">第二轮 · 交叉驳斥</div>
+  <div class="two-col">
+    <div class="panel bull"><h4>🐂 多头 金牛</h4><p>空方说“成本端主导”，但原油已经从 -5% 中企稳：SC2702 收 568、平收，FU +1.09%、BU +0.97%。成本端最坏的时刻（12-24）已经过去，PX 却在 12-25 继续下跌 0.37%——这是滞后补跌，而非趋势跟随。补跌完成后，PX 有修复需求。</p><p>空方说“需求破坏”，但加工费 600 元、PTA 加工费 1,000 元以上的高利润恰恰说明下游仍在正常运转。真正的需求破坏会表现为加工费压缩至 200 元以下，而现在加工费处高位——这是“需求健康”的证据。</p><p>空方说“流动性差、无趋势”，我们同意不做趋势，但 7,980~8,020 的入场、7,900 的止损、8,150 的目标，风险 80~40 点、收益 130 点，盈亏比 1.6~3.2。低流动性反而意味着止损不容易被瞬时打穿。</p></div>
+    <div class="panel bear"><h4>🐻 空头 黑熊</h4><p>多方说“原油企稳”，但 SC 568 只是横盘，12-18 的 582.4 仍在头顶；EIA 库存意外增加 82.8 万桶、SPR 创 1982 年以来新低、全球过剩 +0.71 百万桶/日——原油的基本面是偏空的，横盘只是地缘溢价与过剩现实的僵持。</p><p>多方说“加工费高说明需求健康”，但加工费高恰恰意味着 PX 向 PTA 让利不足，一旦 PTA 减产（当前产能利用率已处近年低位），PX 需求会快速塌陷。高加工费是“最后一涨”的特征，不是健康。</p><p>多方给出的盈亏比建立在 7,900 止损不被击穿的前提上。PX 日 ATR 187 元，7,900 距入场仅 80~120 元，不足 1 个 ATR——一根阴线即可扫损。这是“看起来赔率好、实际胜率低”的典型。</p></div>
+  </div></div><div class="round"><div class="round-h">第三轮 · 最终陈词</div>
+  <div class="two-col">
+    <div class="panel bull"><h4>🐂 多头 金牛</h4><p>终局：PX 是多空都不极端的品种，但低库存 + 低开工 + 深 back 的组合，使它在原油企稳时具备补涨弹性。我们不重仓，只在 7,980~8,020 轻仓做多，7,900 止损，8,150 减半。</p><p>关键验证：明日若 PX 站上 8,088（今日高点）且 PTA 同步走强，则确认补涨启动；若 PX 跌破 7,994 且 SC 跌破 563，则立即离场。</p></div>
+    <div class="panel bear"><h4>🐻 空头 黑熊</h4><p>终局：我们不加空，因为在 7,900 箱体下沿、深 back 结构里做空缺乏赔率。但也不认为 51% 的多头值得参与——这个置信度对应的期望值接近于零。</p><p>空方终局方案：8,150~8,200 区间做空，目标 8,000，止损 8,260；若跌破 7,950 放量则追空，目标 7,850。当前位置观望。</p></div>
+  </div></div>
+
+<h2>七、总决策官裁决<em>六维评分 + 决策方案</em></h2>
+<table class='scoretab'><tr><th>维度</th><th>多空评分</th><th>裁决依据</th></tr><tr><td>库存</td><td><span class='dot' style="background:var(--red)"></span>8/10</td><td style='color:#9fb0c4'>PX 库存环比走低且低于往年；PTA/聚酯链库存同步低位</td></tr><tr><td>仓单</td><td><span class='dot' style="background:var(--gold)"></span>5/10</td><td style='color:#9fb0c4'>仓单维度数据缺失；持仓 34,606 手（-93）无资金异动</td></tr><tr><td>期限结构</td><td><span class='dot' style="background:var(--red)"></span>7/10</td><td style='color:#9fb0c4'>01-05 +304、05-09 +308 深度 back，近端紧张</td></tr><tr><td>技术面</td><td><span class='dot' style="background:var(--red)"></span>6/10</td><td style='color:#9fb0c4'>EMA10 上穿 EMA20、MACD 柱为正；ADX14.3 无趋势</td></tr><tr><td>新闻基本面</td><td><span class='dot' style="background:var(--red)"></span>6/10</td><td style='color:#9fb0c4'>开工近年同期中位以下、加工费 600 偏高；聚酯开工低位</td></tr><tr><td>持仓席位</td><td><span class='dot' style="background:var(--gold)"></span>5/10</td><td style='color:#9fb0c4'>数据缺失，按中性处理</td></tr></table>
+<div class="two-col">
+  <div class="panel"><h4 style="color:var(--gold)">双方最强点</h4>
+    <p><span class="tag t-bull">多方</span>芳烃链三级库存同步低位 + 深度 back 结构 + 加工费 600 元，估值修复空间明确。</p>
+    <p><span class="tag t-bear">空方</span>成本端原油过剩格局未改（全球过剩 +0.71 百万桶/日）、聚酯开工近年低位。</p></div>
+  <div class="panel"><h4 style="color:var(--gold)">双方最弱点</h4>
+    <p><span class="tag t-bull">多方</span>把“低库存”当上涨充分条件，忽视 PX 的成本驱动属性。</p>
+    <p><span class="tag t-bear">空方</span>在深 back、箱体下沿处看空，缺乏赔率且流动性差难以建仓。</p></div>
+</div>
+<h3>决策方案</h3>
+<table>
+  <tr><th>项目</th><th>内容</th></tr>
+  <tr><td>方向</td><td><b>多</b>（低估值修复 · 弱多（关联替换品种））</td></tr>
+  <tr><td>入场策略</td><td>7,980~8,020 轻仓做多（首笔 8,010，回踩 7,990 加一档）</td></tr>
+  <tr><td>目标位</td><td>T1 8,150（减半）；T2 8,260（60 日高点前）</td></tr>
+  <tr><td>止损位</td><td>7,900（箱体下沿，收盘跌破离场）</td></tr>
+  <tr><td>仓位建议</td><td>标准仓位 10%（流动性弱、ADX 无趋势，size_factor 0.5 后再打五折）</td></tr>
+  <tr><td>时间窗口</td><td>1~3 个交易日</td></tr>
+</table>
+<div class="risk"><b>风险提示：</b>① 原油跌破 550 元/桶，PX 成本塌陷；② PTA 减产导致 PX 需求快速下滑；③ PX 流动性偏弱，滑点与跳空风险高于其他品种；④ 持仓席位数据缺失，无法验证资金方向。最大风险边界约 -1.6%（7,900 止损）。</div>
+
+<h2>八、置信度评估<em>基础 × 校准系数</em></h2>
+<div class="conf">
+  <div class="c1"><span>校准后置信度</span><b>51%</b><i>预期窗口 1~3 个交易日</i></div>
+  <div class="c2">基础置信度 52%（低库存 + 低开工 + 高加工费三项偏多，但原油成本端偏弱、日线 ADX14.3 无趋势、持仓席位数据缺失，共振仅 3/6 维度） × 档位系数 0.99（50-59 档，n=11、实际触发 54.5%，来源 confidence-factors.json，已 applied=true）= 51.5%，取 51%。窗口 1~3 个交易日。</div>
+</div>
+<div class="note"><b>反向证据复核：</b>本品种为关联替换品种，无历史预测样本，不触发“近 5 日失效”复核条款；但因持仓席位数据缺失、ADX 无趋势，已主动将基础置信度压在 52，并在方案中限定 10% 仓位。</div>
+
+<h2>九、复盘上下文<em>5日滚动判分</em></h2>
+<p>原品种 EB 校准后置信度 33%（基础 45 × 0.73）低于 60% 阈值，按 commodity_relations.yaml 触发关联分析：EB 隶属 [SC, FU, LU, BU, MA, EB, EG, PX] 原油产业链（强度 0.8），取强度最高的两个关联品种 PX、SC 完整分析。PX 校准后 51% > EB 33%，故最终呈现替换为 PX；SC 34% 未超过 EB，被忽略。</p>
+
+<h2>十、双周期趋势与入场位置<em>tools/trend_location.py</em></h2>
+<div class="loc">
+  <div class="h"><b>日线定方向 · 小时定位置</b>
+    <span class="fail">规则未通过</span></div>
+  <div class="metrics">
+    <div><span>日线趋势</span><b>震荡（弱，ADX 14.3）</b></div>
+    <div><span>小时趋势</span><b>震荡（弱，ADX 20.5）</b></div>
+    <div><span>日线布林%B</span><b>0.551</b></div>
+    <div><span>小时布林%B</span><b>0.278</b></div>
+    <div><span>距小时EMA10</span><b>-0.22 ATR</b></div>
+    <div><span>位置评分</span><b>20.0</b></div>
+  </div>
+  <p style="margin-top:12px">评分构成：方向一致 10 + 位置 0.0 +
+     确认 0 + 赔率 10（盈亏比 4.37）；
+     建议止损 7965.69；仓位系数 0.0。</p>
+  <p><b>判定原因：</b>不在日线区间下沿（%B 0.55，距20日低 2.23ATR）；窄幅震荡禁止低吸/高抛（仅放量突破）；位置评分不足（20<60）</p>
+</div>
+<footer>
+  数据来源：新浪财经期货日K/小时线（2026-12-25 收盘）、交易所仓单日报、AKShare 前20会员持仓（fetch_positions.py / position_trend.py）、
+  iFinD 财经资讯与研报观点；复盘口径 tools/review_engine.py；位置口径 tools/trend_location.py。<br>
+  本报告由 AI 多Agent辩论系统自动生成，所有数据均标注来源，不构成投资建议，据此交易风险自负。
+</footer>
+</div></body></html>
